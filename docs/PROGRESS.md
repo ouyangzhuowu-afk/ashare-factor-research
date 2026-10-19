@@ -15,7 +15,7 @@
 | P03 真实数据试取 | 已执行并审计 | 已合并 PR #3 | reports/P03-20261009T165851Z-e94b7403 |
 | P05 参考证据与面板 | 十股四月、40 行；全 unknown | 已合并 PR #3 | reports/P05_DELIVERY.md |
 | 第一周复盘 | 四项 OK 已齐 | 已合并 PR #7 | docs/WEEK1_REVIEW.md |
-| P06 历史状态与公司行动 | 深市 3 股 ST 可覆盖；沪市/退市/复权仍缺口 | PR #4 本分支 | reports/P06_DELIVERY.md |
+| P06 历史状态与公司行动 | 深市 3 股 ST 可覆盖；沪市/退市/复权仍缺口 | PR #4 本分支 | reports/P06_DELIVERY.md、reports/P06-20261019T061500Z-status |
 | 正式研究 | 未开始 | 未开始 | 历史状态与独立公司行动门槛未通过 |
 
 2026-10-20：A 交叉运行 B 的 PR #5（37 测试 + demo 净值核对）并通过；确认
