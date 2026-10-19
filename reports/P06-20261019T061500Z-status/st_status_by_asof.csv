@@ -1,0 +1,41 @@
+stock_id,asof_date,st_status,short_name,evidence_date,coverage,reason,source,exchange
+000001,2017-12-29,normal,平安银行,2012-08-02,covered,last_sz_short_name_rename_on_or_before_asof,AKShare:stock_info_sz_change_name:简称变更,sz
+000001,2018-01-31,normal,平安银行,2012-08-02,covered,last_sz_short_name_rename_on_or_before_asof,AKShare:stock_info_sz_change_name:简称变更,sz
+000001,2018-02-28,normal,平安银行,2012-08-02,covered,last_sz_short_name_rename_on_or_before_asof,AKShare:stock_info_sz_change_name:简称变更,sz
+000001,2018-03-30,normal,平安银行,2012-08-02,covered,last_sz_short_name_rename_on_or_before_asof,AKShare:stock_info_sz_change_name:简称变更,sz
+000002,2017-12-29,normal,万  科Ａ,2006-10-09,covered,last_sz_short_name_rename_on_or_before_asof,AKShare:stock_info_sz_change_name:简称变更,sz
+000002,2018-01-31,normal,万  科Ａ,2006-10-09,covered,last_sz_short_name_rename_on_or_before_asof,AKShare:stock_info_sz_change_name:简称变更,sz
+000002,2018-02-28,normal,万  科Ａ,2006-10-09,covered,last_sz_short_name_rename_on_or_before_asof,AKShare:stock_info_sz_change_name:简称变更,sz
+000002,2018-03-30,normal,万  科Ａ,2006-10-09,covered,last_sz_short_name_rename_on_or_before_asof,AKShare:stock_info_sz_change_name:简称变更,sz
+603777,2017-12-29,unknown,,,uncovered,no_dated_shanghai_short_name_change_source_in_akshare_1_19_1,none,sh
+603777,2018-01-31,unknown,,,uncovered,no_dated_shanghai_short_name_change_source_in_akshare_1_19_1,none,sh
+603777,2018-02-28,unknown,,,uncovered,no_dated_shanghai_short_name_change_source_in_akshare_1_19_1,none,sh
+603777,2018-03-30,unknown,,,uncovered,no_dated_shanghai_short_name_change_source_in_akshare_1_19_1,none,sh
+600000,2017-12-29,unknown,,,uncovered,no_dated_shanghai_short_name_change_source_in_akshare_1_19_1,none,sh
+600000,2018-01-31,unknown,,,uncovered,no_dated_shanghai_short_name_change_source_in_akshare_1_19_1,none,sh
+600000,2018-02-28,unknown,,,uncovered,no_dated_shanghai_short_name_change_source_in_akshare_1_19_1,none,sh
+600000,2018-03-30,unknown,,,uncovered,no_dated_shanghai_short_name_change_source_in_akshare_1_19_1,none,sh
+600036,2017-12-29,unknown,,,uncovered,no_dated_shanghai_short_name_change_source_in_akshare_1_19_1,none,sh
+600036,2018-01-31,unknown,,,uncovered,no_dated_shanghai_short_name_change_source_in_akshare_1_19_1,none,sh
+600036,2018-02-28,unknown,,,uncovered,no_dated_shanghai_short_name_change_source_in_akshare_1_19_1,none,sh
+600036,2018-03-30,unknown,,,uncovered,no_dated_shanghai_short_name_change_source_in_akshare_1_19_1,none,sh
+600519,2017-12-29,unknown,,,uncovered,no_dated_shanghai_short_name_change_source_in_akshare_1_19_1,none,sh
+600519,2018-01-31,unknown,,,uncovered,no_dated_shanghai_short_name_change_source_in_akshare_1_19_1,none,sh
+600519,2018-02-28,unknown,,,uncovered,no_dated_shanghai_short_name_change_source_in_akshare_1_19_1,none,sh
+600519,2018-03-30,unknown,,,uncovered,no_dated_shanghai_short_name_change_source_in_akshare_1_19_1,none,sh
+600030,2017-12-29,unknown,,,uncovered,no_dated_shanghai_short_name_change_source_in_akshare_1_19_1,none,sh
+600030,2018-01-31,unknown,,,uncovered,no_dated_shanghai_short_name_change_source_in_akshare_1_19_1,none,sh
+600030,2018-02-28,unknown,,,uncovered,no_dated_shanghai_short_name_change_source_in_akshare_1_19_1,none,sh
+600030,2018-03-30,unknown,,,uncovered,no_dated_shanghai_short_name_change_source_in_akshare_1_19_1,none,sh
+601318,2017-12-29,unknown,,,uncovered,no_dated_shanghai_short_name_change_source_in_akshare_1_19_1,none,sh
+601318,2018-01-31,unknown,,,uncovered,no_dated_shanghai_short_name_change_source_in_akshare_1_19_1,none,sh
+601318,2018-02-28,unknown,,,uncovered,no_dated_shanghai_short_name_change_source_in_akshare_1_19_1,none,sh
+601318,2018-03-30,unknown,,,uncovered,no_dated_shanghai_short_name_change_source_in_akshare_1_19_1,none,sh
+000063,2017-12-29,normal,中兴通讯,2006-10-09,covered,last_sz_short_name_rename_on_or_before_asof,AKShare:stock_info_sz_change_name:简称变更,sz
+000063,2018-01-31,normal,中兴通讯,2006-10-09,covered,last_sz_short_name_rename_on_or_before_asof,AKShare:stock_info_sz_change_name:简称变更,sz
+000063,2018-02-28,normal,中兴通讯,2006-10-09,covered,last_sz_short_name_rename_on_or_before_asof,AKShare:stock_info_sz_change_name:简称变更,sz
+000063,2018-03-30,normal,中兴通讯,2006-10-09,covered,last_sz_short_name_rename_on_or_before_asof,AKShare:stock_info_sz_change_name:简称变更,sz
+000333,2017-12-29,unknown,,,uncovered,no_rename_on_or_before_asof,AKShare:stock_info_sz_change_name:简称变更,sz
+000333,2018-01-31,unknown,,,uncovered,no_rename_on_or_before_asof,AKShare:stock_info_sz_change_name:简称变更,sz
+000333,2018-02-28,unknown,,,uncovered,no_rename_on_or_before_asof,AKShare:stock_info_sz_change_name:简称变更,sz
+000333,2018-03-30,unknown,,,uncovered,no_rename_on_or_before_asof,AKShare:stock_info_sz_change_name:简称变更,sz

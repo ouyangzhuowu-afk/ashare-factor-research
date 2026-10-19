@@ -1,0 +1,148 @@
+"""历史 ST/风险警示状态：仅用带生效日期的证据，禁止当前名单回填。"""
+
+from __future__ import annotations
+
+import re
+from typing import Iterable
+
+import pandas as pd
+
+# 简称前缀判定顺序：更具体的标记优先。
+_ST_PATTERNS = (
+    ("S*ST", re.compile(r"^S\*ST", re.I)),
+    ("*ST", re.compile(r"^\*ST", re.I)),
+    ("SST", re.compile(r"^SST", re.I)),
+    ("ST", re.compile(r"^ST", re.I)),
+)
+
+
+def classify_short_name(name: object) -> str:
+    """将证券简称归为 normal / ST / *ST / SST / S*ST / unknown。"""
+    if name is None or (isinstance(name, float) and pd.isna(name)):
+        return "unknown"
+    text = str(name).strip().replace(" ", "")
+    if not text:
+        return "unknown"
+    for label, pattern in _ST_PATTERNS:
+        if pattern.search(text):
+            return label
+    return "normal"
+
+
+def normalize_sz_rename_table(frame: pd.DataFrame) -> pd.DataFrame:
+    """规范化深交所简称变更表；缺关键列则报错，不静默填空。"""
+    required = {"变更日期", "证券代码", "变更前简称", "变更后简称"}
+    missing = required.difference(frame.columns)
+    if missing:
+        raise ValueError(f"深交所简称变更表缺列: {sorted(missing)}")
+    out = frame.copy()
+    out["证券代码"] = out["证券代码"].astype(str).str.zfill(6)
+    out["变更日期"] = pd.to_datetime(out["变更日期"], format="ISO8601", errors="coerce")
+    if out["变更日期"].isna().any():
+        raise ValueError("深交所简称变更表存在无法解析的变更日期")
+    out = out.sort_values(["证券代码", "变更日期", "变更后简称"]).reset_index(drop=True)
+    out["变更后状态"] = out["变更后简称"].map(classify_short_name)
+    out["变更前状态"] = out["变更前简称"].map(classify_short_name)
+    return out
+
+
+def status_asof(renames: pd.DataFrame, stock_id: str, asof: pd.Timestamp) -> dict:
+    """
+    用截至 asof（含当日）的最后一次简称变更推断当日状态。
+
+    若该代码在表中没有任何不晚于 asof 的变更，返回 coverage=uncovered。
+    不把“表中无记录”自动解释为从未 ST。
+    """
+    stock_id = str(stock_id).zfill(6)
+    asof = pd.Timestamp(asof).normalize()
+    subset = renames[renames["证券代码"].eq(stock_id) & renames["变更日期"].le(asof)]
+    if subset.empty:
+        return {
+            "stock_id": stock_id,
+            "asof_date": asof.strftime("%Y-%m-%d"),
+            "st_status": "unknown",
+            "short_name": None,
+            "evidence_date": None,
+            "coverage": "uncovered",
+            "reason": "no_rename_on_or_before_asof",
+            "source": "AKShare:stock_info_sz_change_name:简称变更",
+        }
+    last = subset.iloc[-1]
+    return {
+        "stock_id": stock_id,
+        "asof_date": asof.strftime("%Y-%m-%d"),
+        "st_status": last["变更后状态"],
+        "short_name": last["变更后简称"],
+        "evidence_date": last["变更日期"].strftime("%Y-%m-%d"),
+        "coverage": "covered",
+        "reason": "last_sz_short_name_rename_on_or_before_asof",
+        "source": "AKShare:stock_info_sz_change_name:简称变更",
+    }
+
+
+def evaluate_universe(
+    renames: pd.DataFrame,
+    stocks: Iterable[tuple[str, str]],
+    asof_dates: Iterable[pd.Timestamp],
+) -> pd.DataFrame:
+    """
+    对预选股票×截点输出状态行。
+
+    仅深市且 rename 表覆盖时为 covered；沪市明确标记无带日期来源。
+    """
+    rows = []
+    asof_list = [pd.Timestamp(d).normalize() for d in asof_dates]
+    for stock_id, exchange in stocks:
+        for asof in asof_list:
+            if exchange != "sz":
+                rows.append({
+                    "stock_id": str(stock_id).zfill(6),
+                    "exchange": exchange,
+                    "asof_date": asof.strftime("%Y-%m-%d"),
+                    "st_status": "unknown",
+                    "short_name": None,
+                    "evidence_date": None,
+                    "coverage": "uncovered",
+                    "reason": "no_dated_shanghai_short_name_change_source_in_akshare_1_19_1",
+                    "source": "none",
+                })
+                continue
+            row = status_asof(renames, stock_id, asof)
+            row["exchange"] = exchange
+            rows.append(row)
+    return pd.DataFrame(rows)
+
+
+def audit_delist_tables(sz_delist: pd.DataFrame | None, sh_delist: pd.DataFrame | None) -> dict:
+    """检查终止/暂停上市表主键唯一性与字段语义；不推断未出现股票为正常。"""
+    result = {
+        "sz": {"acquired": sz_delist is not None},
+        "sh": {"acquired": sh_delist is not None},
+        "usable_for_unique_historical_join": False,
+        "notes": [],
+    }
+    if sz_delist is not None and not sz_delist.empty:
+        codes = sz_delist["证券代码"].astype(str).str.zfill(6)
+        result["sz"].update({
+            "rows": int(len(sz_delist)),
+            "duplicate_codes": int(codes.duplicated().sum()),
+            "code_unique": bool(not codes.duplicated().any()),
+        })
+    if sh_delist is not None and not sh_delist.empty:
+        codes = sh_delist["公司代码"].astype(str).str.zfill(6)
+        result["sh"].update({
+            "rows": int(len(sh_delist)),
+            "duplicate_codes": int(codes.duplicated().sum()),
+            "code_unique": bool(not codes.duplicated().any()),
+            "date_column": "暂停上市日期",
+            "date_semantics": "upstream_adapter_names_DELIST_DATE_as_暂停上市日期_requires_review",
+        })
+        if codes.duplicated().any():
+            result["notes"].append("shanghai_delist_company_code_not_unique")
+    if result["sz"].get("code_unique") and result["sh"].get("code_unique"):
+        result["usable_for_unique_historical_join"] = True
+        result["notes"].append("unique_codes_only_prove_current_table_structure_not_full_history")
+    else:
+        result["notes"].append("cannot_join_historical_delisting_status_for_full_universe")
+    result["notes"].append("absence_from_current_delist_table_is_not_proof_of_normal_status_at_past_cutoff")
+    return result

@@ -1,0 +1,204 @@
+{
+  "snapshot_id": "P06-20261019T061500Z-status",
+  "window": {
+    "start": "2017-12-01",
+    "end": "2018-03-31"
+  },
+  "passed": 31,
+  "failed": 1,
+  "requests": [
+    {
+      "request": "sz_change_name_short",
+      "ok": true,
+      "detail": "rows=7494",
+      "path": "/workspace/data/raw/P06-20261019T061500Z-status/00_sz_stock_info_sz_change_name_short.csv"
+    },
+    {
+      "request": "dividend_000001",
+      "ok": true,
+      "detail": "rows=38",
+      "path": "/workspace/data/raw/P06-20261019T061500Z-status/div_000001_stock_history_dividend_detail.csv"
+    },
+    {
+      "request": "dividend_000002",
+      "ok": true,
+      "detail": "rows=36",
+      "path": "/workspace/data/raw/P06-20261019T061500Z-status/div_000002_stock_history_dividend_detail.csv"
+    },
+    {
+      "request": "dividend_603777",
+      "ok": true,
+      "detail": "rows=10",
+      "path": "/workspace/data/raw/P06-20261019T061500Z-status/div_603777_stock_history_dividend_detail.csv"
+    },
+    {
+      "request": "dividend_600000",
+      "ok": true,
+      "detail": "rows=26",
+      "path": "/workspace/data/raw/P06-20261019T061500Z-status/div_600000_stock_history_dividend_detail.csv"
+    },
+    {
+      "request": "dividend_600036",
+      "ok": true,
+      "detail": "rows=28",
+      "path": "/workspace/data/raw/P06-20261019T061500Z-status/div_600036_stock_history_dividend_detail.csv"
+    },
+    {
+      "request": "dividend_600519",
+      "ok": true,
+      "detail": "rows=31",
+      "path": "/workspace/data/raw/P06-20261019T061500Z-status/div_600519_stock_history_dividend_detail.csv"
+    },
+    {
+      "request": "dividend_600030",
+      "ok": true,
+      "detail": "rows=27",
+      "path": "/workspace/data/raw/P06-20261019T061500Z-status/div_600030_stock_history_dividend_detail.csv"
+    },
+    {
+      "request": "dividend_601318",
+      "ok": true,
+      "detail": "rows=41",
+      "path": "/workspace/data/raw/P06-20261019T061500Z-status/div_601318_stock_history_dividend_detail.csv"
+    },
+    {
+      "request": "dividend_000063",
+      "ok": true,
+      "detail": "rows=30",
+      "path": "/workspace/data/raw/P06-20261019T061500Z-status/div_000063_stock_history_dividend_detail.csv"
+    },
+    {
+      "request": "dividend_000333",
+      "ok": true,
+      "detail": "rows=15",
+      "path": "/workspace/data/raw/P06-20261019T061500Z-status/div_000333_stock_history_dividend_detail.csv"
+    },
+    {
+      "request": "share_change_000001",
+      "ok": true,
+      "detail": "rows=5",
+      "path": "/workspace/data/raw/P06-20261019T061500Z-status/share_000001_stock_share_change_cninfo.csv"
+    },
+    {
+      "request": "share_change_000002",
+      "ok": true,
+      "detail": "rows=3",
+      "path": "/workspace/data/raw/P06-20261019T061500Z-status/share_000002_stock_share_change_cninfo.csv"
+    },
+    {
+      "request": "share_change_603777",
+      "ok": true,
+      "detail": "rows=6",
+      "path": "/workspace/data/raw/P06-20261019T061500Z-status/share_603777_stock_share_change_cninfo.csv"
+    },
+    {
+      "request": "share_change_600000",
+      "ok": true,
+      "detail": "rows=6",
+      "path": "/workspace/data/raw/P06-20261019T061500Z-status/share_600000_stock_share_change_cninfo.csv"
+    },
+    {
+      "request": "share_change_600036",
+      "ok": true,
+      "detail": "rows=3",
+      "path": "/workspace/data/raw/P06-20261019T061500Z-status/share_600036_stock_share_change_cninfo.csv"
+    },
+    {
+      "request": "share_change_600519",
+      "ok": true,
+      "detail": "rows=3",
+      "path": "/workspace/data/raw/P06-20261019T061500Z-status/share_600519_stock_share_change_cninfo.csv"
+    },
+    {
+      "request": "share_change_600030",
+      "ok": true,
+      "detail": "rows=3",
+      "path": "/workspace/data/raw/P06-20261019T061500Z-status/share_600030_stock_share_change_cninfo.csv"
+    },
+    {
+      "request": "share_change_601318",
+      "ok": true,
+      "detail": "rows=3",
+      "path": "/workspace/data/raw/P06-20261019T061500Z-status/share_601318_stock_share_change_cninfo.csv"
+    },
+    {
+      "request": "share_change_000063",
+      "ok": true,
+      "detail": "rows=3",
+      "path": "/workspace/data/raw/P06-20261019T061500Z-status/share_000063_stock_share_change_cninfo.csv"
+    },
+    {
+      "request": "share_change_000333",
+      "ok": true,
+      "detail": "rows=10",
+      "path": "/workspace/data/raw/P06-20261019T061500Z-status/share_000333_stock_share_change_cninfo.csv"
+    },
+    {
+      "request": "sina_name_000001",
+      "ok": true,
+      "detail": "rows=3",
+      "path": "/workspace/data/raw/P06-20261019T061500Z-status/sina_name_000001_stock_info_change_name.csv"
+    },
+    {
+      "request": "sina_name_000002",
+      "ok": true,
+      "detail": "rows=3",
+      "path": "/workspace/data/raw/P06-20261019T061500Z-status/sina_name_000002_stock_info_change_name.csv"
+    },
+    {
+      "request": "sina_name_603777",
+      "ok": true,
+      "detail": "rows=0",
+      "path": "/workspace/data/raw/P06-20261019T061500Z-status/sina_name_603777_stock_info_change_name.csv"
+    },
+    {
+      "request": "sina_name_600000",
+      "ok": true,
+      "detail": "rows=2",
+      "path": "/workspace/data/raw/P06-20261019T061500Z-status/sina_name_600000_stock_info_change_name.csv"
+    },
+    {
+      "request": "sina_name_600036",
+      "ok": true,
+      "detail": "rows=2",
+      "path": "/workspace/data/raw/P06-20261019T061500Z-status/sina_name_600036_stock_info_change_name.csv"
+    },
+    {
+      "request": "sina_name_600519",
+      "ok": true,
+      "detail": "rows=2",
+      "path": "/workspace/data/raw/P06-20261019T061500Z-status/sina_name_600519_stock_info_change_name.csv"
+    },
+    {
+      "request": "sina_name_600030",
+      "ok": true,
+      "detail": "rows=2",
+      "path": "/workspace/data/raw/P06-20261019T061500Z-status/sina_name_600030_stock_info_change_name.csv"
+    },
+    {
+      "request": "sina_name_601318",
+      "ok": true,
+      "detail": "rows=0",
+      "path": "/workspace/data/raw/P06-20261019T061500Z-status/sina_name_601318_stock_info_change_name.csv"
+    },
+    {
+      "request": "sina_name_000063",
+      "ok": true,
+      "detail": "rows=2",
+      "path": "/workspace/data/raw/P06-20261019T061500Z-status/sina_name_000063_stock_info_change_name.csv"
+    },
+    {
+      "request": "sina_name_000333",
+      "ok": true,
+      "detail": "rows=0",
+      "path": "/workspace/data/raw/P06-20261019T061500Z-status/sina_name_000333_stock_info_change_name.csv"
+    },
+    {
+      "request": "current_st_em",
+      "ok": false,
+      "detail": "ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
+      "path": null
+    }
+  ],
+  "note": "ad_hoc_collection_normalized"
+}

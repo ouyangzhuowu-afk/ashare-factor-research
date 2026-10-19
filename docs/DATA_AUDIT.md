@@ -118,3 +118,22 @@ Tushare 官方 namechange（生效区间/公告日）及 stock_basic（L/D/P/退
 - https://www.sse.com.cn/disclosure/announcement/general/c/c_20171222_4438363.shtml
 - https://tushare.pro/document/2?doc_id=100
 - https://tushare.pro/document/2?doc_id=25
+
+## P06 最新进展（2026-10-19 UTC）
+
+快照 `P06-20261019T061500Z-status`。价格仍用 P05 原始日线，不改写 P05 面板字节。
+
+| 项目 | 本段实际证据 | 判断 |
+| --- | --- | --- |
+| 深市历史简称/ST 代理 | `stock_info_sz_change_name(简称变更)` 7494 行，含变更日期 | 可用最后一次不晚于截点的变更后简称分类；非公告全文 |
+| 000001/000002/000063 | 四截点均为 normal 且 covered | 可清除这 12 行的 historical_st_unknown |
+| 000333 | 表中无截至截点更名 | 保持 unknown，不用当前简称回填 |
+| 沪市历史 ST | AKShare 1.19.1 无带日期沪市简称变更；新浪曾用名无日期 | 六股×四月全部 unknown |
+| 当前 ST 名单 | 请求失败；即便成功也禁止回填 | 未使用 |
+| 退市覆盖 | 深市终止表代码唯一；沪市 6 个公司代码重复且字段为暂停上市日期 | 不可宣称历史未退市已核验 |
+| 股本独立对照 | 巨潮已流通股份按万股×10000；000001 等可对齐，000002/000333 有未匹配跳变 | 部分数值线索，非完整事件核验 |
+| 分红/复权事件 | 本窗口十股除权除息日记录为 0 | 后复权独立事件核验未完成 |
+
+overlay 面板 40 行仍全部 eligible=unknown（退市历史状态仍 unknown）。
+`formal_research_ready=false`。详见 `docs/P06_RUNBOOK.md` 与
+`reports/P06-20261019T061500Z-status/status_audit.json`。

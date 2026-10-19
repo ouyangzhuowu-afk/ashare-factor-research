@@ -1,0 +1,169 @@
+"""历史 ST 与公司行动核验的离线边界测试；不用真实快照当通过条件。"""
+
+import unittest
+
+import pandas as pd
+
+from src.ashare_size.data.corp_actions import (
+    cninfo_shares_to_shares,
+    match_share_events,
+    summarize_corp_action_universe,
+    audit_stock_corp_actions,
+)
+from src.ashare_size.data.status_events import (
+    classify_short_name,
+    normalize_sz_rename_table,
+    status_asof,
+    evaluate_universe,
+    audit_delist_tables,
+)
+from scripts.build_panel import build_monthly
+from tests.test_panel import synthetic_frames
+
+
+class StatusEventTests(unittest.TestCase):
+    def test_classify_short_name(self):
+        self.assertEqual(classify_short_name("*ST海润"), "*ST")
+        self.assertEqual(classify_short_name("S*ST佳电"), "S*ST")
+        self.assertEqual(classify_short_name("ST星源"), "ST")
+        self.assertEqual(classify_short_name("平安银行"), "normal")
+        self.assertEqual(classify_short_name(""), "unknown")
+
+    def test_status_asof_uses_last_rename_not_current_list(self):
+        renames = normalize_sz_rename_table(pd.DataFrame({
+            "变更日期": ["2012-08-02", "2018-02-01"],
+            "证券代码": ["000001", "000001"],
+            "变更前简称": ["深发展Ａ", "平安银行"],
+            "变更后简称": ["平安银行", "*ST示例"],
+        }))
+        before = status_asof(renames, "000001", "2018-01-31")
+        after = status_asof(renames, "000001", "2018-02-28")
+        missing = status_asof(renames, "000333", "2018-01-31")
+        self.assertEqual(before["st_status"], "normal")
+        self.assertEqual(before["coverage"], "covered")
+        self.assertEqual(after["st_status"], "*ST")
+        self.assertEqual(missing["coverage"], "uncovered")
+        self.assertEqual(missing["st_status"], "unknown")
+
+    def test_evaluate_universe_marks_shanghai_uncovered(self):
+        renames = normalize_sz_rename_table(pd.DataFrame({
+            "变更日期": ["2012-08-02"],
+            "证券代码": ["000001"],
+            "变更前简称": ["深发展Ａ"],
+            "变更后简称": ["平安银行"],
+        }))
+        frame = evaluate_universe(
+            renames,
+            [("000001", "sz"), ("600000", "sh")],
+            ["2017-12-29"],
+        )
+        sz = frame[frame.stock_id.eq("000001")].iloc[0]
+        sh = frame[frame.stock_id.eq("600000")].iloc[0]
+        self.assertEqual(sz["coverage"], "covered")
+        self.assertEqual(sh["coverage"], "uncovered")
+        self.assertIn("shanghai", sh["reason"])
+
+    def test_delist_duplicate_blocks_unique_join(self):
+        sz = pd.DataFrame({"证券代码": ["000001"], "终止上市日期": ["2019-01-01"]})
+        sh = pd.DataFrame({
+            "公司代码": ["600190", "600190"],
+            "暂停上市日期": ["2025-07-28", "2025-07-28"],
+        })
+        audit = audit_delist_tables(sz, sh)
+        self.assertFalse(audit["usable_for_unique_historical_join"])
+        self.assertEqual(audit["sh"]["duplicate_codes"], 1)
+
+    def test_share_match_wan_shares_and_unmatched(self):
+        daily = pd.DataFrame({
+            "date": pd.to_datetime(["2017-12-29", "2018-01-02"]),
+            "outstanding_share": [1.0e10, 16917983372.0],
+            "close": [10.0, 10.0],
+        })
+        cninfo = pd.DataFrame({
+            "变动日期": ["2017-12-31"],
+            "已流通股份": [1691798.3372],
+            "总股本": [1717041.1366],
+            "变动原因": ["定期报告"],
+        })
+        matched = match_share_events(daily, cninfo, "2017-12-01", "2018-03-31")
+        self.assertTrue(matched["all_daily_jumps_matched"])
+        self.assertEqual(cninfo_shares_to_shares(1691798.3372), 16917983372.0)
+
+        bad = match_share_events(
+            daily,
+            pd.DataFrame({"变动日期": ["2017-12-31"], "已流通股份": [1.0], "总股本": [1.0], "变动原因": ["x"]}),
+            "2017-12-01",
+            "2018-03-31",
+        )
+        self.assertFalse(bad["all_daily_jumps_matched"])
+
+    def test_panel_clears_st_unknown_only_when_covered_normal(self):
+        frames = synthetic_frames()
+        lookup = {
+            ("000001", "2017-12-29"): {
+                "st_status": "normal", "coverage": "covered",
+                "source": "AKShare:stock_info_sz_change_name:简称变更",
+            },
+            ("000001", "2018-01-31"): {
+                "st_status": "normal", "coverage": "covered",
+                "source": "AKShare:stock_info_sz_change_name:简称变更",
+            },
+            ("000001", "2018-02-28"): {
+                "st_status": "normal", "coverage": "covered",
+                "source": "AKShare:stock_info_sz_change_name:简称变更",
+            },
+            ("000001", "2018-03-30"): {
+                "st_status": "normal", "coverage": "covered",
+                "source": "AKShare:stock_info_sz_change_name:简称变更",
+            },
+        }
+        panel, evidence, _, audit = build_monthly(frames, "SIM-P06", status_lookup=lookup)
+        one = panel[panel.stock_id.eq("000001")]
+        self.assertTrue(one.exclusion_reason.str.contains("historical_st_unknown").eq(False).all())
+        # 退市历史覆盖仍未知，故仍不可正式研究 / 仍非 true。
+        self.assertTrue(one.eligible.ne("true").all())
+        self.assertTrue(one.exclusion_reason.str.contains("historical_delisting_status_unknown").all())
+        self.assertEqual(set(evidence.loc[evidence.stock_id.eq("000001"), "historical_st"]), {"normal"})
+        other = panel[panel.stock_id.eq("600000")]
+        self.assertTrue(other.exclusion_reason.str.contains("historical_st_unknown").all())
+        self.assertFalse(audit["formal_research_ready"])
+
+    def test_st_flag_becomes_false_not_true(self):
+        frames = synthetic_frames()
+        lookup = {("000001", d): {
+            "st_status": "*ST", "coverage": "covered",
+            "source": "AKShare:stock_info_sz_change_name:简称变更",
+        } for d in ["2017-12-29", "2018-01-31", "2018-02-28", "2018-03-30"]}
+        panel, _, _, _ = build_monthly(frames, "SIM-P06", status_lookup=lookup)
+        one = panel[panel.stock_id.eq("000001")]
+        self.assertTrue((one.eligible == "false").all())
+        self.assertTrue(one.exclusion_reason.str.contains("historical_st_*ST", regex=False).all())
+
+    def test_corp_summary_never_claims_full_verification(self):
+        daily = pd.DataFrame({
+            "date": pd.to_datetime(["2017-12-29", "2018-01-02"]),
+            "outstanding_share": [1.0e10, 16917983372.0],
+            "close": [10.0, 11.0],
+        })
+        result = audit_stock_corp_actions(
+            "000001",
+            daily,
+            daily.assign(close=daily["close"] * 2),
+            pd.DataFrame({
+                "变动日期": ["2017-12-31"],
+                "已流通股份": [1691798.3372],
+                "总股本": [1717041.1366],
+                "变动原因": ["定期报告"],
+            }),
+            pd.DataFrame({"除权除息日": [], "派息": [], "送股": [], "转增": []}),
+            "2017-12-01",
+            "2018-03-31",
+        )
+        summary = summarize_corp_action_universe([result])
+        self.assertFalse(result["independent_corp_action_verified"])
+        self.assertFalse(summary["independent_corp_action_verified"])
+        self.assertEqual(summary["dividends_in_window_total"], 0)
+
+
+if __name__ == "__main__":
+    unittest.main()

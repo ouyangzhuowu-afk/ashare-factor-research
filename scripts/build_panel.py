@@ -85,11 +85,17 @@ def positive(value):
         return None
 
 
-def build_monthly(frames, snapshot):
-    """构造所有预选股票×月份，失败股票仍有不可用记录，不按收益选样。"""
+def build_monthly(frames, snapshot, status_lookup=None):
+    """构造所有预选股票×月份，失败股票仍有不可用记录，不按收益选样。
+
+    status_lookup 可选：键为 (stock_id, asof_date YYYY-MM-DD)，值为
+    {st_status, coverage, source, ...}。仅当 coverage=covered 时移除
+    historical_st_unknown；沪市或无日期证据仍保持 unknown。
+    """
     calendar = calendar_period(frames.get(("tool_trade_date_hist_sina", "market", ""), pd.DataFrame()))
     cuts = pd.Series(calendar, index=calendar).groupby(calendar.to_period("M")).max()
     listing = listing_dates(frames)
+    status_lookup = status_lookup or {}
     rows, evidence, coverage = [], [], {}
     for stock_id, exchange in STOCKS:
         raw = prepare_daily(frames.get(("stock_zh_a_daily", stock_id, "")), calendar)
@@ -113,16 +119,29 @@ def build_monthly(frames, snapshot):
             if len(match) == 1:
                 delist_date = pd.to_datetime(match.iloc[0]["终止上市日期"], format="ISO8601", errors="coerce")
         for month, cutoff in cuts.items():
-            known_bad, unknown = [], ["historical_st_unknown"]
-            row = {"stock_id": stock_id, "signal_month": str(month), "asof_date": cutoff.strftime("%Y-%m-%d"),
+            asof_key = cutoff.strftime("%Y-%m-%d")
+            status = status_lookup.get((stock_id, asof_key), {})
+            st_covered = status.get("coverage") == "covered" and status.get("st_status") not in (None, "unknown")
+            known_bad, unknown = [], []
+            if st_covered:
+                if status["st_status"] != "normal":
+                    known_bad.append(f"historical_st_{status['st_status']}")
+            else:
+                unknown.append("historical_st_unknown")
+            row = {"stock_id": stock_id, "signal_month": str(month), "asof_date": asof_key,
                    "price_date": None, "close_raw": None, "close_adjusted": None, "market_cap": None,
                    "cap_type": "unknown", "eligible": "unknown", "exclusion_reason": "",
                    "source": "AKShare:stock_zh_a_daily:Sina;calendar:tool_trade_date_hist_sina;listing:exchange_current_table_date_only",
                    "snapshot_id": snapshot}
-            detail = {"stock_id": stock_id, "signal_month": str(month), "historical_st": "unknown",
+            detail = {"stock_id": stock_id, "signal_month": str(month),
+                      "historical_st": status.get("st_status", "unknown"),
+                      "historical_st_coverage": status.get("coverage", "uncovered"),
+                      "historical_st_source": status.get("source"),
                       "listing_date": None, "listing_source": None, "listing_age_pass": "unknown",
                       "delisting_status": "unknown", "shares_date": None, "outstanding_share": None,
                       "stale_price": None, "snapshot_id": snapshot}
+            if st_covered and status.get("source"):
+                row["source"] = row["source"] + ";st:" + status["source"]
             if stock_id in listing:
                 date, endpoint = listing[stock_id]
                 detail.update(listing_date=date.strftime("%Y-%m-%d"), listing_source=endpoint,
@@ -188,7 +207,8 @@ def build_monthly(frames, snapshot):
              "reason_counts": panel["exclusion_reason"].str.split(";").explode().value_counts().to_dict(),
              "coverage": coverage, "formal_research_ready": False,
              "sample_scope": "fixed_process_development_not_historical_market_universe",
-             "historical_st": "not_obtained", "corporate_action_independent_check": "not_completed",
+             "historical_st": "partial_sz_rename_table_only" if status_lookup else "not_obtained",
+             "corporate_action_independent_check": "not_completed",
              "decision": "仅供面板流程核验；B 只能排序 eligible=true，当前不得正式分组或给出收益结论。"}
     return panel, pd.DataFrame(evidence), pd.DataFrame({"trade_date": calendar.strftime("%Y-%m-%d")}), audit
 
