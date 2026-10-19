@@ -10,10 +10,10 @@
 | 阶段 | 本地状态 | 仓库状态 | 验收证据 |
 | --- | --- | --- | --- |
 | 共同约定 | 已读取 AGENTS.md 与角色补充 | 已合并 PR #2 → main (`c78ef5d`) | https://github.com/ouyangzhuowu-afk/Quant/pull/2 |
-| P01 环境与接口 | 已实施并检查通过 | 本分支同步中 | reports/P01_DELIVERY.md |
+| P01 环境与接口 | 已实施并检查通过 | PR #3 待审 | reports/P01_DELIVERY.md |
 | P02 B 复现 | 待 B 执行 | 未知 | 不代替 B 确认 |
-| P03 真实数据试取 | 已执行并审计；旧快照恢复并验证 8 份摘要 | 本分支同步中 | reports/P03-20261009T165851Z-e94b7403 |
-| P05 参考证据与面板 | 十股四月、40 行；日历与上市日期取得；22 项测试通过 | 本分支同步中 | reports/P05_DELIVERY.md、reports/P05-20261010T015927Z-59788f32 |
+| P03 真实数据试取 | 已执行并审计；旧快照恢复并验证 8 份摘要 | PR #3 待审 | reports/P03-20261009T165851Z-e94b7403 |
+| P05 参考证据与面板 | 十股四月、40 行；日历与上市日期取得；22 项测试通过 | PR #3 待审 | reports/P05_DELIVERY.md、reports/P05-20261010T015927Z-59788f32 |
 | 正式研究 | 未开始；40 行全为 eligible=unknown，每月 true=0 | 未开始 | 历史状态与独立公司行动门槛未通过 |
 
 2026-10-19：A 已连接仓库，审阅并合并 B 的 PR #2（AGENTS.md、AGENT_ROLE_A/B）。
