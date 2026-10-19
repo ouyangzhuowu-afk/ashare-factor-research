@@ -1,0 +1,32 @@
+{
+  "test_methods": 6,
+  "runtime_cases": 20,
+  "accepted_runtime_cases": [
+    [
+      12,
+      64,
+      true
+    ]
+  ],
+  "pinned_packages": 14,
+  "monthly_columns": 12,
+  "core_native_integrity": {
+    "numpy": {
+      "checked": 20,
+      "bad": []
+    },
+    "pandas": {
+      "checked": 44,
+      "bad": []
+    },
+    "matplotlib": {
+      "checked": 8,
+      "bad": []
+    }
+  },
+  "isolated_environment": "PASS",
+  "outside_venv_rejected": true,
+  "pip_check": "No broken requirements found.",
+  "real_market_requests": 0,
+  "P03_executed": false
+}

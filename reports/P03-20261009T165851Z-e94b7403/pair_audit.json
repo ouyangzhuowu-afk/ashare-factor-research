@@ -1,0 +1,41 @@
+{
+  "pairs": {
+    "000001": {
+      "common_dates": 80,
+      "unpaired_dates": 0,
+      "shares_mismatch_dates": 0,
+      "cap_type": "float",
+      "cap_inverse_check": true,
+      "formal_panel_ready": false,
+      "cross_source": {
+        "common_dates": 80,
+        "raw_close_mismatch": 0,
+        "volume_hands_to_shares_mismatch": 0
+      },
+      "share_changes": 1
+    },
+    "000002": {
+      "common_dates": 80,
+      "unpaired_dates": 0,
+      "shares_mismatch_dates": 0,
+      "cap_type": "float",
+      "cap_inverse_check": true,
+      "formal_panel_ready": false,
+      "share_changes": 1
+    },
+    "603777": {
+      "common_dates": 80,
+      "unpaired_dates": 0,
+      "shares_mismatch_dates": 0,
+      "cap_type": "float",
+      "cap_inverse_check": true,
+      "formal_panel_ready": false,
+      "share_changes": 0
+    }
+  },
+  "formal_panel_ready": false,
+  "listing_dates": "requires_separate_evidence",
+  "historical_st": "not_obtained",
+  "delisted_coverage": "not_obtained",
+  "calendar": "not_obtained"
+}

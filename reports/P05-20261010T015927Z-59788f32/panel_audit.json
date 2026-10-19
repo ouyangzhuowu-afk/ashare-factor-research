@@ -1,0 +1,179 @@
+{
+  "snapshot_id": "P05-20261010T015927Z-59788f32",
+  "rows": 40,
+  "stocks": 10,
+  "months": 4,
+  "calendar_rows": 80,
+  "month_ends": {
+    "2017-12": "2017-12-29",
+    "2018-01": "2018-01-31",
+    "2018-02": "2018-02-28",
+    "2018-03": "2018-03-30"
+  },
+  "calendar_crosscheck_notices": [
+    "https://www.sse.com.cn/disclosure/announcement/general/c/c_20161222_4218613.shtml",
+    "https://www.sse.com.cn/disclosure/announcement/general/c/c_20171222_4438363.shtml"
+  ],
+  "listing_dates_obtained": 10,
+  "eligible_counts": {
+    "unknown": 40
+  },
+  "reason_counts": {
+    "historical_st_unknown": 40,
+    "historical_delisting_status_unknown": 40
+  },
+  "coverage": {
+    "000001": {
+      "raw_rows": 80,
+      "adjusted_rows": 80,
+      "missing_raw_trade_dates": [],
+      "pair_audit": {
+        "common_dates": 80,
+        "unpaired_dates": 0,
+        "shares_mismatch_dates": 0,
+        "cap_type": "float",
+        "cap_inverse_check": true,
+        "formal_panel_ready": false
+      },
+      "observed_share_changes": 1
+    },
+    "000002": {
+      "raw_rows": 80,
+      "adjusted_rows": 80,
+      "missing_raw_trade_dates": [],
+      "pair_audit": {
+        "common_dates": 80,
+        "unpaired_dates": 0,
+        "shares_mismatch_dates": 0,
+        "cap_type": "float",
+        "cap_inverse_check": true,
+        "formal_panel_ready": false
+      },
+      "observed_share_changes": 1
+    },
+    "603777": {
+      "raw_rows": 80,
+      "adjusted_rows": 80,
+      "missing_raw_trade_dates": [],
+      "pair_audit": {
+        "common_dates": 80,
+        "unpaired_dates": 0,
+        "shares_mismatch_dates": 0,
+        "cap_type": "float",
+        "cap_inverse_check": true,
+        "formal_panel_ready": false
+      },
+      "observed_share_changes": 0
+    },
+    "600000": {
+      "raw_rows": 80,
+      "adjusted_rows": 80,
+      "missing_raw_trade_dates": [],
+      "pair_audit": {
+        "common_dates": 80,
+        "unpaired_dates": 0,
+        "shares_mismatch_dates": 0,
+        "cap_type": "float",
+        "cap_inverse_check": true,
+        "formal_panel_ready": false
+      },
+      "observed_share_changes": 0
+    },
+    "600036": {
+      "raw_rows": 80,
+      "adjusted_rows": 80,
+      "missing_raw_trade_dates": [],
+      "pair_audit": {
+        "common_dates": 80,
+        "unpaired_dates": 0,
+        "shares_mismatch_dates": 0,
+        "cap_type": "float",
+        "cap_inverse_check": true,
+        "formal_panel_ready": false
+      },
+      "observed_share_changes": 0
+    },
+    "600519": {
+      "raw_rows": 80,
+      "adjusted_rows": 80,
+      "missing_raw_trade_dates": [],
+      "pair_audit": {
+        "common_dates": 80,
+        "unpaired_dates": 0,
+        "shares_mismatch_dates": 0,
+        "cap_type": "float",
+        "cap_inverse_check": true,
+        "formal_panel_ready": false
+      },
+      "observed_share_changes": 0
+    },
+    "600030": {
+      "raw_rows": 80,
+      "adjusted_rows": 80,
+      "missing_raw_trade_dates": [],
+      "pair_audit": {
+        "common_dates": 80,
+        "unpaired_dates": 0,
+        "shares_mismatch_dates": 0,
+        "cap_type": "float",
+        "cap_inverse_check": true,
+        "formal_panel_ready": false
+      },
+      "observed_share_changes": 0
+    },
+    "601318": {
+      "raw_rows": 80,
+      "adjusted_rows": 80,
+      "missing_raw_trade_dates": [],
+      "pair_audit": {
+        "common_dates": 80,
+        "unpaired_dates": 0,
+        "shares_mismatch_dates": 0,
+        "cap_type": "float",
+        "cap_inverse_check": true,
+        "formal_panel_ready": false
+      },
+      "observed_share_changes": 0
+    },
+    "000063": {
+      "raw_rows": 80,
+      "adjusted_rows": 80,
+      "missing_raw_trade_dates": [],
+      "pair_audit": {
+        "common_dates": 80,
+        "unpaired_dates": 0,
+        "shares_mismatch_dates": 0,
+        "cap_type": "float",
+        "cap_inverse_check": true,
+        "formal_panel_ready": false
+      },
+      "observed_share_changes": 0
+    },
+    "000333": {
+      "raw_rows": 80,
+      "adjusted_rows": 80,
+      "missing_raw_trade_dates": [],
+      "pair_audit": {
+        "common_dates": 80,
+        "unpaired_dates": 0,
+        "shares_mismatch_dates": 0,
+        "cap_type": "float",
+        "cap_inverse_check": true,
+        "formal_panel_ready": false
+      },
+      "observed_share_changes": 3
+    }
+  },
+  "formal_research_ready": false,
+  "sample_scope": "fixed_process_development_not_historical_market_universe",
+  "historical_st": "not_obtained",
+  "corporate_action_independent_check": "not_completed",
+  "decision": "仅供面板流程核验；B 只能排序 eligible=true，当前不得正式分组或给出收益结论。",
+  "output_sha256": {
+    "calendar.csv": "1eac3164b3d0feb06dd1ef5ddac8f7167279c6471d9f59759e52390edf520c6b",
+    "monthly_panel.csv": "a752057d38bf45e6427b9b7fcbdbfe873215f202c4be8adbf69c8d588a13dc05",
+    "panel_evidence.csv": "396082ca4180b58feb564cb32da876581e0255a488a8614049fd5fcb2e72f283"
+  },
+  "requests": 25,
+  "passed_requests": 24
+}

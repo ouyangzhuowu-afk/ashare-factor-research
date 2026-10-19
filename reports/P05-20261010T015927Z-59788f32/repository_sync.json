@@ -1,0 +1,33 @@
+{
+  "repository_url": "https://github.com/ouyangzhuowu-afk/Quant",
+  "checked_date_utc": "2026-10-19",
+  "authorization": "User (A) authorized review+merge of B PR #2 and sync of A P01/P03/P05 onto a task branch; automatic merge of A's branch not assumed",
+  "prior_blockers_cleared": {
+    "github_auth": true,
+    "remote_rules_read": true,
+    "pr2_merged": true,
+    "pr2_sha": "c78ef5d09534a4341a043b1e1745cfb3d7539e1a"
+  },
+  "import_source": "Quant_All_Outputs_20261010/stage_packages/Ashare_A_P05_git_payload.zip",
+  "excluded_from_git": [
+    "data/raw/*",
+    "data/processed/*",
+    "data/cache/*",
+    ".venv"
+  ],
+  "preserved_remote_files": [
+    "AGENTS.md",
+    "docs/AGENT_ROLE_A.md",
+    "docs/AGENT_ROLE_B.md"
+  ],
+  "branch": "cursor/sync-a-p01-p05-progress-ded2",
+  "commit": "1e100b7220809ac58fea359febd92e4641275c8f",
+  "pull_request": null,
+  "pushed": false,
+  "pending_stages_on_branch": [
+    "P01",
+    "P03",
+    "P05"
+  ],
+  "next_action": "Push task branch, open PR for B review; do not force-push or auto-merge A's branch"
+}

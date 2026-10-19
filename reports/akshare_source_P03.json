@@ -1,0 +1,27 @@
+{
+  "akshare_version": "1.19.1",
+  "functions": [
+    {
+      "endpoint": "stock_zh_a_hist",
+      "signature": "(symbol: str = '000001', period: str = 'daily', start_date: str = '19700101', end_date: str = '20500101', adjust: str = '', timeout: float = None) -> pandas.core.frame.DataFrame",
+      "code_sha256": "b721f65c1dcb55414e2f88cd20d9664208dcf090f52e2270fbe74916b6f201c7",
+      "outstanding_share_times_10000": false,
+      "upstream_ffill": false
+    },
+    {
+      "endpoint": "stock_zh_a_daily",
+      "signature": "(symbol: str = 'sh603843', start_date: str = '19900101', end_date: str = '21000118', adjust: str = '') -> pandas.core.frame.DataFrame",
+      "code_sha256": "168f97acbacc65139e590476d9a22a0b763b14c31561762d8c264aaeceea8f47",
+      "outstanding_share_times_10000": true,
+      "upstream_ffill": true
+    },
+    {
+      "endpoint": "stock_individual_info_em",
+      "signature": "(symbol: str = '603777', timeout: float = None) -> pandas.core.frame.DataFrame",
+      "code_sha256": "7f293e6cf53a3729317874d44999082393a62343161a70a825f8f19f18f7a3a3",
+      "outstanding_share_times_10000": false,
+      "upstream_ffill": false
+    }
+  ],
+  "documentation": "https://akshare.akfamily.xyz/data/stock/stock.html"
+}

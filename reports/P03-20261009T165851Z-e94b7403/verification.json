@@ -1,0 +1,19 @@
+{
+  "test_methods": 14,
+  "request_counts": {
+    "total": 15,
+    "passed": 8,
+    "failed": 7
+  },
+  "stocks_with_sina_pairs": 3,
+  "stock_days": 240,
+  "locked_packages": 38,
+  "cli_invalid_arguments_rejected": true,
+  "raw_snapshot_hashes_verified": true,
+  "same_day_shares_and_cap_inverse_checks": "PASS",
+  "cross_source_raw_close_and_volume_000001": "PASS",
+  "formal_panel_ready": false,
+  "github_sync": "pending_authentication",
+  "pip_check": "No broken requirements found.",
+  "environment": "PASS"
+}
