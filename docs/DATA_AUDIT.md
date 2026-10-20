@@ -137,3 +137,20 @@ Tushare 官方 namechange（生效区间/公告日）及 stock_basic（L/D/P/退
 overlay 面板 40 行仍全部 eligible=unknown（退市历史状态仍 unknown）。
 `formal_research_ready=false`。详见 `docs/P06_RUNBOOK.md` 与
 `reports/P06-20261019T061500Z-status/status_audit.json`。
+
+## 第二周源探查与覆盖矩阵（2026-10-20）
+
+计划：`docs/WEEK2_COVERAGE_PLAN.md`。证据目录：`reports/P06-source-survey/`。
+
+| 候选 | 结果 | 对历史 ST 的含义 |
+| --- | --- | --- |
+| `stock_info_sz_change_name(简称变更)` | 有变更日期；仅深市 | 深市可用（P06 已用） |
+| `stock_info_change_name` | 曾用名无生效日期 | 不可放行 |
+| `stock_info_sh_change_name` | AKShare 1.19.1 **不存在** | 不可放行 |
+| `stock_zh_a_st_em` | 仅当日名单 | 禁止回填 |
+| 巨潮披露关键词「风险警示/ST/特别处理」 | 600000/000001 窗口样例 0 行 | **空≠非 ST**；保持 unknown |
+| 000333 等无截至截点更名 | 表空 | 保持 unknown，不回填当前简称 |
+
+离线矩阵：`scripts/build_coverage_matrix.py` →
+`reports/WEEK2-coverage-matrix/coverage_matrix.json`（十股×时期×字段；
+`formal_research_ready=false`）。可重放探查：`scripts/probe_status_sources.py --live`。

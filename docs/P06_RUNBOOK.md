@@ -45,3 +45,15 @@ python3.12 -m venv .venv
 - `reports/P06-20261019T061500Z-status/corp_action_by_stock.json`
 - `reports/P06-20261019T061500Z-status/collection_log.json`
 - `reports/P06_DELIVERY.md`
+
+## 第二周覆盖矩阵与源探查（2026-10-20）
+
+```bash
+.venv/bin/python scripts/build_coverage_matrix.py
+.venv/bin/python scripts/probe_status_sources.py          # 核对已有证据
+.venv/bin/python scripts/probe_status_sources.py --live   # 联网重跑探查
+```
+
+- 计划：`docs/WEEK2_COVERAGE_PLAN.md`
+- 矩阵：`reports/WEEK2-coverage-matrix/coverage_matrix.json`
+- 探查：`reports/P06-source-survey/`

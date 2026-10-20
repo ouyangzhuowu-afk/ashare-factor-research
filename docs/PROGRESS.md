@@ -16,7 +16,15 @@
 | P05 参考证据与面板 | 十股四月、40 行；全 unknown | 已合并 PR #3 | reports/P05_DELIVERY.md |
 | 第一周复盘 | 四项 OK 已齐 | 已合并 PR #7 | docs/WEEK1_REVIEW.md |
 | P06 历史状态与公司行动 | 深市 3 股 ST 可覆盖；沪市/退市/复权仍缺口 | PR #4 本分支 | reports/P06_DELIVERY.md、reports/P06-20261019T061500Z-status |
+| 第二周覆盖审计 | 计划+源探查+离线矩阵生成器已落盘 | PR #4 本分支 | docs/WEEK2_COVERAGE_PLAN.md、reports/P06-source-survey/、reports/WEEK2-coverage-matrix/ |
 | 正式研究 | 未开始 | 未开始 | 历史状态与独立公司行动门槛未通过 |
+
+2026-10-20（本段）：完成第二周覆盖审计首段。起草
+`docs/WEEK2_COVERAGE_PLAN.md`；联网探查确认 AKShare 1.19.1 无带日期沪市
+简称变更、巨潮 ST 关键词样例 0 行（空≠非 ST），证据在
+`reports/P06-source-survey/`；新增离线覆盖矩阵生成器与原因码文档，产出
+`reports/WEEK2-coverage-matrix/coverage_matrix.json`。沪市与 000333 仍
+unknown；`formal_research_ready=false`。未全市场下载、未回填当前 ST。
 
 2026-10-20：A 交叉运行 B 的 PR #5（37 测试 + demo 净值核对）并通过；确认
 协议差异见 docs/A_PROTOCOL_CONFIRMATION.md。已合并 PR #3 与 #5；第一周复盘
@@ -29,9 +37,9 @@ OK 见 PR #7 / docs/WEEK1_REVIEW.md。
 000333 仍有未匹配跳变，独立公司行动/后复权核验未完成。formal_research_ready
 仍为 false。
 
-下一段：补沪市带日期 ST/简称区间，处理无更名记录股票的名称路径，起草
-2018–2025 覆盖审计计划，继续独立股本/复权事件核验。门槛解决前不扩大正式
-研究、不声称全市场覆盖。
+下一段：另寻交易所公告库等带日期沪市 ST 源；对 000002/000333 未匹配股本
+跳变逐条写差异；按时期分段小批取日历与日线并回填矩阵。门槛解决前不扩大
+正式研究、不声称全市场覆盖。
 
 每段同步流程：先更新远程并读适用规则 → 在任务分支实施 → 运行正常
 与边界检查 → 更新本文件与审计 → 提交并推送 → 核对远程提交回执 → 记录

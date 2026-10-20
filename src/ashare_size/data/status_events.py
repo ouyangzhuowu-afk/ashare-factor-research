@@ -7,6 +7,25 @@ from typing import Iterable
 
 import pandas as pd
 
+# 覆盖原因码：写入审计行与覆盖矩阵，禁止把空结果写成非 ST。
+COVERAGE_REASON_CODES = {
+    "last_sz_short_name_rename_on_or_before_asof": (
+        "深市简称变更表有截至截点的最后一次变更；可分类，非公告全文。"
+    ),
+    "no_rename_on_or_before_asof": (
+        "深市表中无截至截点更名；保持 unknown，不把当前简称回填。"
+    ),
+    "no_dated_shanghai_short_name_change_source_in_akshare_1_19_1": (
+        "AKShare 1.19.1 无带日期沪市简称变更；源探查见 reports/P06-source-survey。"
+    ),
+    "cninfo_keyword_empty_not_proof_of_non_st": (
+        "巨潮关键词检索空结果≠非 ST；不得据此放行历史状态。"
+    ),
+    "current_st_list_forbidden_for_backfill": (
+        "stock_zh_a_st_em 等仅当日名单，禁止回填历史截点。"
+    ),
+}
+
 # 简称前缀判定顺序：更具体的标记优先。
 _ST_PATTERNS = (
     ("S*ST", re.compile(r"^S\*ST", re.I)),
