@@ -1,0 +1,19 @@
+{
+  "protocol_version": "1.1",
+  "updated_on": "2026-10-20",
+  "period_key": "return_month",
+  "research_period_assignment": "exit_month",
+  "execution_period_assignment": "entry_month",
+  "phases": [
+    {"name": "development", "start": "2018-01", "end": "2021-12"},
+    {"name": "validation", "start": "2022-01", "end": "2022-12"},
+    {"name": "stability", "start": "2023-01", "end": "2024-12"},
+    {"name": "final_test", "start": "2025-01", "end": "2025-12"}
+  ],
+  "final_test_prior_exposure": "unverified",
+  "final_test_released": false,
+  "reader_enforcement_implemented": false,
+  "boundary_label_policy": "exclude_from_fit_or_selection_if_exit_crosses_next_phase_start",
+  "warmup_required_trading_days": 120,
+  "execution_exit_buffer_month": "2026-01"
+}
