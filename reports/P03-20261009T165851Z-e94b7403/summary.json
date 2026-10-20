@@ -1,0 +1,9 @@
+{
+  "snapshot_id": "P03-20261009T165851Z-e94b7403",
+  "requests": 15,
+  "passed_checks": 8,
+  "data_ready_for_panel": false,
+  "historical_st": "not_obtained",
+  "delisted_coverage": "not_obtained",
+  "decision": "P03 人工核验完成前不生成正式面板；当前市值不得用于历史。"
+}

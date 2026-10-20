@@ -1,0 +1,257 @@
+{
+  "snapshot_id": "P05-20261010T015927Z-59788f32",
+  "stock_ids": [
+    "000001",
+    "000002",
+    "603777",
+    "600000",
+    "600036",
+    "600519",
+    "600030",
+    "601318",
+    "000063",
+    "000333"
+  ],
+  "doc_urls": [
+    "https://akshare.akfamily.xyz/data/stock/stock.html",
+    "https://akshare.akfamily.xyz/data/tool/tool.html"
+  ],
+  "sample_scope": "fixed_process_development_current_survivors_not_historical_universe",
+  "start_date": "20171201",
+  "end_date": "20180331",
+  "requests": [
+    {
+      "endpoint": "tool_trade_date_hist_sina",
+      "stock_id": "market",
+      "params": {}
+    },
+    {
+      "endpoint": "stock_info_sz_name_code",
+      "stock_id": "sz",
+      "params": {
+        "symbol": "A股列表"
+      }
+    },
+    {
+      "endpoint": "stock_info_sh_name_code",
+      "stock_id": "sh",
+      "params": {
+        "symbol": "主板A股"
+      }
+    },
+    {
+      "endpoint": "stock_info_sz_delist",
+      "stock_id": "sz",
+      "params": {
+        "symbol": "终止上市公司"
+      }
+    },
+    {
+      "endpoint": "stock_info_sh_delist",
+      "stock_id": "sh",
+      "params": {
+        "symbol": "全部"
+      }
+    },
+    {
+      "endpoint": "stock_zh_a_daily",
+      "stock_id": "000001",
+      "params": {
+        "symbol": "sz000001",
+        "start_date": "20171201",
+        "end_date": "20180331",
+        "adjust": ""
+      }
+    },
+    {
+      "endpoint": "stock_zh_a_daily",
+      "stock_id": "000001",
+      "params": {
+        "symbol": "sz000001",
+        "start_date": "20171201",
+        "end_date": "20180331",
+        "adjust": "hfq"
+      }
+    },
+    {
+      "endpoint": "stock_zh_a_daily",
+      "stock_id": "000002",
+      "params": {
+        "symbol": "sz000002",
+        "start_date": "20171201",
+        "end_date": "20180331",
+        "adjust": ""
+      }
+    },
+    {
+      "endpoint": "stock_zh_a_daily",
+      "stock_id": "000002",
+      "params": {
+        "symbol": "sz000002",
+        "start_date": "20171201",
+        "end_date": "20180331",
+        "adjust": "hfq"
+      }
+    },
+    {
+      "endpoint": "stock_zh_a_daily",
+      "stock_id": "603777",
+      "params": {
+        "symbol": "sh603777",
+        "start_date": "20171201",
+        "end_date": "20180331",
+        "adjust": ""
+      }
+    },
+    {
+      "endpoint": "stock_zh_a_daily",
+      "stock_id": "603777",
+      "params": {
+        "symbol": "sh603777",
+        "start_date": "20171201",
+        "end_date": "20180331",
+        "adjust": "hfq"
+      }
+    },
+    {
+      "endpoint": "stock_zh_a_daily",
+      "stock_id": "600000",
+      "params": {
+        "symbol": "sh600000",
+        "start_date": "20171201",
+        "end_date": "20180331",
+        "adjust": ""
+      }
+    },
+    {
+      "endpoint": "stock_zh_a_daily",
+      "stock_id": "600000",
+      "params": {
+        "symbol": "sh600000",
+        "start_date": "20171201",
+        "end_date": "20180331",
+        "adjust": "hfq"
+      }
+    },
+    {
+      "endpoint": "stock_zh_a_daily",
+      "stock_id": "600036",
+      "params": {
+        "symbol": "sh600036",
+        "start_date": "20171201",
+        "end_date": "20180331",
+        "adjust": ""
+      }
+    },
+    {
+      "endpoint": "stock_zh_a_daily",
+      "stock_id": "600036",
+      "params": {
+        "symbol": "sh600036",
+        "start_date": "20171201",
+        "end_date": "20180331",
+        "adjust": "hfq"
+      }
+    },
+    {
+      "endpoint": "stock_zh_a_daily",
+      "stock_id": "600519",
+      "params": {
+        "symbol": "sh600519",
+        "start_date": "20171201",
+        "end_date": "20180331",
+        "adjust": ""
+      }
+    },
+    {
+      "endpoint": "stock_zh_a_daily",
+      "stock_id": "600519",
+      "params": {
+        "symbol": "sh600519",
+        "start_date": "20171201",
+        "end_date": "20180331",
+        "adjust": "hfq"
+      }
+    },
+    {
+      "endpoint": "stock_zh_a_daily",
+      "stock_id": "600030",
+      "params": {
+        "symbol": "sh600030",
+        "start_date": "20171201",
+        "end_date": "20180331",
+        "adjust": ""
+      }
+    },
+    {
+      "endpoint": "stock_zh_a_daily",
+      "stock_id": "600030",
+      "params": {
+        "symbol": "sh600030",
+        "start_date": "20171201",
+        "end_date": "20180331",
+        "adjust": "hfq"
+      }
+    },
+    {
+      "endpoint": "stock_zh_a_daily",
+      "stock_id": "601318",
+      "params": {
+        "symbol": "sh601318",
+        "start_date": "20171201",
+        "end_date": "20180331",
+        "adjust": ""
+      }
+    },
+    {
+      "endpoint": "stock_zh_a_daily",
+      "stock_id": "601318",
+      "params": {
+        "symbol": "sh601318",
+        "start_date": "20171201",
+        "end_date": "20180331",
+        "adjust": "hfq"
+      }
+    },
+    {
+      "endpoint": "stock_zh_a_daily",
+      "stock_id": "000063",
+      "params": {
+        "symbol": "sz000063",
+        "start_date": "20171201",
+        "end_date": "20180331",
+        "adjust": ""
+      }
+    },
+    {
+      "endpoint": "stock_zh_a_daily",
+      "stock_id": "000063",
+      "params": {
+        "symbol": "sz000063",
+        "start_date": "20171201",
+        "end_date": "20180331",
+        "adjust": "hfq"
+      }
+    },
+    {
+      "endpoint": "stock_zh_a_daily",
+      "stock_id": "000333",
+      "params": {
+        "symbol": "sz000333",
+        "start_date": "20171201",
+        "end_date": "20180331",
+        "adjust": ""
+      }
+    },
+    {
+      "endpoint": "stock_zh_a_daily",
+      "stock_id": "000333",
+      "params": {
+        "symbol": "sz000333",
+        "start_date": "20171201",
+        "end_date": "20180331",
+        "adjust": "hfq"
+      }
+    }
+  ]
+}

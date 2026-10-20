@@ -1,0 +1,16 @@
+# Python 3.12.x / 64 位；P01 核心依赖及全部必需间接依赖。
+# 由本次隔离环境的真实安装结果冻结；行情库在 P03 单独核验。
+contourpy==1.4.0
+cycler==0.12.1
+fonttools==4.66.1
+kiwisolver==1.5.1
+matplotlib==3.10.8
+numpy==2.3.5
+packaging==26.3
+pandas==2.2.3
+pillow==12.3.0
+pyparsing==3.3.3
+python-dateutil==2.9.0.post0
+pytz==2026.5
+six==1.17.0
+tzdata==2026.5

@@ -1,0 +1,162 @@
+{
+  "snapshot_id": "P03-20261009T165851Z-e94b7403",
+  "doc_url": "https://akshare.akfamily.xyz/data/stock/stock.html",
+  "requests": [
+    {
+      "endpoint": "stock_zh_a_hist",
+      "stock_id": "000001",
+      "params": {
+        "symbol": "000001",
+        "start_date": "20171201",
+        "end_date": "20180331",
+        "adjust": "",
+        "period": "daily",
+        "timeout": 10
+      }
+    },
+    {
+      "endpoint": "stock_zh_a_hist",
+      "stock_id": "000001",
+      "params": {
+        "symbol": "000001",
+        "start_date": "20171201",
+        "end_date": "20180331",
+        "adjust": "hfq",
+        "period": "daily",
+        "timeout": 10
+      }
+    },
+    {
+      "endpoint": "stock_zh_a_daily",
+      "stock_id": "000001",
+      "params": {
+        "symbol": "sz000001",
+        "start_date": "20171201",
+        "end_date": "20180331",
+        "adjust": ""
+      }
+    },
+    {
+      "endpoint": "stock_zh_a_daily",
+      "stock_id": "000001",
+      "params": {
+        "symbol": "sz000001",
+        "start_date": "20171201",
+        "end_date": "20180331",
+        "adjust": "hfq"
+      }
+    },
+    {
+      "endpoint": "stock_individual_info_em",
+      "stock_id": "000001",
+      "params": {
+        "symbol": "000001",
+        "timeout": 10
+      }
+    },
+    {
+      "endpoint": "stock_zh_a_hist",
+      "stock_id": "000002",
+      "params": {
+        "symbol": "000002",
+        "start_date": "20171201",
+        "end_date": "20180331",
+        "adjust": "",
+        "period": "daily",
+        "timeout": 10
+      }
+    },
+    {
+      "endpoint": "stock_zh_a_hist",
+      "stock_id": "000002",
+      "params": {
+        "symbol": "000002",
+        "start_date": "20171201",
+        "end_date": "20180331",
+        "adjust": "hfq",
+        "period": "daily",
+        "timeout": 10
+      }
+    },
+    {
+      "endpoint": "stock_zh_a_daily",
+      "stock_id": "000002",
+      "params": {
+        "symbol": "sz000002",
+        "start_date": "20171201",
+        "end_date": "20180331",
+        "adjust": ""
+      }
+    },
+    {
+      "endpoint": "stock_zh_a_daily",
+      "stock_id": "000002",
+      "params": {
+        "symbol": "sz000002",
+        "start_date": "20171201",
+        "end_date": "20180331",
+        "adjust": "hfq"
+      }
+    },
+    {
+      "endpoint": "stock_individual_info_em",
+      "stock_id": "000002",
+      "params": {
+        "symbol": "000002",
+        "timeout": 10
+      }
+    },
+    {
+      "endpoint": "stock_zh_a_hist",
+      "stock_id": "603777",
+      "params": {
+        "symbol": "603777",
+        "start_date": "20171201",
+        "end_date": "20180331",
+        "adjust": "",
+        "period": "daily",
+        "timeout": 10
+      }
+    },
+    {
+      "endpoint": "stock_zh_a_hist",
+      "stock_id": "603777",
+      "params": {
+        "symbol": "603777",
+        "start_date": "20171201",
+        "end_date": "20180331",
+        "adjust": "hfq",
+        "period": "daily",
+        "timeout": 10
+      }
+    },
+    {
+      "endpoint": "stock_zh_a_daily",
+      "stock_id": "603777",
+      "params": {
+        "symbol": "sh603777",
+        "start_date": "20171201",
+        "end_date": "20180331",
+        "adjust": ""
+      }
+    },
+    {
+      "endpoint": "stock_zh_a_daily",
+      "stock_id": "603777",
+      "params": {
+        "symbol": "sh603777",
+        "start_date": "20171201",
+        "end_date": "20180331",
+        "adjust": "hfq"
+      }
+    },
+    {
+      "endpoint": "stock_individual_info_em",
+      "stock_id": "603777",
+      "params": {
+        "symbol": "603777",
+        "timeout": 10
+      }
+    }
+  ]
+}

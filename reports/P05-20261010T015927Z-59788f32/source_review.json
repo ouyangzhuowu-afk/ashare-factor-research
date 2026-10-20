@@ -1,0 +1,78 @@
+{
+  "snapshot_id": "P05-20261010T015927Z-59788f32",
+  "akshare_version": "1.19.1",
+  "adapter_functions": {
+    "stock_zh_a_daily": {
+      "module": "akshare.stock.stock_zh_a_sina",
+      "signature": "(symbol: str = 'sh603843', start_date: str = '19900101', end_date: str = '21000118', adjust: str = '') -> pandas.core.frame.DataFrame",
+      "sha256": "168f97acbacc65139e590476d9a22a0b763b14c31561762d8c264aaeceea8f47"
+    },
+    "tool_trade_date_hist_sina": {
+      "module": "akshare.tool.trade_date_hist",
+      "signature": "() -> pandas.core.frame.DataFrame",
+      "sha256": "dacc92d8cb3d590d73ed07bbd2caece1fc98323c5cc38d8965c1c46a6a229e1d"
+    },
+    "stock_info_sz_name_code": {
+      "module": "akshare.stock.stock_info",
+      "signature": "(symbol: str = 'A股列表') -> pandas.core.frame.DataFrame",
+      "sha256": "13fa7010071a41bba1ecf2fa958d3d2d60039dc71a86357cffe57eb3d3659004"
+    },
+    "stock_info_sh_name_code": {
+      "module": "akshare.stock.stock_info",
+      "signature": "(symbol: str = '主板A股') -> pandas.core.frame.DataFrame",
+      "sha256": "8dcb3d64464979607ff8ce2c679c01167443189042715d3f1274236941aad9a6"
+    },
+    "stock_info_sz_delist": {
+      "module": "akshare.stock.stock_info",
+      "signature": "(symbol: str = '终止上市公司') -> pandas.core.frame.DataFrame",
+      "sha256": "50fb768d3c6a9e22e3774fbb046493108146cc92a179974664fd5a1d0b4943d2"
+    },
+    "stock_info_sh_delist": {
+      "module": "akshare.stock.stock_info",
+      "signature": "(symbol: str = '全部') -> pandas.core.frame.DataFrame",
+      "sha256": "194930ebf4bd6602b1ec3a3f6a7f4496b6a3e010ceb0e8514f96e1e398043f8b"
+    }
+  },
+  "project_source_sha256": {
+    "scripts/collect_panel_data.py": "e902ebfb2713a406a61fe45d99571159050bada8c33280cca4c6aae3f7f66fc2",
+    "scripts/build_panel.py": "f04b6da0e1adf13f3cae39432cb1fcc56b236621037014e5d35fd9e2f97db7fb",
+    "tests/test_panel.py": "e8dd5aea07b7b08b0ea76be612e6fbd3c5668390a6cd1cfabac38bd2f5e47232"
+  },
+  "source_review": {
+    "stock_zh_a_daily": "Sina price/share outer merge, share forward fill, *10000 conversion, turnover internally computed; existing P03 limitations retained.",
+    "tool_trade_date_hist_sina": "Independent Sina trading calendar, not derived from individual stock quotes; adapter supplements 1992-05-04 outside sample.",
+    "stock_info_sh_delist": "COMPANY_CODE mapped to 公司代码, DELIST_DATE mapped to 暂停上市日期; repeated company identifiers make one-to-one security join invalid."
+  },
+  "references": [
+    {
+      "url": "https://akshare.akfamily.xyz/data/stock/stock.html",
+      "purpose": "API fields, float shares and current ST scope",
+      "reviewed": true
+    },
+    {
+      "url": "https://akshare.akfamily.xyz/data/tool/tool.html",
+      "purpose": "Independent market calendar endpoint",
+      "reviewed": true
+    },
+    {
+      "url": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20161222_4218613.shtml",
+      "purpose": "2017 exchange annual closure notice, no December holiday",
+      "reviewed": true
+    },
+    {
+      "url": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20171222_4438363.shtml",
+      "purpose": "2018 Jan1 and Feb15-21 market closures",
+      "reviewed": true
+    },
+    {
+      "url": "https://tushare.pro/document/2?doc_id=100",
+      "purpose": "Candidate historical name intervals and announcement date, documentation only, no data acquired",
+      "reviewed": true
+    },
+    {
+      "url": "https://tushare.pro/document/2?doc_id=25",
+      "purpose": "Candidate L/D/P listings and delist dates, requires provider account/entitlement, documentation only",
+      "reviewed": true
+    }
+  ]
+}

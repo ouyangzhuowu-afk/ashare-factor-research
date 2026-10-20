@@ -1,0 +1,16 @@
+stock_id,endpoint,adjust,status,rows,first_date,last_date,historical_market_cap_fields,share_changes,error_type
+000001,stock_zh_a_hist,raw,passed_checks,80.0,2017-12-01,2018-03-30,[],,
+000001,stock_zh_a_hist,hfq,passed_checks,80.0,2017-12-01,2018-03-30,[],,
+000001,stock_zh_a_daily,raw,passed_checks,80.0,2017-12-01,2018-03-30,[],1.0,
+000001,stock_zh_a_daily,hfq,passed_checks,80.0,2017-12-01,2018-03-30,[],1.0,
+000001,stock_individual_info_em,info,failed,,,,,,requests.exceptions.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+000002,stock_zh_a_hist,raw,failed,,,,,,requests.exceptions.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+000002,stock_zh_a_hist,hfq,failed,,,,,,requests.exceptions.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+000002,stock_zh_a_daily,raw,passed_checks,80.0,2017-12-01,2018-03-30,[],1.0,
+000002,stock_zh_a_daily,hfq,passed_checks,80.0,2017-12-01,2018-03-30,[],1.0,
+000002,stock_individual_info_em,info,failed,,,,,,requests.exceptions.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+603777,stock_zh_a_hist,raw,failed,,,,,,requests.exceptions.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+603777,stock_zh_a_hist,hfq,failed,,,,,,requests.exceptions.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+603777,stock_zh_a_daily,raw,passed_checks,80.0,2017-12-01,2018-03-30,[],0.0,
+603777,stock_zh_a_daily,hfq,passed_checks,80.0,2017-12-01,2018-03-30,[],0.0,
+603777,stock_individual_info_em,info,failed,,,,,,requests.exceptions.JSONDecodeError: Expecting value: line 1 column 1 (char 0)

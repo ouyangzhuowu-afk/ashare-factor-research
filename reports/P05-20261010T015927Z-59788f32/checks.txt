@@ -1,0 +1,27 @@
+test_frozen_monthly_header (test_bootstrap.BootstrapTests.test_frozen_monthly_header) ... ok
+test_missing_package_fails (test_bootstrap.BootstrapTests.test_missing_package_fails) ... ok
+test_native_import_crash_is_reported (test_bootstrap.BootstrapTests.test_native_import_crash_is_reported) ... ok
+test_requirements (test_bootstrap.BootstrapTests.test_requirements) ... ok
+test_runtime_boundaries (test_bootstrap.BootstrapTests.test_runtime_boundaries) ... ok
+test_version_mismatch_fails (test_bootstrap.BootstrapTests.test_version_mismatch_fails) ... ok
+test_contract_cap_dates_and_unknown (test_panel.PanelTests.test_contract_cap_dates_and_unknown) ... ok
+test_listing_six_calendar_months_and_future_delisting (test_panel.PanelTests.test_listing_six_calendar_months_and_future_delisting) ... ok
+test_missing_adjusted_and_share_mismatch (test_panel.PanelTests.test_missing_adjusted_and_share_mismatch) ... ok
+test_missing_stock_and_listing_retained (test_panel.PanelTests.test_missing_stock_and_listing_retained) ... ok
+test_plan_reference_timeout_and_invalid_snapshot (test_panel.PanelTests.test_plan_reference_timeout_and_invalid_snapshot) ... ok
+test_raw_hash_and_plan_tampering (test_panel.PanelTests.test_raw_hash_and_plan_tampering) ... ok
+test_shuffle_duplicates_nontrading_and_calendar_failure (test_panel.PanelTests.test_shuffle_duplicates_nontrading_and_calendar_failure) ... ok
+test_stale_missing_month_and_no_future_fill (test_panel.PanelTests.test_stale_missing_month_and_no_future_fill) ... ok
+test_bad_data (test_pilot_data.PilotTests.test_bad_data) ... ok
+test_empty_missing_duplicate_and_gap (test_pilot_data.PilotTests.test_empty_missing_duplicate_and_gap) ... ok
+test_listing_and_current_cap (test_pilot_data.PilotTests.test_listing_and_current_cap) ... ok
+test_normal_and_share_change (test_pilot_data.PilotTests.test_normal_and_share_change) ... ok
+test_pair_and_units (test_pilot_data.PilotTests.test_pair_and_units) ... ok
+test_pair_bad_dates (test_pilot_data.PilotTests.test_pair_bad_dates) ... ok
+test_plan_fixed (test_pilot_data.PilotTests.test_plan_fixed) ... ok
+test_timeout_and_crash (test_pilot_data.PilotTests.test_timeout_and_crash) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 1.723s
+
+OK

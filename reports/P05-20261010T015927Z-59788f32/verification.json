@@ -1,0 +1,57 @@
+{
+  "snapshot_id": "P05-20261010T015927Z-59788f32",
+  "raw_files_hashed": 25,
+  "monthly_rows": 40,
+  "unique_keys": 40,
+  "independent_decimal_cap_checks": 40,
+  "raw_price_and_share_date_matches": 40,
+  "true_eligible": 0,
+  "listing_age_pass_rows": 40,
+  "stale_rows": 0,
+  "offline_replay_same_sha256": "a752057d38bf45e6427b9b7fcbdbfe873215f202c4be8adbf69c8d588a13dc05",
+  "cli_boundaries": [
+    {
+      "script": "collect_panel_data.py",
+      "args": [
+        "--timeout",
+        "0"
+      ],
+      "exit_code": 2
+    },
+    {
+      "script": "collect_panel_data.py",
+      "args": [
+        "--timeout",
+        "61"
+      ],
+      "exit_code": 2
+    },
+    {
+      "script": "collect_panel_data.py",
+      "args": [
+        "--timeout",
+        "nan"
+      ],
+      "exit_code": 2
+    },
+    {
+      "script": "build_panel.py",
+      "args": [
+        "--snapshot",
+        "../bad"
+      ],
+      "exit_code": 2
+    },
+    {
+      "script": "build_panel.py",
+      "args": [
+        "--snapshot",
+        "P05-not-present"
+      ],
+      "exit_code": 2
+    }
+  ],
+  "unit_tests": 22,
+  "unit_test_result": "OK",
+  "formal_research_ready": false
+}

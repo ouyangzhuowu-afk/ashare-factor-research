@@ -1,0 +1,26 @@
+1/25 market tool_trade_date_hist_sina '': passed_checks
+2/25 sz stock_info_sz_name_code '': passed_checks
+3/25 sh stock_info_sh_name_code '': passed_checks
+4/25 sz stock_info_sz_delist '': passed_checks
+5/25 sh stock_info_sh_delist '': audit_failed
+6/25 000001 stock_zh_a_daily '': passed_checks
+7/25 000001 stock_zh_a_daily 'hfq': passed_checks
+8/25 000002 stock_zh_a_daily '': passed_checks
+9/25 000002 stock_zh_a_daily 'hfq': passed_checks
+10/25 603777 stock_zh_a_daily '': passed_checks
+11/25 603777 stock_zh_a_daily 'hfq': passed_checks
+12/25 600000 stock_zh_a_daily '': passed_checks
+13/25 600000 stock_zh_a_daily 'hfq': passed_checks
+14/25 600036 stock_zh_a_daily '': passed_checks
+15/25 600036 stock_zh_a_daily 'hfq': passed_checks
+16/25 600519 stock_zh_a_daily '': passed_checks
+17/25 600519 stock_zh_a_daily 'hfq': passed_checks
+18/25 600030 stock_zh_a_daily '': passed_checks
+19/25 600030 stock_zh_a_daily 'hfq': passed_checks
+20/25 601318 stock_zh_a_daily '': passed_checks
+21/25 601318 stock_zh_a_daily 'hfq': passed_checks
+22/25 000063 stock_zh_a_daily '': passed_checks
+23/25 000063 stock_zh_a_daily 'hfq': passed_checks
+24/25 000333 stock_zh_a_daily '': passed_checks
+25/25 000333 stock_zh_a_daily 'hfq': passed_checks
+{"snapshot_id": "P05-20261010T015927Z-59788f32", "requests": 25, "passed_checks": 24, "formal_research_ready": false, "historical_st": "not_obtained"}
