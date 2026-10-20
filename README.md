@@ -1,9 +1,8 @@
 # A股市值效应实证研究
 
-当前已推进到 A（数据负责人）的 P05 流程开发：固定十只股票，取得原价、
-后复权、历史流动股本、独立交易日历与上市日期，输出四个月、40 行月度面板。
-历史 ST 和退市状态覆盖不足，40 行均为 eligible=unknown；正式研究门槛未通过。
-没有运行回测，也没有全市场研究结论。
+第一周：A 数据试取与流程面板、B 离线教学回测均已合入 main；A 已给出复盘 OK
+（见 docs/WEEK1_REVIEW.md）。真实面板仍全为 eligible=unknown，正式研究门槛未通过。
+没有真实市场回测结论。
 
 目标共享仓库是 https://github.com/ouyangzhuowu-afk/Quant 。
 共同约定见根目录 [AGENTS.md](AGENTS.md)；A/B 角色补充见
@@ -75,6 +74,7 @@ P05 的真实流程面板位于 data/processed/P05-20261010T015927Z-59788f32/mon
 全部状态为 unknown，只可做数据流程核验。
 含义、单位、未知状态和读取方式见 [DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md)。
 研究约束见 [RESEARCH_PROTOCOL.md](docs/RESEARCH_PROTOCOL.md)。
+第一周复盘与数据路线见 [WEEK1_REVIEW.md](docs/WEEK1_REVIEW.md)。
 下一阶段见 [HANDOFF_A_TO_B.md](docs/HANDOFF_A_TO_B.md)。
 
 ## P03 真实试取
