@@ -1,0 +1,64 @@
+{
+  "python": "3.12.13",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "bits": 64,
+  "status": "PASS",
+  "packages": {
+    "contourpy": {
+      "expected": "1.4.0",
+      "actual": "1.4.0"
+    },
+    "cycler": {
+      "expected": "0.12.1",
+      "actual": "0.12.1"
+    },
+    "fonttools": {
+      "expected": "4.66.1",
+      "actual": "4.66.1"
+    },
+    "kiwisolver": {
+      "expected": "1.5.1",
+      "actual": "1.5.1"
+    },
+    "matplotlib": {
+      "expected": "3.10.8",
+      "actual": "3.10.8"
+    },
+    "numpy": {
+      "expected": "2.3.5",
+      "actual": "2.3.5"
+    },
+    "packaging": {
+      "expected": "26.3",
+      "actual": "26.3"
+    },
+    "pandas": {
+      "expected": "2.2.3",
+      "actual": "2.2.3"
+    },
+    "pillow": {
+      "expected": "12.3.0",
+      "actual": "12.3.0"
+    },
+    "pyparsing": {
+      "expected": "3.3.3",
+      "actual": "3.3.3"
+    },
+    "python-dateutil": {
+      "expected": "2.9.0.post0",
+      "actual": "2.9.0.post0"
+    },
+    "pytz": {
+      "expected": "2026.5",
+      "actual": "2026.5"
+    },
+    "six": {
+      "expected": "1.17.0",
+      "actual": "1.17.0"
+    },
+    "tzdata": {
+      "expected": "2026.5",
+      "actual": "2026.5"
+    }
+  }
+}
