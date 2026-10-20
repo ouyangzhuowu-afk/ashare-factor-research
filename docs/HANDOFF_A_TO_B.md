@@ -9,10 +9,9 @@
 
 ## B 当前要做的事
 
-在 A 的 chore/bootstrap PR 阅读 README、DATA_DICTIONARY 和 RESEARCH_PROTOCOL。
-用自己的 64 位 Python 3.12 和 requirements.txt 创建独立 .venv，直接调用
-环境解释器运行检查，保留 JSON；确认字段与未知状态语义后反馈并评审。
-此处不会代替 B 审批或自动合并。
+P01/P03/P05 与第一周教学 demo 已在 main。A 已对第一周复盘给出 OK
+（见 docs/WEEK1_REVIEW.md）。请共同复盘；并审阅 PR #4（P06）。
+第二周可做/不可做见 WEEK1_REVIEW 第 4.4 节。真实 unknown 面板仍不放行。
 
 模拟回测需要当月 stock_id、signal_month、close_raw、market_cap、cap_type、
 eligible，以及本月与下一日历月 close_adjusted；来源与快照必须标明模拟。
