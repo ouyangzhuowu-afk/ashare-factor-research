@@ -1,0 +1,25 @@
+{
+  "source": "SIMULATED",
+  "mode": "research_month_end_to_month_end",
+  "sort_field": "market_cap",
+  "direction": "ascending",
+  "q1": "smallest_cap",
+  "q5": "largest_cap",
+  "python": "3.12.13",
+  "input_sha256": "3a3b9f61e2c1d8bd2628e97e81379c276a7494c39ded67afafb7ed4f2537b8b2",
+  "calendar_sha256": "7aaab5b4d9335ca012292def72b347c800d080db278e1f41ebf40c386d58e193",
+  "final_nav": {
+    "Q1": 1.1576250000000001,
+    "Q2": 1.061208,
+    "Q3": 1.0,
+    "Q4": 0.9702989999999999,
+    "Q5": 0.941192
+  },
+  "periods": 3,
+  "holdings_rows": 30,
+  "limitations": [
+    "模拟数据，无真实市场结论",
+    "不含成本、成交或现金引擎",
+    "日历仅为固定教学夹具"
+  ]
+}
