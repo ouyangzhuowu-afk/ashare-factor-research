@@ -17,7 +17,12 @@
 | 第一周复盘 | 四项 OK 已齐 | 已合并 PR #7 | docs/WEEK1_REVIEW.md |
 | P06 历史状态与公司行动 | 深市 3 股 ST 可覆盖；沪市/退市/复权仍缺口 | PR #4 本分支 | reports/P06_DELIVERY.md、reports/P06-20261019T061500Z-status |
 | 第二周覆盖审计 | 计划+源探查+离线矩阵生成器已落盘 | PR #4 本分支 | docs/WEEK2_COVERAGE_PLAN.md、reports/P06-source-survey/、reports/WEEK2-coverage-matrix/ |
+| 4.2 缺口跟踪 | G1–G6 阻断均仍在；已建跟踪表 | PR #4 本分支 | docs/WEEK2_GAP_TRACKER.md（对照 WEEK1_REVIEW §4.2） |
 | 正式研究 | 未开始 | 未开始 | 历史状态与独立公司行动门槛未通过 |
+
+2026-10-20（跟踪）：对照复盘截图 §4.2 六项，建立
+`docs/WEEK2_GAP_TRACKER.md`。结论：G1–G6 **阻断全部仍在**；相对复盘表仅有
+G1 深市部分覆盖与 G5 审计骨架/源探查进展，不构成解封。
 
 2026-10-20（本段）：完成第二周覆盖审计首段。起草
 `docs/WEEK2_COVERAGE_PLAN.md`；联网探查确认 AKShare 1.19.1 无带日期沪市
