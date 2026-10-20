@@ -9,9 +9,9 @@
 
 ## B 当前要做的事
 
-P01/P03/P05 与第一周教学 demo 已在 main。请审阅 PR #4（P06 状态审计），
-并在通用 score 框架中保持教学原市值例外的独立命名。用 64 位 Python 3.12
-与 requirements.txt 复现环境；真实 unknown 面板仍不放行。
+P01/P03/P05 与第一周教学 demo 已在 main。A 已对第一周复盘给出 OK
+（见 docs/WEEK1_REVIEW.md）。请共同复盘；并审阅 PR #4（P06）。
+第二周可做/不可做见 WEEK1_REVIEW 第 4.4 节。真实 unknown 面板仍不放行。
 
 模拟回测需要当月 stock_id、signal_month、close_raw、market_cap、cap_type、
 eligible，以及本月与下一日历月 close_adjusted；来源与快照必须标明模拟。
