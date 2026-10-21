@@ -34,9 +34,15 @@
 3. 离线覆盖矩阵生成器与种子矩阵：`reports/WEEK2-coverage-matrix/coverage_matrix.json`。
 4. 原因码写入 `status_events.COVERAGE_REASON_CODES`；仍不放行正式研究。
 
+## 2026-10-21 增量
+
+- G4 跳变差异：`reports/P06-share-jump-diffs/`（近邻解释，非验证）。
+- G1 公告标题扫描：`reports/P06-source-survey/sh_notice_st_title_probe.json`（无生效区间）。
+- G5 取数计划：`period_fetch_plan.json`（8 批未执行）。
+
 ## 下一步（仍属 A）
 
-1. 另寻交易所公告库等带生效日期的沪市简称/ST 区间源（或双方确认缩小为深市流程案例）。
-2. 为 000333 等“无更名记录”股票保持 unknown，直至有带日期路径。
-3. 对 000002/000333 未匹配股本跳变逐条写差异；补独立复权事件源。
-4. 按研究时期分段小批取日历与日线，回填矩阵；不因扩期放宽门槛。
+1. 另寻带生效起止的沪市 ST 区间源（公告标题仅线索）。
+2. 000333 等无更名记录保持 unknown。
+3. 书面确认股本字段语义/日期窗后，再讨论匹配规则；补分红核验样本。
+4. 按 `period_fetch_plan.json` 分段小批取数并回填矩阵；不因扩期放宽门槛。

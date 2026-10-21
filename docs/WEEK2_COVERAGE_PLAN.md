@@ -52,8 +52,10 @@
    已完成：`scripts/build_coverage_matrix.py` → `reports/WEEK2-coverage-matrix/coverage_matrix.json`。  
 3. 为沪市另寻带日期简称/ST 区间源（交易所公告库或经双方确认的备选库）；未取得前沪市保持 unknown。  
    本段 AKShare 探查已否定带日期沪市更名与「空关键词=非 ST」；可重放：`scripts/probe_status_sources.py --live`。  
-4. 对未匹配股本跳变（000002、000333）逐条写差异报告，不静默对齐。  
+4. ~~对未匹配股本跳变（000002、000333）逐条写差异报告，不静默对齐。~~  
+   已完成诊断：`reports/P06-share-jump-diffs/`（近邻≠验证）。  
 5. 日历与日线按时期**分段小批**试取；每批更新矩阵与 DATA_AUDIT，失败保留日志。  
+   计划已生成：`reports/WEEK2-coverage-matrix/period_fetch_plan.json`（尚未取数）。  
 
 ## 仍明确不可做
 

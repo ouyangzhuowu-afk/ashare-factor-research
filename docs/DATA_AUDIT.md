@@ -154,3 +154,18 @@ overlay 面板 40 行仍全部 eligible=unknown（退市历史状态仍 unknown�
 离线矩阵：`scripts/build_coverage_matrix.py` →
 `reports/WEEK2-coverage-matrix/coverage_matrix.json`（十股×时期×字段；
 `formal_research_ready=false`）。可重放探查：`scripts/probe_status_sources.py --live`。
+
+## G4 股本跳变差异（2026-10-21）
+
+脚本：`scripts/report_share_jump_diffs.py` → `reports/P06-share-jump-diffs/`。
+
+| 股票 | 现象 | 是否验证 |
+| --- | --- | --- |
+| 000002 | 日线 2018-01-02 跳变对齐巨潮「人民币普通股」，不对齐「已流通股份」 | **否**（字段语义待书面确认） |
+| 000333 | 日线 2018-03-30 跳变数值等于巨潮 2018-05-03 期权行权行（+34 天） | **否**（不得静默扩窗） |
+
+## G5 分段取数计划（2026-10-21）
+
+`scripts/plan_period_fetches.py` →
+`reports/WEEK2-coverage-matrix/period_fetch_plan.json`（4 时期 × 日历+十股日线 = 8 批，
+状态均为 `planned_not_fetched`）。尚未执行取数，不解封最终测试。

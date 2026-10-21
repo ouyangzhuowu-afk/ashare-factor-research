@@ -17,8 +17,14 @@
 | 第一周复盘 | 四项 OK 已齐 | 已合并 PR #7 | docs/WEEK1_REVIEW.md |
 | P06 历史状态与公司行动 | 深市 3 股 ST 可覆盖；沪市/退市/复权仍缺口 | PR #4 本分支 | reports/P06_DELIVERY.md、reports/P06-20261019T061500Z-status |
 | 第二周覆盖审计 | 计划+源探查+离线矩阵生成器已落盘 | PR #4 本分支 | docs/WEEK2_COVERAGE_PLAN.md、reports/P06-source-survey/、reports/WEEK2-coverage-matrix/ |
-| 4.2 缺口跟踪 | G1–G6 阻断均仍在；已建跟踪表 | PR #4 本分支 | docs/WEEK2_GAP_TRACKER.md（对照 WEEK1_REVIEW §4.2） |
+| 4.2 缺口跟踪 | G1–G6 阻断均仍在；跟踪表已更新 | PR #4 本分支 | docs/WEEK2_GAP_TRACKER.md（对照 WEEK1_REVIEW §4.2） |
 | 正式研究 | 未开始 | 未开始 | 历史状态与独立公司行动门槛未通过 |
+
+2026-10-21：推进 G4/G1/G5 证据层并更新仓库。G4：
+`reports/P06-share-jump-diffs/`（000002 字段语义近邻、000333 窗口外日期近邻，
+均非验证）。G1：`sh_notice_st_title_probe.json`（公告日标题有 *ST 字样但无
+生效区间，沪市仍 unknown）。G5：`period_fetch_plan.json` 8 批计划未取数。
+测试 50 OK；`formal_research_ready=false`。
 
 2026-10-20（跟踪）：对照复盘截图 §4.2 六项，建立
 `docs/WEEK2_GAP_TRACKER.md`。结论：G1–G6 **阻断全部仍在**；相对复盘表仅有

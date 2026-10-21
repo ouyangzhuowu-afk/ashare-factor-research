@@ -54,6 +54,8 @@ python3.12 -m venv .venv
 .venv/bin/python scripts/probe_status_sources.py --live   # 联网重跑探查
 ```
 
-- 计划：`docs/WEEK2_COVERAGE_PLAN.md`
+- 计划：`docs/WEEK2_COVERAGE_PLAN.md`；缺口跟踪：`docs/WEEK2_GAP_TRACKER.md`
 - 矩阵：`reports/WEEK2-coverage-matrix/coverage_matrix.json`
+- 取数计划：`reports/WEEK2-coverage-matrix/period_fetch_plan.json`
 - 探查：`reports/P06-source-survey/`
+- 股本跳变差异：`.venv/bin/python scripts/report_share_jump_diffs.py` → `reports/P06-share-jump-diffs/`
