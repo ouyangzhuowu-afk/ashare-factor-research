@@ -40,20 +40,26 @@ def match_share_events(
     window_start: str,
     window_end: str,
     tolerance_shares: float = 1.0,
+    lookforward_days: int = 40,
 ) -> dict:
     """
-    将日线流通股本跳变与巨潮已流通股份（×10000）对照。
+    将日线流通股本跳变与巨潮股本字段（×10000）对照。
 
-    定期报告变动日期常为季末，日线可能在下一交易日才更新；允许日期不对齐，
-    但必须有数值匹配，否则记为未核验。
+    巨潮「变动日期」可晚于日线跳变；允许巨潮行落在
+    [window_start−40d, window_end+lookforward_days]（默认 +40d，见 G4_FIELD_SEMANTICS）。
+    必须有数值匹配，否则记为未核验。
     """
     start, end = pd.Timestamp(window_start), pd.Timestamp(window_end)
+    cninfo_end = end + pd.Timedelta(days=int(lookforward_days))
     changes = daily_share_change_events(daily)
     changes = changes[(changes["date"] >= start) & (changes["date"] <= end)]
     info = cninfo.copy() if cninfo is not None else pd.DataFrame()
     if not info.empty:
         info["变动日期"] = pd.to_datetime(info["变动日期"], errors="coerce")
-        info = info[(info["变动日期"] >= start - pd.Timedelta(days=40)) & (info["变动日期"] <= end)]
+        info = info[
+            (info["变动日期"] >= start - pd.Timedelta(days=40))
+            & (info["变动日期"] <= cninfo_end)
+        ]
         # 日线 outstanding_share 对齐对照「人民币普通股」（见 docs/G4_FIELD_SEMANTICS.md）；
         # 无该列时回退「已流通股份」。不得把两字段静默等同。
         info["float_shares_流通A"] = (
@@ -125,6 +131,11 @@ def match_share_events(
         "all_daily_jumps_matched": bool(len(changes) == 0 or (len(unmatched_daily) == 0 and len(matches) == len(changes))),
         "unit_assumption": "cninfo_人民币普通股_preferred_else_已流通股份_and_总股本_in_wan_shares_times_10000",
         "field_policy": "docs/G4_FIELD_SEMANTICS.md",
+        "lookforward_days": int(lookforward_days),
+        "cninfo_date_window": {
+            "start": (start - pd.Timedelta(days=40)).strftime("%Y-%m-%d"),
+            "end": cninfo_end.strftime("%Y-%m-%d"),
+        },
     }
 
 

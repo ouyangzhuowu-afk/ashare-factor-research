@@ -74,7 +74,7 @@
           "exchange": "sh"
         }
       ],
-      "status": "partial_2018_only",
+      "status": "fetched_2018_2021_year_segments",
       "blocks_if_missing": [
         "raw_adjusted_prices",
         "historical_float_shares"
@@ -86,7 +86,14 @@
       ],
       "snapshot": "W2-20261022T034753Z-development_ten_stock_daily_2018",
       "evidence": "reports/W2-20261022T034753Z-development_ten_stock_daily_2018/batch_summary.json",
-      "note_update": "2019-2021 segments still planned_not_fetched"
+      "note_update": "2019-2021 segments still planned_not_fetched",
+      "year_snapshots": {
+        "development_ten_stock_daily_2018": "W2-20261022T034753Z-development_ten_stock_daily_2018",
+        "development_ten_stock_daily_2019": "W2-20261022T150443Z-development_ten_stock_daily_2019",
+        "development_ten_stock_daily_2020": "W2-20261022T150556Z-development_ten_stock_daily_2020",
+        "development_ten_stock_daily_2021": "W2-20261022T150652Z-development_ten_stock_daily_2021"
+      },
+      "passed": "80/80"
     },
     {
       "batch_id": "validation_calendar",
@@ -326,5 +333,5 @@
       ]
     }
   ],
-  "decision": "development_calendar_done; development_daily_2018_done; gates_still_block_formal_research"
+  "decision": "development_ten_stock_prices_2018_2021_done; other_phases_pending; gates_remain"
 }

@@ -159,20 +159,20 @@
       "exchange": "sz",
       "period": "development",
       "field": "raw_adjusted_prices",
-      "status": "partial",
-      "blocks_formal_research": true,
-      "evidence": "reports/W2-20261022T034753Z-development_ten_stock_daily_2018",
-      "note": "only_2018_segment_fetched_2019_2021_pending"
+      "status": "acquired",
+      "blocks_formal_research": false,
+      "evidence": "reports/W2-*-development_ten_stock_daily_2018..2021",
+      "note": "ten_stock_daily_2018_2021_fetched_adapter_share_limits_remain"
     },
     {
       "stock_id": "000001",
       "exchange": "sz",
       "period": "development",
       "field": "historical_float_shares",
-      "status": "partial",
+      "status": "acquired",
       "blocks_formal_research": true,
-      "evidence": "reports/W2-20261022T034753Z-development_ten_stock_daily_2018",
-      "note": "only_2018_segment_fetched_2019_2021_pending"
+      "evidence": "reports/W2-*-development_ten_stock_daily_2018..2021",
+      "note": "ten_stock_daily_2018_2021_fetched_adapter_share_limits_remain"
     },
     {
       "stock_id": "000001",
@@ -219,10 +219,10 @@
       "exchange": "sz",
       "period": "development",
       "field": "historical_total_market_cap",
-      "status": "blocked",
+      "status": "partial",
       "blocks_formal_research": true,
-      "evidence": "docs/WEEK2_COVERAGE_PLAN.md",
-      "note": "not_acquired_for_research_period_same_gates_as_pilot"
+      "evidence": "reports/W2-20261022T145336Z-total-market-cap",
+      "note": "baidu_total_mv_approx_monthly_unit_cross_check_pending"
     },
     {
       "stock_id": "000001",
@@ -560,20 +560,20 @@
       "exchange": "sz",
       "period": "development",
       "field": "raw_adjusted_prices",
-      "status": "partial",
-      "blocks_formal_research": true,
-      "evidence": "reports/W2-20261022T034753Z-development_ten_stock_daily_2018",
-      "note": "only_2018_segment_fetched_2019_2021_pending"
+      "status": "acquired",
+      "blocks_formal_research": false,
+      "evidence": "reports/W2-*-development_ten_stock_daily_2018..2021",
+      "note": "ten_stock_daily_2018_2021_fetched_adapter_share_limits_remain"
     },
     {
       "stock_id": "000002",
       "exchange": "sz",
       "period": "development",
       "field": "historical_float_shares",
-      "status": "partial",
+      "status": "acquired",
       "blocks_formal_research": true,
-      "evidence": "reports/W2-20261022T034753Z-development_ten_stock_daily_2018",
-      "note": "only_2018_segment_fetched_2019_2021_pending"
+      "evidence": "reports/W2-*-development_ten_stock_daily_2018..2021",
+      "note": "ten_stock_daily_2018_2021_fetched_adapter_share_limits_remain"
     },
     {
       "stock_id": "000002",
@@ -620,10 +620,10 @@
       "exchange": "sz",
       "period": "development",
       "field": "historical_total_market_cap",
-      "status": "blocked",
+      "status": "partial",
       "blocks_formal_research": true,
-      "evidence": "docs/WEEK2_COVERAGE_PLAN.md",
-      "note": "not_acquired_for_research_period_same_gates_as_pilot"
+      "evidence": "reports/W2-20261022T145336Z-total-market-cap",
+      "note": "baidu_total_mv_approx_monthly_unit_cross_check_pending"
     },
     {
       "stock_id": "000002",
@@ -961,20 +961,20 @@
       "exchange": "sz",
       "period": "development",
       "field": "raw_adjusted_prices",
-      "status": "partial",
-      "blocks_formal_research": true,
-      "evidence": "reports/W2-20261022T034753Z-development_ten_stock_daily_2018",
-      "note": "only_2018_segment_fetched_2019_2021_pending"
+      "status": "acquired",
+      "blocks_formal_research": false,
+      "evidence": "reports/W2-*-development_ten_stock_daily_2018..2021",
+      "note": "ten_stock_daily_2018_2021_fetched_adapter_share_limits_remain"
     },
     {
       "stock_id": "000063",
       "exchange": "sz",
       "period": "development",
       "field": "historical_float_shares",
-      "status": "partial",
+      "status": "acquired",
       "blocks_formal_research": true,
-      "evidence": "reports/W2-20261022T034753Z-development_ten_stock_daily_2018",
-      "note": "only_2018_segment_fetched_2019_2021_pending"
+      "evidence": "reports/W2-*-development_ten_stock_daily_2018..2021",
+      "note": "ten_stock_daily_2018_2021_fetched_adapter_share_limits_remain"
     },
     {
       "stock_id": "000063",
@@ -1021,10 +1021,10 @@
       "exchange": "sz",
       "period": "development",
       "field": "historical_total_market_cap",
-      "status": "blocked",
+      "status": "partial",
       "blocks_formal_research": true,
-      "evidence": "docs/WEEK2_COVERAGE_PLAN.md",
-      "note": "not_acquired_for_research_period_same_gates_as_pilot"
+      "evidence": "reports/W2-20261022T145336Z-total-market-cap",
+      "note": "baidu_total_mv_approx_monthly_unit_cross_check_pending"
     },
     {
       "stock_id": "000063",
@@ -1362,20 +1362,20 @@
       "exchange": "sz",
       "period": "development",
       "field": "raw_adjusted_prices",
-      "status": "partial",
-      "blocks_formal_research": true,
-      "evidence": "reports/W2-20261022T034753Z-development_ten_stock_daily_2018",
-      "note": "only_2018_segment_fetched_2019_2021_pending"
+      "status": "acquired",
+      "blocks_formal_research": false,
+      "evidence": "reports/W2-*-development_ten_stock_daily_2018..2021",
+      "note": "ten_stock_daily_2018_2021_fetched_adapter_share_limits_remain"
     },
     {
       "stock_id": "000333",
       "exchange": "sz",
       "period": "development",
       "field": "historical_float_shares",
-      "status": "partial",
+      "status": "acquired",
       "blocks_formal_research": true,
-      "evidence": "reports/W2-20261022T034753Z-development_ten_stock_daily_2018",
-      "note": "only_2018_segment_fetched_2019_2021_pending"
+      "evidence": "reports/W2-*-development_ten_stock_daily_2018..2021",
+      "note": "ten_stock_daily_2018_2021_fetched_adapter_share_limits_remain"
     },
     {
       "stock_id": "000333",
@@ -1422,10 +1422,10 @@
       "exchange": "sz",
       "period": "development",
       "field": "historical_total_market_cap",
-      "status": "blocked",
+      "status": "partial",
       "blocks_formal_research": true,
-      "evidence": "docs/WEEK2_COVERAGE_PLAN.md",
-      "note": "not_acquired_for_research_period_same_gates_as_pilot"
+      "evidence": "reports/W2-20261022T145336Z-total-market-cap",
+      "note": "baidu_total_mv_approx_monthly_unit_cross_check_pending"
     },
     {
       "stock_id": "000333",
@@ -1763,20 +1763,20 @@
       "exchange": "sh",
       "period": "development",
       "field": "raw_adjusted_prices",
-      "status": "partial",
-      "blocks_formal_research": true,
-      "evidence": "reports/W2-20261022T034753Z-development_ten_stock_daily_2018",
-      "note": "only_2018_segment_fetched_2019_2021_pending"
+      "status": "acquired",
+      "blocks_formal_research": false,
+      "evidence": "reports/W2-*-development_ten_stock_daily_2018..2021",
+      "note": "ten_stock_daily_2018_2021_fetched_adapter_share_limits_remain"
     },
     {
       "stock_id": "600000",
       "exchange": "sh",
       "period": "development",
       "field": "historical_float_shares",
-      "status": "partial",
+      "status": "acquired",
       "blocks_formal_research": true,
-      "evidence": "reports/W2-20261022T034753Z-development_ten_stock_daily_2018",
-      "note": "only_2018_segment_fetched_2019_2021_pending"
+      "evidence": "reports/W2-*-development_ten_stock_daily_2018..2021",
+      "note": "ten_stock_daily_2018_2021_fetched_adapter_share_limits_remain"
     },
     {
       "stock_id": "600000",
@@ -1823,10 +1823,10 @@
       "exchange": "sh",
       "period": "development",
       "field": "historical_total_market_cap",
-      "status": "blocked",
+      "status": "partial",
       "blocks_formal_research": true,
-      "evidence": "docs/WEEK2_COVERAGE_PLAN.md",
-      "note": "not_acquired_for_research_period_same_gates_as_pilot"
+      "evidence": "reports/W2-20261022T145336Z-total-market-cap",
+      "note": "baidu_total_mv_approx_monthly_unit_cross_check_pending"
     },
     {
       "stock_id": "600000",
@@ -2164,20 +2164,20 @@
       "exchange": "sh",
       "period": "development",
       "field": "raw_adjusted_prices",
-      "status": "partial",
-      "blocks_formal_research": true,
-      "evidence": "reports/W2-20261022T034753Z-development_ten_stock_daily_2018",
-      "note": "only_2018_segment_fetched_2019_2021_pending"
+      "status": "acquired",
+      "blocks_formal_research": false,
+      "evidence": "reports/W2-*-development_ten_stock_daily_2018..2021",
+      "note": "ten_stock_daily_2018_2021_fetched_adapter_share_limits_remain"
     },
     {
       "stock_id": "600030",
       "exchange": "sh",
       "period": "development",
       "field": "historical_float_shares",
-      "status": "partial",
+      "status": "acquired",
       "blocks_formal_research": true,
-      "evidence": "reports/W2-20261022T034753Z-development_ten_stock_daily_2018",
-      "note": "only_2018_segment_fetched_2019_2021_pending"
+      "evidence": "reports/W2-*-development_ten_stock_daily_2018..2021",
+      "note": "ten_stock_daily_2018_2021_fetched_adapter_share_limits_remain"
     },
     {
       "stock_id": "600030",
@@ -2224,10 +2224,10 @@
       "exchange": "sh",
       "period": "development",
       "field": "historical_total_market_cap",
-      "status": "blocked",
+      "status": "partial",
       "blocks_formal_research": true,
-      "evidence": "docs/WEEK2_COVERAGE_PLAN.md",
-      "note": "not_acquired_for_research_period_same_gates_as_pilot"
+      "evidence": "reports/W2-20261022T145336Z-total-market-cap",
+      "note": "baidu_total_mv_approx_monthly_unit_cross_check_pending"
     },
     {
       "stock_id": "600030",
@@ -2565,20 +2565,20 @@
       "exchange": "sh",
       "period": "development",
       "field": "raw_adjusted_prices",
-      "status": "partial",
-      "blocks_formal_research": true,
-      "evidence": "reports/W2-20261022T034753Z-development_ten_stock_daily_2018",
-      "note": "only_2018_segment_fetched_2019_2021_pending"
+      "status": "acquired",
+      "blocks_formal_research": false,
+      "evidence": "reports/W2-*-development_ten_stock_daily_2018..2021",
+      "note": "ten_stock_daily_2018_2021_fetched_adapter_share_limits_remain"
     },
     {
       "stock_id": "600036",
       "exchange": "sh",
       "period": "development",
       "field": "historical_float_shares",
-      "status": "partial",
+      "status": "acquired",
       "blocks_formal_research": true,
-      "evidence": "reports/W2-20261022T034753Z-development_ten_stock_daily_2018",
-      "note": "only_2018_segment_fetched_2019_2021_pending"
+      "evidence": "reports/W2-*-development_ten_stock_daily_2018..2021",
+      "note": "ten_stock_daily_2018_2021_fetched_adapter_share_limits_remain"
     },
     {
       "stock_id": "600036",
@@ -2625,10 +2625,10 @@
       "exchange": "sh",
       "period": "development",
       "field": "historical_total_market_cap",
-      "status": "blocked",
+      "status": "partial",
       "blocks_formal_research": true,
-      "evidence": "docs/WEEK2_COVERAGE_PLAN.md",
-      "note": "not_acquired_for_research_period_same_gates_as_pilot"
+      "evidence": "reports/W2-20261022T145336Z-total-market-cap",
+      "note": "baidu_total_mv_approx_monthly_unit_cross_check_pending"
     },
     {
       "stock_id": "600036",
@@ -2966,20 +2966,20 @@
       "exchange": "sh",
       "period": "development",
       "field": "raw_adjusted_prices",
-      "status": "partial",
-      "blocks_formal_research": true,
-      "evidence": "reports/W2-20261022T034753Z-development_ten_stock_daily_2018",
-      "note": "only_2018_segment_fetched_2019_2021_pending"
+      "status": "acquired",
+      "blocks_formal_research": false,
+      "evidence": "reports/W2-*-development_ten_stock_daily_2018..2021",
+      "note": "ten_stock_daily_2018_2021_fetched_adapter_share_limits_remain"
     },
     {
       "stock_id": "600519",
       "exchange": "sh",
       "period": "development",
       "field": "historical_float_shares",
-      "status": "partial",
+      "status": "acquired",
       "blocks_formal_research": true,
-      "evidence": "reports/W2-20261022T034753Z-development_ten_stock_daily_2018",
-      "note": "only_2018_segment_fetched_2019_2021_pending"
+      "evidence": "reports/W2-*-development_ten_stock_daily_2018..2021",
+      "note": "ten_stock_daily_2018_2021_fetched_adapter_share_limits_remain"
     },
     {
       "stock_id": "600519",
@@ -3026,10 +3026,10 @@
       "exchange": "sh",
       "period": "development",
       "field": "historical_total_market_cap",
-      "status": "blocked",
+      "status": "partial",
       "blocks_formal_research": true,
-      "evidence": "docs/WEEK2_COVERAGE_PLAN.md",
-      "note": "not_acquired_for_research_period_same_gates_as_pilot"
+      "evidence": "reports/W2-20261022T145336Z-total-market-cap",
+      "note": "baidu_total_mv_approx_monthly_unit_cross_check_pending"
     },
     {
       "stock_id": "600519",
@@ -3367,20 +3367,20 @@
       "exchange": "sh",
       "period": "development",
       "field": "raw_adjusted_prices",
-      "status": "partial",
-      "blocks_formal_research": true,
-      "evidence": "reports/W2-20261022T034753Z-development_ten_stock_daily_2018",
-      "note": "only_2018_segment_fetched_2019_2021_pending"
+      "status": "acquired",
+      "blocks_formal_research": false,
+      "evidence": "reports/W2-*-development_ten_stock_daily_2018..2021",
+      "note": "ten_stock_daily_2018_2021_fetched_adapter_share_limits_remain"
     },
     {
       "stock_id": "601318",
       "exchange": "sh",
       "period": "development",
       "field": "historical_float_shares",
-      "status": "partial",
+      "status": "acquired",
       "blocks_formal_research": true,
-      "evidence": "reports/W2-20261022T034753Z-development_ten_stock_daily_2018",
-      "note": "only_2018_segment_fetched_2019_2021_pending"
+      "evidence": "reports/W2-*-development_ten_stock_daily_2018..2021",
+      "note": "ten_stock_daily_2018_2021_fetched_adapter_share_limits_remain"
     },
     {
       "stock_id": "601318",
@@ -3427,10 +3427,10 @@
       "exchange": "sh",
       "period": "development",
       "field": "historical_total_market_cap",
-      "status": "blocked",
+      "status": "partial",
       "blocks_formal_research": true,
-      "evidence": "docs/WEEK2_COVERAGE_PLAN.md",
-      "note": "not_acquired_for_research_period_same_gates_as_pilot"
+      "evidence": "reports/W2-20261022T145336Z-total-market-cap",
+      "note": "baidu_total_mv_approx_monthly_unit_cross_check_pending"
     },
     {
       "stock_id": "601318",
@@ -3768,20 +3768,20 @@
       "exchange": "sh",
       "period": "development",
       "field": "raw_adjusted_prices",
-      "status": "partial",
-      "blocks_formal_research": true,
-      "evidence": "reports/W2-20261022T034753Z-development_ten_stock_daily_2018",
-      "note": "only_2018_segment_fetched_2019_2021_pending"
+      "status": "acquired",
+      "blocks_formal_research": false,
+      "evidence": "reports/W2-*-development_ten_stock_daily_2018..2021",
+      "note": "ten_stock_daily_2018_2021_fetched_adapter_share_limits_remain"
     },
     {
       "stock_id": "603777",
       "exchange": "sh",
       "period": "development",
       "field": "historical_float_shares",
-      "status": "partial",
+      "status": "acquired",
       "blocks_formal_research": true,
-      "evidence": "reports/W2-20261022T034753Z-development_ten_stock_daily_2018",
-      "note": "only_2018_segment_fetched_2019_2021_pending"
+      "evidence": "reports/W2-*-development_ten_stock_daily_2018..2021",
+      "note": "ten_stock_daily_2018_2021_fetched_adapter_share_limits_remain"
     },
     {
       "stock_id": "603777",
@@ -3828,10 +3828,10 @@
       "exchange": "sh",
       "period": "development",
       "field": "historical_total_market_cap",
-      "status": "blocked",
+      "status": "partial",
       "blocks_formal_research": true,
-      "evidence": "docs/WEEK2_COVERAGE_PLAN.md",
-      "note": "not_acquired_for_research_period_same_gates_as_pilot"
+      "evidence": "reports/W2-20261022T145336Z-total-market-cap",
+      "note": "baidu_total_mv_approx_monthly_unit_cross_check_pending"
     },
     {
       "stock_id": "603777",

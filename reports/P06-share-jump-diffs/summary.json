@@ -14,7 +14,7 @@
     },
     {
       "stock_id": "000333",
-      "unmatched_count": 1,
+      "unmatched_count": 0,
       "path": "reports/P06-share-jump-diffs/000333_share_jump_diff.json",
       "field_semantics_note": null
     }

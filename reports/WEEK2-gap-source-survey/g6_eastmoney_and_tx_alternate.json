@@ -1,0 +1,95 @@
+{
+  "gap": "G6",
+  "eastmoney_retry_with_backoff": [
+    {
+      "endpoint": "stock_zh_a_hist",
+      "stock_id": "000001",
+      "adjust": "",
+      "status": "failed",
+      "error": "('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
+    },
+    {
+      "endpoint": "stock_zh_a_hist",
+      "stock_id": "000001",
+      "adjust": "hfq",
+      "status": "failed",
+      "error": "('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
+    },
+    {
+      "endpoint": "stock_zh_a_hist",
+      "stock_id": "000002",
+      "adjust": "",
+      "status": "failed",
+      "error": "('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
+    },
+    {
+      "endpoint": "stock_zh_a_hist",
+      "stock_id": "603777",
+      "adjust": "",
+      "status": "failed",
+      "error": "('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
+    }
+  ],
+  "tencent_price_alternate_audit": [
+    {
+      "endpoint": "stock_zh_a_hist_tx",
+      "symbol": "sz000001",
+      "adjust": "",
+      "status": "returned",
+      "rows": 80,
+      "columns": [
+        "date",
+        "open",
+        "close",
+        "high",
+        "low",
+        "volume",
+        "turnover",
+        "amount"
+      ],
+      "has_outstanding_share": false,
+      "note": "price_alternate_requires_separate_audit_not_silent_merge_with_sina"
+    },
+    {
+      "endpoint": "stock_zh_a_hist_tx",
+      "symbol": "sz000002",
+      "adjust": "",
+      "status": "returned",
+      "rows": 80,
+      "columns": [
+        "date",
+        "open",
+        "close",
+        "high",
+        "low",
+        "volume",
+        "turnover",
+        "amount"
+      ],
+      "has_outstanding_share": false,
+      "note": "price_alternate_requires_separate_audit_not_silent_merge_with_sina"
+    },
+    {
+      "endpoint": "stock_zh_a_hist_tx",
+      "symbol": "sh603777",
+      "adjust": "",
+      "status": "returned",
+      "rows": 80,
+      "columns": [
+        "date",
+        "open",
+        "close",
+        "high",
+        "low",
+        "volume",
+        "turnover",
+        "amount"
+      ],
+      "has_outstanding_share": false,
+      "note": "price_alternate_requires_separate_audit_not_silent_merge_with_sina"
+    }
+  ],
+  "silent_merge_with_sina": false,
+  "switch_decision": "eastmoney_still_unstable;tencent_usable_as_price_only_alternate_after_pair_audit;do_not_fill_shares_from_sina_into_tencent_rows_silently",
+  "formal_research_ready": false
+}

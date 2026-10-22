@@ -1,0 +1,46 @@
+{
+  "dedupe": {
+    "rows_in": 159,
+    "rows_out": 153,
+    "duplicate_codes_resolved": 6,
+    "join_key_unique": true,
+    "usable_for_unique_code_join": true,
+    "proves_historical_non_delisting": false,
+    "note": "dedupe_does_not_create_historical_universe_coverage"
+  },
+  "audit_delist_tables": {
+    "sz": {
+      "acquired": true,
+      "rows": 208,
+      "duplicate_codes": 0,
+      "code_unique": true
+    },
+    "sh": {
+      "acquired": true,
+      "rows": 159,
+      "duplicate_codes": 6,
+      "code_unique": false,
+      "date_column": "暂停上市日期",
+      "date_semantics": "upstream_adapter_names_DELIST_DATE_as_暂停上市日期_requires_review",
+      "dedupe": {
+        "rows_in": 159,
+        "rows_out": 153,
+        "duplicate_codes_resolved": 6,
+        "join_key_unique": true,
+        "usable_for_unique_code_join": true,
+        "proves_historical_non_delisting": false,
+        "note": "dedupe_does_not_create_historical_universe_coverage"
+      }
+    },
+    "usable_for_unique_historical_join": true,
+    "notes": [
+      "shanghai_delist_company_code_not_unique",
+      "shanghai_delist_deduped_for_code_join_but_not_historical_universe",
+      "unique_codes_only_prove_current_table_structure_not_full_history",
+      "absence_from_current_delist_table_is_not_proof_of_normal_status_at_past_cutoff"
+    ],
+    "proves_historical_non_delisting": false
+  },
+  "formal_research_ready": false,
+  "proves_historical_non_delisting": false
+}

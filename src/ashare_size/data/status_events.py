@@ -132,6 +132,49 @@ def evaluate_universe(
     return pd.DataFrame(rows)
 
 
+def uniquify_sh_delist_for_join(sh_delist: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
+    """
+    沪市终止表同码多行多为 A/B 股不同上市日；按公司代码保留最早上市日与暂停上市日期。
+
+    返回去重表与审计。仍**不能**证明未出现在表中的股票历史上未退市。
+    """
+    if sh_delist is None or sh_delist.empty:
+        return pd.DataFrame(), {"rows_in": 0, "rows_out": 0, "duplicate_codes_resolved": 0}
+    frame = sh_delist.copy()
+    frame["公司代码"] = frame["公司代码"].astype(str).str.zfill(6)
+    if "上市日期" in frame.columns:
+        frame["_list"] = pd.to_datetime(frame["上市日期"], errors="coerce")
+    else:
+        frame["_list"] = pd.NaT
+    pause_col = "暂停上市日期" if "暂停上市日期" in frame.columns else None
+    if pause_col is None:
+        raise ValueError("沪市终止表缺暂停上市日期列")
+    frame["_pause"] = pd.to_datetime(frame[pause_col], errors="coerce")
+    before = int(frame["公司代码"].duplicated().sum())
+    # 每个代码取最早上市日；暂停日取非空最大（通常相同）
+    agg = {"_list": "min", "_pause": "max"}
+    if "公司简称" in frame.columns:
+        agg["公司简称"] = "first"
+    grouped = (
+        frame.sort_values(["公司代码", "_list"])
+        .groupby("公司代码", as_index=False)
+        .agg(agg)
+    )
+    grouped = grouped.rename(columns={"_list": "上市日期", "_pause": "暂停上市日期"})
+    grouped["上市日期"] = grouped["上市日期"].dt.strftime("%Y-%m-%d")
+    grouped["暂停上市日期"] = grouped["暂停上市日期"].dt.strftime("%Y-%m-%d")
+    audit = {
+        "rows_in": int(len(frame)),
+        "rows_out": int(len(grouped)),
+        "duplicate_codes_resolved": before,
+        "join_key_unique": bool(not grouped["公司代码"].duplicated().any()),
+        "usable_for_unique_code_join": True,
+        "proves_historical_non_delisting": False,
+        "note": "dedupe_does_not_create_historical_universe_coverage",
+    }
+    return grouped, audit
+
+
 def audit_delist_tables(sz_delist: pd.DataFrame | None, sh_delist: pd.DataFrame | None) -> dict:
     """检查终止/暂停上市表主键唯一性与字段语义；不推断未出现股票为正常。"""
     result = {
@@ -158,10 +201,17 @@ def audit_delist_tables(sz_delist: pd.DataFrame | None, sh_delist: pd.DataFrame 
         })
         if codes.duplicated().any():
             result["notes"].append("shanghai_delist_company_code_not_unique")
-    if result["sz"].get("code_unique") and result["sh"].get("code_unique"):
+            _, dedupe_audit = uniquify_sh_delist_for_join(sh_delist)
+            result["sh"]["dedupe"] = dedupe_audit
+            result["notes"].append("shanghai_delist_deduped_for_code_join_but_not_historical_universe")
+    sh_unique = result["sh"].get("code_unique") or bool(
+        result["sh"].get("dedupe", {}).get("join_key_unique")
+    )
+    if result["sz"].get("code_unique") and sh_unique:
         result["usable_for_unique_historical_join"] = True
         result["notes"].append("unique_codes_only_prove_current_table_structure_not_full_history")
     else:
         result["notes"].append("cannot_join_historical_delisting_status_for_full_universe")
     result["notes"].append("absence_from_current_delist_table_is_not_proof_of_normal_status_at_past_cutoff")
+    result["proves_historical_non_delisting"] = False
     return result

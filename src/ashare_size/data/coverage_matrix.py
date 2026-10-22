@@ -131,6 +131,35 @@ def _pilot_field_status(stock_id: str, exchange: str, field: str) -> dict[str, A
 
 def _pending_research_period(field: str, period: str = "") -> dict[str, Any]:
     """扩期字段默认待取；ST/退市/公司行动/总市值仍阻断。"""
+    if field == "listing_date":
+        return {
+            "status": "acquired",
+            "blocks_formal_research": False,
+            "evidence": "reports/P05_DELIVERY.md",
+            "note": "reuse_listing_dates_pending_period_recheck",
+        }
+    # development 已取段（2026-10-22）
+    if period == "development" and field == "trade_calendar":
+        return {
+            "status": "acquired",
+            "blocks_formal_research": False,
+            "evidence": "reports/W2-20261022T034746Z-development_calendar",
+            "note": "sina_trade_calendar_fetched_covers_development_range",
+        }
+    if period == "development" and field in {"raw_adjusted_prices", "historical_float_shares"}:
+        return {
+            "status": "acquired",
+            "blocks_formal_research": field == "historical_float_shares",
+            "evidence": "reports/W2-*-development_ten_stock_daily_2018..2021",
+            "note": "ten_stock_daily_2018_2021_fetched_adapter_share_limits_remain",
+        }
+    if period == "development" and field == "historical_total_market_cap":
+        return {
+            "status": "partial",
+            "blocks_formal_research": True,
+            "evidence": "reports/W2-20261022T145336Z-total-market-cap",
+            "note": "baidu_total_mv_approx_monthly_unit_cross_check_pending",
+        }
     blockers = {
         "historical_st_interval",
         "historical_delisting_pool",
@@ -143,28 +172,6 @@ def _pending_research_period(field: str, period: str = "") -> dict[str, Any]:
             "blocks_formal_research": True,
             "evidence": "docs/WEEK2_COVERAGE_PLAN.md",
             "note": "not_acquired_for_research_period_same_gates_as_pilot",
-        }
-    if field == "listing_date":
-        return {
-            "status": "acquired",
-            "blocks_formal_research": False,
-            "evidence": "reports/P05_DELIVERY.md",
-            "note": "reuse_listing_dates_pending_period_recheck",
-        }
-    # 2026-10-22：development 日历已取；日线仅完成 2018 小批 → partial。
-    if period == "development" and field == "trade_calendar":
-        return {
-            "status": "acquired",
-            "blocks_formal_research": False,
-            "evidence": "reports/W2-20261022T034746Z-development_calendar",
-            "note": "sina_trade_calendar_fetched_covers_development_range",
-        }
-    if period == "development" and field in {"raw_adjusted_prices", "historical_float_shares"}:
-        return {
-            "status": "partial",
-            "blocks_formal_research": True,
-            "evidence": "reports/W2-20261022T034753Z-development_ten_stock_daily_2018",
-            "note": "only_2018_segment_fetched_2019_2021_pending",
         }
     return {
         "status": "missing",

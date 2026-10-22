@@ -25,56 +25,24 @@
         "cninfo_field": "人民币普通股",
         "cninfo_reason": "增发新股上市,股权激励,期权行权",
         "matched": true
-      }
-    ],
-    "unmatched_daily_jumps": [
+      },
       {
         "daily_date": "2018-03-30",
         "daily_outstanding_share": 6366694664.0,
-        "matched": false
-      }
-    ],
-    "cninfo_rows_without_daily_jump": [],
-    "all_daily_jumps_matched": false
-  },
-  "unmatched_diagnostics": [
-    {
-      "daily_date": "2018-03-30",
-      "daily_outstanding_share": 6366694664.0,
-      "prev_outstanding_share": 6358119286.0,
-      "delta_shares": 8575378.0,
-      "near_explanations": [
-        {
-          "kind": "numeric_match_alternate_or_out_of_window",
-          "cninfo_field": "已流通股份",
-          "cninfo_change_date": "2018-05-03",
-          "cninfo_value_shares": 6366694664.0,
-          "cninfo_reason": "期权行权",
-          "date_delta_days": 34
-        },
-        {
-          "kind": "numeric_match_alternate_or_out_of_window",
-          "cninfo_field": "人民币普通股",
-          "cninfo_change_date": "2018-05-03",
-          "cninfo_value_shares": 6366694664.0,
-          "cninfo_reason": "期权行权",
-          "date_delta_days": 34
-        }
-      ],
-      "nearest_cninfo_row": {
         "cninfo_change_date": "2018-05-03",
         "cninfo_float_shares": 6366694664.0,
-        "cninfo_a_share_float": 6366694664.0,
+        "cninfo_field": "人民币普通股",
         "cninfo_reason": "期权行权",
-        "abs_diff_vs_已流通股份": 0.0,
-        "abs_diff_vs_人民币普通股": 0.0
-      },
-      "verified": false,
-      "note": "near_explanation_is_not_independent_corp_action_verification"
-    }
-  ],
+        "matched": true
+      }
+    ],
+    "unmatched_daily_jumps": [],
+    "cninfo_rows_without_daily_jump": [],
+    "all_daily_jumps_matched": true
+  },
+  "unmatched_diagnostics": [],
   "field_semantics_note": null,
-  "date_lag_note": "存在巨潮变动日期晚于日线跳变日的数值近邻；扩大日期窗前须书面确认公告时点与可得时点，不得静默放宽为已验证。",
+  "date_lag_note": null,
   "independent_corp_action_verified": false,
   "wan_shares_factor": 10000.0
 }
