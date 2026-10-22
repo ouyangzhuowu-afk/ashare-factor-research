@@ -1,0 +1,325 @@
+{
+  "schema": "period_fetch_plan_v1",
+  "formal_research_ready": false,
+  "execution_exit_buffer_month": "2026-01",
+  "batch_count": 8,
+  "batches": [
+    {
+      "batch_id": "development_calendar",
+      "period": "development",
+      "start": "2018-01",
+      "end": "2021-12",
+      "endpoints": [
+        "tool_trade_date_hist_sina"
+      ],
+      "universe": "market_calendar_only",
+      "status": "planned_not_fetched",
+      "blocks_if_missing": [
+        "trade_calendar"
+      ]
+    },
+    {
+      "batch_id": "development_ten_stock_daily",
+      "period": "development",
+      "start": "2018-01",
+      "end": "2021-12",
+      "endpoints": [
+        "stock_zh_a_daily"
+      ],
+      "adjust": [
+        "",
+        "hfq"
+      ],
+      "universe": [
+        {
+          "stock_id": "000001",
+          "exchange": "sz"
+        },
+        {
+          "stock_id": "000002",
+          "exchange": "sz"
+        },
+        {
+          "stock_id": "000063",
+          "exchange": "sz"
+        },
+        {
+          "stock_id": "000333",
+          "exchange": "sz"
+        },
+        {
+          "stock_id": "600000",
+          "exchange": "sh"
+        },
+        {
+          "stock_id": "600030",
+          "exchange": "sh"
+        },
+        {
+          "stock_id": "600036",
+          "exchange": "sh"
+        },
+        {
+          "stock_id": "600519",
+          "exchange": "sh"
+        },
+        {
+          "stock_id": "601318",
+          "exchange": "sh"
+        },
+        {
+          "stock_id": "603777",
+          "exchange": "sh"
+        }
+      ],
+      "status": "planned_not_fetched",
+      "blocks_if_missing": [
+        "raw_adjusted_prices",
+        "historical_float_shares"
+      ],
+      "notes": [
+        "segmented_small_batch_not_full_market",
+        "do_not_release_final_test_until_gates_pass",
+        "eastmoney_failures_must_not_silent_merge"
+      ]
+    },
+    {
+      "batch_id": "validation_calendar",
+      "period": "validation",
+      "start": "2022-01",
+      "end": "2022-12",
+      "endpoints": [
+        "tool_trade_date_hist_sina"
+      ],
+      "universe": "market_calendar_only",
+      "status": "planned_not_fetched",
+      "blocks_if_missing": [
+        "trade_calendar"
+      ]
+    },
+    {
+      "batch_id": "validation_ten_stock_daily",
+      "period": "validation",
+      "start": "2022-01",
+      "end": "2022-12",
+      "endpoints": [
+        "stock_zh_a_daily"
+      ],
+      "adjust": [
+        "",
+        "hfq"
+      ],
+      "universe": [
+        {
+          "stock_id": "000001",
+          "exchange": "sz"
+        },
+        {
+          "stock_id": "000002",
+          "exchange": "sz"
+        },
+        {
+          "stock_id": "000063",
+          "exchange": "sz"
+        },
+        {
+          "stock_id": "000333",
+          "exchange": "sz"
+        },
+        {
+          "stock_id": "600000",
+          "exchange": "sh"
+        },
+        {
+          "stock_id": "600030",
+          "exchange": "sh"
+        },
+        {
+          "stock_id": "600036",
+          "exchange": "sh"
+        },
+        {
+          "stock_id": "600519",
+          "exchange": "sh"
+        },
+        {
+          "stock_id": "601318",
+          "exchange": "sh"
+        },
+        {
+          "stock_id": "603777",
+          "exchange": "sh"
+        }
+      ],
+      "status": "planned_not_fetched",
+      "blocks_if_missing": [
+        "raw_adjusted_prices",
+        "historical_float_shares"
+      ],
+      "notes": [
+        "segmented_small_batch_not_full_market",
+        "do_not_release_final_test_until_gates_pass",
+        "eastmoney_failures_must_not_silent_merge"
+      ]
+    },
+    {
+      "batch_id": "stability_calendar",
+      "period": "stability",
+      "start": "2023-01",
+      "end": "2024-12",
+      "endpoints": [
+        "tool_trade_date_hist_sina"
+      ],
+      "universe": "market_calendar_only",
+      "status": "planned_not_fetched",
+      "blocks_if_missing": [
+        "trade_calendar"
+      ]
+    },
+    {
+      "batch_id": "stability_ten_stock_daily",
+      "period": "stability",
+      "start": "2023-01",
+      "end": "2024-12",
+      "endpoints": [
+        "stock_zh_a_daily"
+      ],
+      "adjust": [
+        "",
+        "hfq"
+      ],
+      "universe": [
+        {
+          "stock_id": "000001",
+          "exchange": "sz"
+        },
+        {
+          "stock_id": "000002",
+          "exchange": "sz"
+        },
+        {
+          "stock_id": "000063",
+          "exchange": "sz"
+        },
+        {
+          "stock_id": "000333",
+          "exchange": "sz"
+        },
+        {
+          "stock_id": "600000",
+          "exchange": "sh"
+        },
+        {
+          "stock_id": "600030",
+          "exchange": "sh"
+        },
+        {
+          "stock_id": "600036",
+          "exchange": "sh"
+        },
+        {
+          "stock_id": "600519",
+          "exchange": "sh"
+        },
+        {
+          "stock_id": "601318",
+          "exchange": "sh"
+        },
+        {
+          "stock_id": "603777",
+          "exchange": "sh"
+        }
+      ],
+      "status": "planned_not_fetched",
+      "blocks_if_missing": [
+        "raw_adjusted_prices",
+        "historical_float_shares"
+      ],
+      "notes": [
+        "segmented_small_batch_not_full_market",
+        "do_not_release_final_test_until_gates_pass",
+        "eastmoney_failures_must_not_silent_merge"
+      ]
+    },
+    {
+      "batch_id": "final_test_calendar",
+      "period": "final_test",
+      "start": "2025-01",
+      "end": "2025-12",
+      "endpoints": [
+        "tool_trade_date_hist_sina"
+      ],
+      "universe": "market_calendar_only",
+      "status": "planned_not_fetched",
+      "blocks_if_missing": [
+        "trade_calendar"
+      ]
+    },
+    {
+      "batch_id": "final_test_ten_stock_daily",
+      "period": "final_test",
+      "start": "2025-01",
+      "end": "2025-12",
+      "endpoints": [
+        "stock_zh_a_daily"
+      ],
+      "adjust": [
+        "",
+        "hfq"
+      ],
+      "universe": [
+        {
+          "stock_id": "000001",
+          "exchange": "sz"
+        },
+        {
+          "stock_id": "000002",
+          "exchange": "sz"
+        },
+        {
+          "stock_id": "000063",
+          "exchange": "sz"
+        },
+        {
+          "stock_id": "000333",
+          "exchange": "sz"
+        },
+        {
+          "stock_id": "600000",
+          "exchange": "sh"
+        },
+        {
+          "stock_id": "600030",
+          "exchange": "sh"
+        },
+        {
+          "stock_id": "600036",
+          "exchange": "sh"
+        },
+        {
+          "stock_id": "600519",
+          "exchange": "sh"
+        },
+        {
+          "stock_id": "601318",
+          "exchange": "sh"
+        },
+        {
+          "stock_id": "603777",
+          "exchange": "sh"
+        }
+      ],
+      "status": "planned_not_fetched",
+      "blocks_if_missing": [
+        "raw_adjusted_prices",
+        "historical_float_shares"
+      ],
+      "notes": [
+        "segmented_small_batch_not_full_market",
+        "do_not_release_final_test_until_gates_pass",
+        "eastmoney_failures_must_not_silent_merge"
+      ]
+    }
+  ],
+  "decision": "计划已生成；未执行取数前覆盖矩阵研究时期保持 missing/blocked。"
+}

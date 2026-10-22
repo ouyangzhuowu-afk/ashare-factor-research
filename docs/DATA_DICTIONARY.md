@@ -61,5 +61,8 @@ panel_evidence.csv 逐行保留上市日期/来源、满六个自然月判断、
 不跨月填充价格、复权价或股本。缺月、缺价、陈旧或股本不一致明确 false，
 其他证据不足保持 unknown；两种情况都保留全部未知原因。
 source 中 listing:unknown 表示未取得对应上市证据，不能读成请求成功。
-当前构建器没有接受历史 ST 的输入入口，任何状态放行须后续实现并核验真实证据，
-不能手改 CSV 把 unknown 改成 true。仍未取得历史总股本或总市值。
+P06 起构建器可选用 `status_lookup`：仅当深市简称变更表在截点上 coverage=covered
+时写入 historical_st，并去掉对应 historical_st_unknown；ST/*ST 等非 normal
+记为 eligible=false。沪市或无截至截点更名记录时仍为 unknown。
+不能手改 CSV 把 unknown 改成 true。仍未取得历史总股本或总市值；
+历史退市覆盖未过关前，正式面板不得出现 eligible=true。

@@ -1,0 +1,64 @@
+[
+  {
+    "akshare_name_related": [
+      "stock_board_concept_hist_em",
+      "stock_board_industry_hist_em",
+      "stock_cash_flow_sheet_by_quarterly_em",
+      "stock_cash_flow_sheet_by_report_delisted_em",
+      "stock_cash_flow_sheet_by_report_em",
+      "stock_cash_flow_sheet_by_yearly_em",
+      "stock_financial_cash_new_ths",
+      "stock_financial_cash_ths",
+      "stock_hk_hot_rank_latest_em",
+      "stock_hot_rank_latest_em",
+      "stock_hsgt_hist_em",
+      "stock_hsgt_sh_hk_spot_em",
+      "stock_info_change_name",
+      "stock_info_sh_delist",
+      "stock_info_sh_name_code",
+      "stock_info_sz_change_name",
+      "stock_profit_forecast_em",
+      "stock_sh_a_spot_em",
+      "stock_zh_a_st_em"
+    ]
+  },
+  {
+    "endpoint": "stock_info_change_name",
+    "symbol": "600000",
+    "rows": 2,
+    "columns": [
+      "index",
+      "name"
+    ],
+    "has_date_col": false,
+    "sample": [
+      {
+        "index": "1",
+        "name": "G浦发"
+      },
+      {
+        "index": "2",
+        "name": "浦发银行"
+      }
+    ]
+  },
+  {
+    "stock_info_sz_change_name": "dated_short_name_for_SZ_only",
+    "stock_info_sh_change_name": false
+  },
+  {
+    "stock_zh_a_st_em_note": "current_day_list_only_forbidden_for_historical_backfill"
+  },
+  {
+    "endpoint": "stock_zh_a_disclosure_report_cninfo",
+    "signature": "(symbol: str = '000001', market: str = '沪深京', keyword: str = '', category: str = '', start_date: str = '20230618', end_date: str = '20231219') -> pandas.core.frame.DataFrame"
+  },
+  {
+    "endpoint": "stock_notice_report",
+    "signature": "(symbol: str = '全部', date: str = '20220511') -> pandas.core.frame.DataFrame"
+  },
+  {
+    "endpoint": "stock_gsrl_gsdt_em",
+    "signature": "(date: str = '20230808') -> pandas.core.frame.DataFrame"
+  }
+]

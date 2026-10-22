@@ -1,0 +1,342 @@
+[
+  {
+    "stock_id": "000001",
+    "window": {
+      "start": "20171201",
+      "end": "20180331"
+    },
+    "share_audit": {
+      "daily_jumps_in_window": 1,
+      "cninfo_rows_near_window": 1,
+      "matched_jumps": [
+        {
+          "daily_date": "2018-01-02",
+          "daily_outstanding_share": 16917983372.0,
+          "cninfo_change_date": "2017-12-31",
+          "cninfo_float_shares": 16917983372.0,
+          "cninfo_reason": "定期报告",
+          "matched": true
+        }
+      ],
+      "unmatched_daily_jumps": [],
+      "cninfo_rows_without_daily_jump": [],
+      "all_daily_jumps_matched": true,
+      "unit_assumption": "cninfo_已流通股份_and_总股本_in_wan_shares_times_10000"
+    },
+    "dividends_in_window": 0,
+    "ex_date_observations": [],
+    "independent_corp_action_verified": false,
+    "notes": [
+      "akshare_stock_zh_a_daily_forwards_fills_and_scales_shares_internally",
+      "cninfo_periodic_report_dates_may_lag_daily_share_updates",
+      "empty_dividend_window_means_no_ex_date_price_check_not_proof_of_no_events_elsewhere"
+    ]
+  },
+  {
+    "stock_id": "000002",
+    "window": {
+      "start": "20171201",
+      "end": "20180331"
+    },
+    "share_audit": {
+      "daily_jumps_in_window": 1,
+      "cninfo_rows_near_window": 1,
+      "matched_jumps": [],
+      "unmatched_daily_jumps": [
+        {
+          "daily_date": "2018-01-02",
+          "daily_outstanding_share": 9715170043.0,
+          "matched": false
+        }
+      ],
+      "cninfo_rows_without_daily_jump": [
+        {
+          "cninfo_change_date": "2017-12-31",
+          "cninfo_float_shares": 11030125511.0,
+          "cninfo_reason": "定期报告",
+          "daily_jump_in_window": false
+        }
+      ],
+      "all_daily_jumps_matched": false,
+      "unit_assumption": "cninfo_已流通股份_and_总股本_in_wan_shares_times_10000"
+    },
+    "dividends_in_window": 0,
+    "ex_date_observations": [],
+    "independent_corp_action_verified": false,
+    "notes": [
+      "akshare_stock_zh_a_daily_forwards_fills_and_scales_shares_internally",
+      "cninfo_periodic_report_dates_may_lag_daily_share_updates",
+      "empty_dividend_window_means_no_ex_date_price_check_not_proof_of_no_events_elsewhere"
+    ]
+  },
+  {
+    "stock_id": "603777",
+    "window": {
+      "start": "20171201",
+      "end": "20180331"
+    },
+    "share_audit": {
+      "daily_jumps_in_window": 0,
+      "cninfo_rows_near_window": 2,
+      "matched_jumps": [],
+      "unmatched_daily_jumps": [],
+      "cninfo_rows_without_daily_jump": [
+        {
+          "cninfo_change_date": "2017-10-23",
+          "cninfo_float_shares": 78000000.0,
+          "cninfo_reason": "限售股份上市",
+          "daily_jump_in_window": false
+        },
+        {
+          "cninfo_change_date": "2017-12-31",
+          "cninfo_float_shares": 78000000.0,
+          "cninfo_reason": "定期报告",
+          "daily_jump_in_window": false
+        }
+      ],
+      "all_daily_jumps_matched": true,
+      "unit_assumption": "cninfo_已流通股份_and_总股本_in_wan_shares_times_10000"
+    },
+    "dividends_in_window": 0,
+    "ex_date_observations": [],
+    "independent_corp_action_verified": false,
+    "notes": [
+      "akshare_stock_zh_a_daily_forwards_fills_and_scales_shares_internally",
+      "cninfo_periodic_report_dates_may_lag_daily_share_updates",
+      "empty_dividend_window_means_no_ex_date_price_check_not_proof_of_no_events_elsewhere"
+    ]
+  },
+  {
+    "stock_id": "600000",
+    "window": {
+      "start": "20171201",
+      "end": "20180331"
+    },
+    "share_audit": {
+      "daily_jumps_in_window": 0,
+      "cninfo_rows_near_window": 1,
+      "matched_jumps": [],
+      "unmatched_daily_jumps": [],
+      "cninfo_rows_without_daily_jump": [
+        {
+          "cninfo_change_date": "2017-12-31",
+          "cninfo_float_shares": 28103763899.0,
+          "cninfo_reason": "定期报告",
+          "daily_jump_in_window": false
+        }
+      ],
+      "all_daily_jumps_matched": true,
+      "unit_assumption": "cninfo_已流通股份_and_总股本_in_wan_shares_times_10000"
+    },
+    "dividends_in_window": 0,
+    "ex_date_observations": [],
+    "independent_corp_action_verified": false,
+    "notes": [
+      "akshare_stock_zh_a_daily_forwards_fills_and_scales_shares_internally",
+      "cninfo_periodic_report_dates_may_lag_daily_share_updates",
+      "empty_dividend_window_means_no_ex_date_price_check_not_proof_of_no_events_elsewhere"
+    ]
+  },
+  {
+    "stock_id": "600036",
+    "window": {
+      "start": "20171201",
+      "end": "20180331"
+    },
+    "share_audit": {
+      "daily_jumps_in_window": 0,
+      "cninfo_rows_near_window": 1,
+      "matched_jumps": [],
+      "unmatched_daily_jumps": [],
+      "cninfo_rows_without_daily_jump": [
+        {
+          "cninfo_change_date": "2017-12-31",
+          "cninfo_float_shares": 25219845601.0,
+          "cninfo_reason": "定期报告",
+          "daily_jump_in_window": false
+        }
+      ],
+      "all_daily_jumps_matched": true,
+      "unit_assumption": "cninfo_已流通股份_and_总股本_in_wan_shares_times_10000"
+    },
+    "dividends_in_window": 0,
+    "ex_date_observations": [],
+    "independent_corp_action_verified": false,
+    "notes": [
+      "akshare_stock_zh_a_daily_forwards_fills_and_scales_shares_internally",
+      "cninfo_periodic_report_dates_may_lag_daily_share_updates",
+      "empty_dividend_window_means_no_ex_date_price_check_not_proof_of_no_events_elsewhere"
+    ]
+  },
+  {
+    "stock_id": "600519",
+    "window": {
+      "start": "20171201",
+      "end": "20180331"
+    },
+    "share_audit": {
+      "daily_jumps_in_window": 0,
+      "cninfo_rows_near_window": 1,
+      "matched_jumps": [],
+      "unmatched_daily_jumps": [],
+      "cninfo_rows_without_daily_jump": [
+        {
+          "cninfo_change_date": "2017-12-31",
+          "cninfo_float_shares": 1256197800.0,
+          "cninfo_reason": "定期报告",
+          "daily_jump_in_window": false
+        }
+      ],
+      "all_daily_jumps_matched": true,
+      "unit_assumption": "cninfo_已流通股份_and_总股本_in_wan_shares_times_10000"
+    },
+    "dividends_in_window": 0,
+    "ex_date_observations": [],
+    "independent_corp_action_verified": false,
+    "notes": [
+      "akshare_stock_zh_a_daily_forwards_fills_and_scales_shares_internally",
+      "cninfo_periodic_report_dates_may_lag_daily_share_updates",
+      "empty_dividend_window_means_no_ex_date_price_check_not_proof_of_no_events_elsewhere"
+    ]
+  },
+  {
+    "stock_id": "600030",
+    "window": {
+      "start": "20171201",
+      "end": "20180331"
+    },
+    "share_audit": {
+      "daily_jumps_in_window": 0,
+      "cninfo_rows_near_window": 1,
+      "matched_jumps": [],
+      "unmatched_daily_jumps": [],
+      "cninfo_rows_without_daily_jump": [
+        {
+          "cninfo_change_date": "2017-12-31",
+          "cninfo_float_shares": 12092989400.0,
+          "cninfo_reason": "定期报告",
+          "daily_jump_in_window": false
+        }
+      ],
+      "all_daily_jumps_matched": true,
+      "unit_assumption": "cninfo_已流通股份_and_总股本_in_wan_shares_times_10000"
+    },
+    "dividends_in_window": 0,
+    "ex_date_observations": [],
+    "independent_corp_action_verified": false,
+    "notes": [
+      "akshare_stock_zh_a_daily_forwards_fills_and_scales_shares_internally",
+      "cninfo_periodic_report_dates_may_lag_daily_share_updates",
+      "empty_dividend_window_means_no_ex_date_price_check_not_proof_of_no_events_elsewhere"
+    ]
+  },
+  {
+    "stock_id": "601318",
+    "window": {
+      "start": "20171201",
+      "end": "20180331"
+    },
+    "share_audit": {
+      "daily_jumps_in_window": 0,
+      "cninfo_rows_near_window": 1,
+      "matched_jumps": [],
+      "unmatched_daily_jumps": [],
+      "cninfo_rows_without_daily_jump": [
+        {
+          "cninfo_change_date": "2017-12-31",
+          "cninfo_float_shares": 18280241410.0,
+          "cninfo_reason": "定期报告",
+          "daily_jump_in_window": false
+        }
+      ],
+      "all_daily_jumps_matched": true,
+      "unit_assumption": "cninfo_已流通股份_and_总股本_in_wan_shares_times_10000"
+    },
+    "dividends_in_window": 0,
+    "ex_date_observations": [],
+    "independent_corp_action_verified": false,
+    "notes": [
+      "akshare_stock_zh_a_daily_forwards_fills_and_scales_shares_internally",
+      "cninfo_periodic_report_dates_may_lag_daily_share_updates",
+      "empty_dividend_window_means_no_ex_date_price_check_not_proof_of_no_events_elsewhere"
+    ]
+  },
+  {
+    "stock_id": "000063",
+    "window": {
+      "start": "20171201",
+      "end": "20180331"
+    },
+    "share_audit": {
+      "daily_jumps_in_window": 0,
+      "cninfo_rows_near_window": 1,
+      "matched_jumps": [],
+      "unmatched_daily_jumps": [],
+      "cninfo_rows_without_daily_jump": [
+        {
+          "cninfo_change_date": "2017-12-31",
+          "cninfo_float_shares": 4189487133.0,
+          "cninfo_reason": "定期报告,期权行权",
+          "daily_jump_in_window": false
+        }
+      ],
+      "all_daily_jumps_matched": true,
+      "unit_assumption": "cninfo_已流通股份_and_总股本_in_wan_shares_times_10000"
+    },
+    "dividends_in_window": 0,
+    "ex_date_observations": [],
+    "independent_corp_action_verified": false,
+    "notes": [
+      "akshare_stock_zh_a_daily_forwards_fills_and_scales_shares_internally",
+      "cninfo_periodic_report_dates_may_lag_daily_share_updates",
+      "empty_dividend_window_means_no_ex_date_price_check_not_proof_of_no_events_elsewhere"
+    ]
+  },
+  {
+    "stock_id": "000333",
+    "window": {
+      "start": "20171201",
+      "end": "20180331"
+    },
+    "share_audit": {
+      "daily_jumps_in_window": 3,
+      "cninfo_rows_near_window": 2,
+      "matched_jumps": [
+        {
+          "daily_date": "2018-01-02",
+          "daily_outstanding_share": 6349030409.0,
+          "cninfo_change_date": "2017-12-31",
+          "cninfo_float_shares": 6349030409.0,
+          "cninfo_reason": "定期报告",
+          "matched": true
+        },
+        {
+          "daily_date": "2018-01-24",
+          "daily_outstanding_share": 6358119286.0,
+          "cninfo_change_date": "2018-02-07",
+          "cninfo_float_shares": 6358119286.0,
+          "cninfo_reason": "增发新股上市,股权激励,期权行权",
+          "matched": true
+        }
+      ],
+      "unmatched_daily_jumps": [
+        {
+          "daily_date": "2018-03-30",
+          "daily_outstanding_share": 6366694664.0,
+          "matched": false
+        }
+      ],
+      "cninfo_rows_without_daily_jump": [],
+      "all_daily_jumps_matched": false,
+      "unit_assumption": "cninfo_已流通股份_and_总股本_in_wan_shares_times_10000"
+    },
+    "dividends_in_window": 0,
+    "ex_date_observations": [],
+    "independent_corp_action_verified": false,
+    "notes": [
+      "akshare_stock_zh_a_daily_forwards_fills_and_scales_shares_internally",
+      "cninfo_periodic_report_dates_may_lag_daily_share_updates",
+      "empty_dividend_window_means_no_ex_date_price_check_not_proof_of_no_events_elsewhere"
+    ]
+  }
+]

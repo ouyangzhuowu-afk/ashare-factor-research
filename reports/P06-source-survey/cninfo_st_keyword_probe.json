@@ -1,0 +1,103 @@
+[
+  {
+    "symbol": "600000",
+    "keyword": "风险警示",
+    "status": "returned",
+    "rows": 0,
+    "columns": [
+      "代码",
+      "简称",
+      "公告标题",
+      "公告时间",
+      "公告链接"
+    ],
+    "sample": []
+  },
+  {
+    "symbol": "600000",
+    "keyword": "ST",
+    "status": "returned",
+    "rows": 0,
+    "columns": [
+      "代码",
+      "简称",
+      "公告标题",
+      "公告时间",
+      "公告链接"
+    ],
+    "sample": []
+  },
+  {
+    "symbol": "600000",
+    "keyword": "特别处理",
+    "status": "returned",
+    "rows": 0,
+    "columns": [
+      "代码",
+      "简称",
+      "公告标题",
+      "公告时间",
+      "公告链接"
+    ],
+    "sample": []
+  },
+  {
+    "symbol": "000001",
+    "keyword": "风险警示",
+    "status": "returned",
+    "rows": 0,
+    "columns": [
+      "代码",
+      "简称",
+      "公告标题",
+      "公告时间",
+      "公告链接"
+    ],
+    "sample": []
+  },
+  {
+    "symbol": "000001",
+    "keyword": "ST",
+    "status": "returned",
+    "rows": 0,
+    "columns": [
+      "代码",
+      "简称",
+      "公告标题",
+      "公告时间",
+      "公告链接"
+    ],
+    "sample": []
+  },
+  {
+    "symbol": "000001",
+    "keyword": "特别处理",
+    "status": "returned",
+    "rows": 0,
+    "columns": [
+      "代码",
+      "简称",
+      "公告标题",
+      "公告时间",
+      "公告链接"
+    ],
+    "sample": []
+  },
+  {
+    "endpoint": "stock_notice_report",
+    "rows": 599,
+    "columns": [
+      "代码",
+      "名称",
+      "公告标题",
+      "公告类型",
+      "公告日期",
+      "网址"
+    ],
+    "note": "day_snapshot_not_dated_st_interval"
+  },
+  {
+    "interpretation": "empty_keyword_rows_are_not_proof_of_non_st",
+    "reason_code": "cninfo_keyword_empty_not_proof_of_non_st"
+  }
+]
