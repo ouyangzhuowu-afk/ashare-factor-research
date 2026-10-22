@@ -11,8 +11,8 @@ from src.ashare_size.data.share_jump_diffs import (
 
 
 class ShareJumpDiffTests(unittest.TestCase):
-    def test_000002_style_a_share_field_near_match(self):
-        """日线对齐人民币普通股、不对齐已流通股份时给出近邻，仍 verified=false。"""
+    def test_000002_style_a_share_field_now_matches_under_g4_policy(self):
+        """G4 书面确认后：人民币普通股优先匹配；仍非公司行动已验证。"""
         daily = pd.DataFrame({
             "date": pd.to_datetime(["2017-12-29", "2018-01-02"]),
             "outstanding_share": [9709165105.0, 9715170043.0],
@@ -27,13 +27,9 @@ class ShareJumpDiffTests(unittest.TestCase):
         })
         report = build_share_jump_diff_report("000002", daily, cninfo, "2017-12-01", "2018-03-31")
         self.assertFalse(report["independent_corp_action_verified"])
-        self.assertEqual(len(report["unmatched_diagnostics"]), 1)
-        diag = report["unmatched_diagnostics"][0]
-        self.assertFalse(diag["verified"])
-        fields = {e["cninfo_field"] for e in diag["near_explanations"]}
-        self.assertIn("人民币普通股", fields)
-        self.assertNotIn("已流通股份", fields)
-        self.assertIsNotNone(report["field_semantics_note"])
+        self.assertEqual(len(report["unmatched_diagnostics"]), 0)
+        self.assertTrue(report["baseline_match"]["all_daily_jumps_matched"])
+        self.assertEqual(report["baseline_match"]["matched_jumps"][0]["cninfo_field"], "人民币普通股")
 
     def test_post_window_cninfo_date_is_near_not_verified(self):
         daily_date = "2018-03-30"

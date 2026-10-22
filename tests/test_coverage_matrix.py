@@ -47,6 +47,16 @@ class CoverageMatrixTests(unittest.TestCase):
         ]
         self.assertTrue(all(r["status"] == "blocked" for r in dev_st))
         self.assertTrue(all(r["blocks_formal_research"] for r in dev_st))
+        dev_cal = [
+            r for r in matrix["rows"]
+            if r["period"] == "development" and r["field"] == "trade_calendar"
+        ]
+        self.assertTrue(all(r["status"] == "acquired" for r in dev_cal))
+        dev_px = [
+            r for r in matrix["rows"]
+            if r["period"] == "development" and r["field"] == "raw_adjusted_prices"
+        ]
+        self.assertTrue(all(r["status"] == "partial" for r in dev_px))
 
     def test_write_roundtrip(self):
         out = ROOT / "reports" / "local" / "coverage_matrix_test.json"

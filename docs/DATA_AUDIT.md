@@ -161,11 +161,18 @@ overlay 面板 40 行仍全部 eligible=unknown（退市历史状态仍 unknown�
 
 | 股票 | 现象 | 是否验证 |
 | --- | --- | --- |
-| 000002 | 日线 2018-01-02 跳变对齐巨潮「人民币普通股」，不对齐「已流通股份」 | **否**（字段语义待书面确认） |
-| 000333 | 日线 2018-03-30 跳变数值等于巨潮 2018-05-03 期权行权行（+34 天） | **否**（不得静默扩窗） |
+| 000002 | 已按「人民币普通股」优先匹配（`docs/G4_FIELD_SEMANTICS.md`） | 数值匹配≠公司行动已验证 |
+| 000333 | 2018-03-30 仍 unmatched（近邻窗口外 +34 天） | **否**（不得静默扩窗） |
 
-## G5 分段取数计划（2026-10-21）
+## G5 分段取数（2026-10-22）
 
-`scripts/plan_period_fetches.py` →
-`reports/WEEK2-coverage-matrix/period_fetch_plan.json`（4 时期 × 日历+十股日线 = 8 批，
-状态均为 `planned_not_fetched`）。尚未执行取数，不解封最终测试。
+计划：`scripts/plan_period_fetches.py` → `period_fetch_plan.json`。  
+执行：`scripts/fetch_period_batch.py`。
+
+| 批次 | 结果 |
+| --- | --- |
+| development_calendar | 通过（8797 日，至 2026-12-31） |
+| development_ten_stock_daily_2018 | 20/20 通过（十股×原价/后复权） |
+| 其余时期 / 2019–2021 | 未取 |
+
+不解封最终测试。东财重试见 `reports/WEEK2-gap-source-survey/g6_eastmoney_retry.json`（部分成功，失败不拼源）。

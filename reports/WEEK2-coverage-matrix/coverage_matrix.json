@@ -149,30 +149,30 @@
       "exchange": "sz",
       "period": "development",
       "field": "trade_calendar",
-      "status": "missing",
-      "blocks_formal_research": true,
-      "evidence": "docs/WEEK2_COVERAGE_PLAN.md",
-      "note": "pending_segmented_fetch"
+      "status": "acquired",
+      "blocks_formal_research": false,
+      "evidence": "reports/W2-20261022T034746Z-development_calendar",
+      "note": "sina_trade_calendar_fetched_covers_development_range"
     },
     {
       "stock_id": "000001",
       "exchange": "sz",
       "period": "development",
       "field": "raw_adjusted_prices",
-      "status": "missing",
+      "status": "partial",
       "blocks_formal_research": true,
-      "evidence": "docs/WEEK2_COVERAGE_PLAN.md",
-      "note": "pending_segmented_fetch"
+      "evidence": "reports/W2-20261022T034753Z-development_ten_stock_daily_2018",
+      "note": "only_2018_segment_fetched_2019_2021_pending"
     },
     {
       "stock_id": "000001",
       "exchange": "sz",
       "period": "development",
       "field": "historical_float_shares",
-      "status": "missing",
+      "status": "partial",
       "blocks_formal_research": true,
-      "evidence": "docs/WEEK2_COVERAGE_PLAN.md",
-      "note": "pending_segmented_fetch"
+      "evidence": "reports/W2-20261022T034753Z-development_ten_stock_daily_2018",
+      "note": "only_2018_segment_fetched_2019_2021_pending"
     },
     {
       "stock_id": "000001",
@@ -550,30 +550,30 @@
       "exchange": "sz",
       "period": "development",
       "field": "trade_calendar",
-      "status": "missing",
-      "blocks_formal_research": true,
-      "evidence": "docs/WEEK2_COVERAGE_PLAN.md",
-      "note": "pending_segmented_fetch"
+      "status": "acquired",
+      "blocks_formal_research": false,
+      "evidence": "reports/W2-20261022T034746Z-development_calendar",
+      "note": "sina_trade_calendar_fetched_covers_development_range"
     },
     {
       "stock_id": "000002",
       "exchange": "sz",
       "period": "development",
       "field": "raw_adjusted_prices",
-      "status": "missing",
+      "status": "partial",
       "blocks_formal_research": true,
-      "evidence": "docs/WEEK2_COVERAGE_PLAN.md",
-      "note": "pending_segmented_fetch"
+      "evidence": "reports/W2-20261022T034753Z-development_ten_stock_daily_2018",
+      "note": "only_2018_segment_fetched_2019_2021_pending"
     },
     {
       "stock_id": "000002",
       "exchange": "sz",
       "period": "development",
       "field": "historical_float_shares",
-      "status": "missing",
+      "status": "partial",
       "blocks_formal_research": true,
-      "evidence": "docs/WEEK2_COVERAGE_PLAN.md",
-      "note": "pending_segmented_fetch"
+      "evidence": "reports/W2-20261022T034753Z-development_ten_stock_daily_2018",
+      "note": "only_2018_segment_fetched_2019_2021_pending"
     },
     {
       "stock_id": "000002",
@@ -951,30 +951,30 @@
       "exchange": "sz",
       "period": "development",
       "field": "trade_calendar",
-      "status": "missing",
-      "blocks_formal_research": true,
-      "evidence": "docs/WEEK2_COVERAGE_PLAN.md",
-      "note": "pending_segmented_fetch"
+      "status": "acquired",
+      "blocks_formal_research": false,
+      "evidence": "reports/W2-20261022T034746Z-development_calendar",
+      "note": "sina_trade_calendar_fetched_covers_development_range"
     },
     {
       "stock_id": "000063",
       "exchange": "sz",
       "period": "development",
       "field": "raw_adjusted_prices",
-      "status": "missing",
+      "status": "partial",
       "blocks_formal_research": true,
-      "evidence": "docs/WEEK2_COVERAGE_PLAN.md",
-      "note": "pending_segmented_fetch"
+      "evidence": "reports/W2-20261022T034753Z-development_ten_stock_daily_2018",
+      "note": "only_2018_segment_fetched_2019_2021_pending"
     },
     {
       "stock_id": "000063",
       "exchange": "sz",
       "period": "development",
       "field": "historical_float_shares",
-      "status": "missing",
+      "status": "partial",
       "blocks_formal_research": true,
-      "evidence": "docs/WEEK2_COVERAGE_PLAN.md",
-      "note": "pending_segmented_fetch"
+      "evidence": "reports/W2-20261022T034753Z-development_ten_stock_daily_2018",
+      "note": "only_2018_segment_fetched_2019_2021_pending"
     },
     {
       "stock_id": "000063",
@@ -1352,30 +1352,30 @@
       "exchange": "sz",
       "period": "development",
       "field": "trade_calendar",
-      "status": "missing",
-      "blocks_formal_research": true,
-      "evidence": "docs/WEEK2_COVERAGE_PLAN.md",
-      "note": "pending_segmented_fetch"
+      "status": "acquired",
+      "blocks_formal_research": false,
+      "evidence": "reports/W2-20261022T034746Z-development_calendar",
+      "note": "sina_trade_calendar_fetched_covers_development_range"
     },
     {
       "stock_id": "000333",
       "exchange": "sz",
       "period": "development",
       "field": "raw_adjusted_prices",
-      "status": "missing",
+      "status": "partial",
       "blocks_formal_research": true,
-      "evidence": "docs/WEEK2_COVERAGE_PLAN.md",
-      "note": "pending_segmented_fetch"
+      "evidence": "reports/W2-20261022T034753Z-development_ten_stock_daily_2018",
+      "note": "only_2018_segment_fetched_2019_2021_pending"
     },
     {
       "stock_id": "000333",
       "exchange": "sz",
       "period": "development",
       "field": "historical_float_shares",
-      "status": "missing",
+      "status": "partial",
       "blocks_formal_research": true,
-      "evidence": "docs/WEEK2_COVERAGE_PLAN.md",
-      "note": "pending_segmented_fetch"
+      "evidence": "reports/W2-20261022T034753Z-development_ten_stock_daily_2018",
+      "note": "only_2018_segment_fetched_2019_2021_pending"
     },
     {
       "stock_id": "000333",
@@ -1753,30 +1753,30 @@
       "exchange": "sh",
       "period": "development",
       "field": "trade_calendar",
-      "status": "missing",
-      "blocks_formal_research": true,
-      "evidence": "docs/WEEK2_COVERAGE_PLAN.md",
-      "note": "pending_segmented_fetch"
+      "status": "acquired",
+      "blocks_formal_research": false,
+      "evidence": "reports/W2-20261022T034746Z-development_calendar",
+      "note": "sina_trade_calendar_fetched_covers_development_range"
     },
     {
       "stock_id": "600000",
       "exchange": "sh",
       "period": "development",
       "field": "raw_adjusted_prices",
-      "status": "missing",
+      "status": "partial",
       "blocks_formal_research": true,
-      "evidence": "docs/WEEK2_COVERAGE_PLAN.md",
-      "note": "pending_segmented_fetch"
+      "evidence": "reports/W2-20261022T034753Z-development_ten_stock_daily_2018",
+      "note": "only_2018_segment_fetched_2019_2021_pending"
     },
     {
       "stock_id": "600000",
       "exchange": "sh",
       "period": "development",
       "field": "historical_float_shares",
-      "status": "missing",
+      "status": "partial",
       "blocks_formal_research": true,
-      "evidence": "docs/WEEK2_COVERAGE_PLAN.md",
-      "note": "pending_segmented_fetch"
+      "evidence": "reports/W2-20261022T034753Z-development_ten_stock_daily_2018",
+      "note": "only_2018_segment_fetched_2019_2021_pending"
     },
     {
       "stock_id": "600000",
@@ -2154,30 +2154,30 @@
       "exchange": "sh",
       "period": "development",
       "field": "trade_calendar",
-      "status": "missing",
-      "blocks_formal_research": true,
-      "evidence": "docs/WEEK2_COVERAGE_PLAN.md",
-      "note": "pending_segmented_fetch"
+      "status": "acquired",
+      "blocks_formal_research": false,
+      "evidence": "reports/W2-20261022T034746Z-development_calendar",
+      "note": "sina_trade_calendar_fetched_covers_development_range"
     },
     {
       "stock_id": "600030",
       "exchange": "sh",
       "period": "development",
       "field": "raw_adjusted_prices",
-      "status": "missing",
+      "status": "partial",
       "blocks_formal_research": true,
-      "evidence": "docs/WEEK2_COVERAGE_PLAN.md",
-      "note": "pending_segmented_fetch"
+      "evidence": "reports/W2-20261022T034753Z-development_ten_stock_daily_2018",
+      "note": "only_2018_segment_fetched_2019_2021_pending"
     },
     {
       "stock_id": "600030",
       "exchange": "sh",
       "period": "development",
       "field": "historical_float_shares",
-      "status": "missing",
+      "status": "partial",
       "blocks_formal_research": true,
-      "evidence": "docs/WEEK2_COVERAGE_PLAN.md",
-      "note": "pending_segmented_fetch"
+      "evidence": "reports/W2-20261022T034753Z-development_ten_stock_daily_2018",
+      "note": "only_2018_segment_fetched_2019_2021_pending"
     },
     {
       "stock_id": "600030",
@@ -2555,30 +2555,30 @@
       "exchange": "sh",
       "period": "development",
       "field": "trade_calendar",
-      "status": "missing",
-      "blocks_formal_research": true,
-      "evidence": "docs/WEEK2_COVERAGE_PLAN.md",
-      "note": "pending_segmented_fetch"
+      "status": "acquired",
+      "blocks_formal_research": false,
+      "evidence": "reports/W2-20261022T034746Z-development_calendar",
+      "note": "sina_trade_calendar_fetched_covers_development_range"
     },
     {
       "stock_id": "600036",
       "exchange": "sh",
       "period": "development",
       "field": "raw_adjusted_prices",
-      "status": "missing",
+      "status": "partial",
       "blocks_formal_research": true,
-      "evidence": "docs/WEEK2_COVERAGE_PLAN.md",
-      "note": "pending_segmented_fetch"
+      "evidence": "reports/W2-20261022T034753Z-development_ten_stock_daily_2018",
+      "note": "only_2018_segment_fetched_2019_2021_pending"
     },
     {
       "stock_id": "600036",
       "exchange": "sh",
       "period": "development",
       "field": "historical_float_shares",
-      "status": "missing",
+      "status": "partial",
       "blocks_formal_research": true,
-      "evidence": "docs/WEEK2_COVERAGE_PLAN.md",
-      "note": "pending_segmented_fetch"
+      "evidence": "reports/W2-20261022T034753Z-development_ten_stock_daily_2018",
+      "note": "only_2018_segment_fetched_2019_2021_pending"
     },
     {
       "stock_id": "600036",
@@ -2956,30 +2956,30 @@
       "exchange": "sh",
       "period": "development",
       "field": "trade_calendar",
-      "status": "missing",
-      "blocks_formal_research": true,
-      "evidence": "docs/WEEK2_COVERAGE_PLAN.md",
-      "note": "pending_segmented_fetch"
+      "status": "acquired",
+      "blocks_formal_research": false,
+      "evidence": "reports/W2-20261022T034746Z-development_calendar",
+      "note": "sina_trade_calendar_fetched_covers_development_range"
     },
     {
       "stock_id": "600519",
       "exchange": "sh",
       "period": "development",
       "field": "raw_adjusted_prices",
-      "status": "missing",
+      "status": "partial",
       "blocks_formal_research": true,
-      "evidence": "docs/WEEK2_COVERAGE_PLAN.md",
-      "note": "pending_segmented_fetch"
+      "evidence": "reports/W2-20261022T034753Z-development_ten_stock_daily_2018",
+      "note": "only_2018_segment_fetched_2019_2021_pending"
     },
     {
       "stock_id": "600519",
       "exchange": "sh",
       "period": "development",
       "field": "historical_float_shares",
-      "status": "missing",
+      "status": "partial",
       "blocks_formal_research": true,
-      "evidence": "docs/WEEK2_COVERAGE_PLAN.md",
-      "note": "pending_segmented_fetch"
+      "evidence": "reports/W2-20261022T034753Z-development_ten_stock_daily_2018",
+      "note": "only_2018_segment_fetched_2019_2021_pending"
     },
     {
       "stock_id": "600519",
@@ -3357,30 +3357,30 @@
       "exchange": "sh",
       "period": "development",
       "field": "trade_calendar",
-      "status": "missing",
-      "blocks_formal_research": true,
-      "evidence": "docs/WEEK2_COVERAGE_PLAN.md",
-      "note": "pending_segmented_fetch"
+      "status": "acquired",
+      "blocks_formal_research": false,
+      "evidence": "reports/W2-20261022T034746Z-development_calendar",
+      "note": "sina_trade_calendar_fetched_covers_development_range"
     },
     {
       "stock_id": "601318",
       "exchange": "sh",
       "period": "development",
       "field": "raw_adjusted_prices",
-      "status": "missing",
+      "status": "partial",
       "blocks_formal_research": true,
-      "evidence": "docs/WEEK2_COVERAGE_PLAN.md",
-      "note": "pending_segmented_fetch"
+      "evidence": "reports/W2-20261022T034753Z-development_ten_stock_daily_2018",
+      "note": "only_2018_segment_fetched_2019_2021_pending"
     },
     {
       "stock_id": "601318",
       "exchange": "sh",
       "period": "development",
       "field": "historical_float_shares",
-      "status": "missing",
+      "status": "partial",
       "blocks_formal_research": true,
-      "evidence": "docs/WEEK2_COVERAGE_PLAN.md",
-      "note": "pending_segmented_fetch"
+      "evidence": "reports/W2-20261022T034753Z-development_ten_stock_daily_2018",
+      "note": "only_2018_segment_fetched_2019_2021_pending"
     },
     {
       "stock_id": "601318",
@@ -3758,30 +3758,30 @@
       "exchange": "sh",
       "period": "development",
       "field": "trade_calendar",
-      "status": "missing",
-      "blocks_formal_research": true,
-      "evidence": "docs/WEEK2_COVERAGE_PLAN.md",
-      "note": "pending_segmented_fetch"
+      "status": "acquired",
+      "blocks_formal_research": false,
+      "evidence": "reports/W2-20261022T034746Z-development_calendar",
+      "note": "sina_trade_calendar_fetched_covers_development_range"
     },
     {
       "stock_id": "603777",
       "exchange": "sh",
       "period": "development",
       "field": "raw_adjusted_prices",
-      "status": "missing",
+      "status": "partial",
       "blocks_formal_research": true,
-      "evidence": "docs/WEEK2_COVERAGE_PLAN.md",
-      "note": "pending_segmented_fetch"
+      "evidence": "reports/W2-20261022T034753Z-development_ten_stock_daily_2018",
+      "note": "only_2018_segment_fetched_2019_2021_pending"
     },
     {
       "stock_id": "603777",
       "exchange": "sh",
       "period": "development",
       "field": "historical_float_shares",
-      "status": "missing",
+      "status": "partial",
       "blocks_formal_research": true,
-      "evidence": "docs/WEEK2_COVERAGE_PLAN.md",
-      "note": "pending_segmented_fetch"
+      "evidence": "reports/W2-20261022T034753Z-development_ten_stock_daily_2018",
+      "note": "only_2018_segment_fetched_2019_2021_pending"
     },
     {
       "stock_id": "603777",

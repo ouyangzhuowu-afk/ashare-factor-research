@@ -129,7 +129,7 @@ def _pilot_field_status(stock_id: str, exchange: str, field: str) -> dict[str, A
     raise ValueError(f"unknown field: {field}")
 
 
-def _pending_research_period(field: str) -> dict[str, Any]:
+def _pending_research_period(field: str, period: str = "") -> dict[str, Any]:
     """扩期字段默认待取；ST/退市/公司行动/总市值仍阻断。"""
     blockers = {
         "historical_st_interval",
@@ -150,6 +150,21 @@ def _pending_research_period(field: str) -> dict[str, Any]:
             "blocks_formal_research": False,
             "evidence": "reports/P05_DELIVERY.md",
             "note": "reuse_listing_dates_pending_period_recheck",
+        }
+    # 2026-10-22：development 日历已取；日线仅完成 2018 小批 → partial。
+    if period == "development" and field == "trade_calendar":
+        return {
+            "status": "acquired",
+            "blocks_formal_research": False,
+            "evidence": "reports/W2-20261022T034746Z-development_calendar",
+            "note": "sina_trade_calendar_fetched_covers_development_range",
+        }
+    if period == "development" and field in {"raw_adjusted_prices", "historical_float_shares"}:
+        return {
+            "status": "partial",
+            "blocks_formal_research": True,
+            "evidence": "reports/W2-20261022T034753Z-development_ten_stock_daily_2018",
+            "note": "only_2018_segment_fetched_2019_2021_pending",
         }
     return {
         "status": "missing",
@@ -177,7 +192,7 @@ def build_coverage_matrix(
                 if period == "pilot_window_2017_12_2018_03":
                     cell = _pilot_field_status(stock_id, exchange, field)
                 else:
-                    cell = _pending_research_period(field)
+                    cell = _pending_research_period(field, period)
                 rows.append({
                     "stock_id": stock_id,
                     "exchange": exchange,

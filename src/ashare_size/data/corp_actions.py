@@ -54,22 +54,39 @@ def match_share_events(
     if not info.empty:
         info["变动日期"] = pd.to_datetime(info["变动日期"], errors="coerce")
         info = info[(info["变动日期"] >= start - pd.Timedelta(days=40)) & (info["变动日期"] <= end)]
-        info["float_shares"] = info["已流通股份"].map(cninfo_shares_to_shares)
+        # 日线 outstanding_share 对齐对照「人民币普通股」（见 docs/G4_FIELD_SEMANTICS.md）；
+        # 无该列时回退「已流通股份」。不得把两字段静默等同。
+        info["float_shares_流通A"] = (
+            info["人民币普通股"].map(cninfo_shares_to_shares)
+            if "人民币普通股" in info.columns
+            else pd.Series([None] * len(info), index=info.index)
+        )
+        info["float_shares_已流通"] = info["已流通股份"].map(cninfo_shares_to_shares)
         info["total_shares"] = info["总股本"].map(cninfo_shares_to_shares)
     matches = []
     unmatched_daily = []
     for _, row in changes.iterrows():
         target = float(row["outstanding_share"])
-        candidates = info[info["float_shares"].notna()] if not info.empty else info
-        hit = candidates[np.isclose(candidates["float_shares"], target, rtol=0, atol=tolerance_shares)] if len(candidates) else candidates
-        if len(hit):
-            best = hit.iloc[0]
+        matched_row = None
+        matched_field = None
+        matched_value = None
+        if not info.empty:
+            for field, col in (("人民币普通股", "float_shares_流通A"), ("已流通股份", "float_shares_已流通")):
+                candidates = info[info[col].notna()]
+                hit = candidates[np.isclose(candidates[col], target, rtol=0, atol=tolerance_shares)]
+                if len(hit):
+                    matched_row = hit.iloc[0]
+                    matched_field = field
+                    matched_value = float(matched_row[col])
+                    break
+        if matched_row is not None:
             matches.append({
                 "daily_date": row["date"].strftime("%Y-%m-%d"),
                 "daily_outstanding_share": target,
-                "cninfo_change_date": best["变动日期"].strftime("%Y-%m-%d"),
-                "cninfo_float_shares": float(best["float_shares"]),
-                "cninfo_reason": best.get("变动原因"),
+                "cninfo_change_date": matched_row["变动日期"].strftime("%Y-%m-%d"),
+                "cninfo_float_shares": matched_value,
+                "cninfo_field": matched_field,
+                "cninfo_reason": matched_row.get("变动原因"),
                 "matched": True,
             })
         else:
@@ -81,14 +98,21 @@ def match_share_events(
     report_only = []
     if not info.empty:
         for _, row in info.iterrows():
-            if row.get("float_shares") is None:
+            ref = row.get("float_shares_流通A")
+            if ref is None or (isinstance(ref, float) and np.isnan(ref)):
+                ref = row.get("float_shares_已流通")
+            if ref is None or (isinstance(ref, float) and np.isnan(ref)):
                 continue
-            if any(np.isclose(m["cninfo_float_shares"], row["float_shares"], rtol=0, atol=tolerance_shares) for m in matches if m.get("cninfo_float_shares") is not None):
+            if any(
+                np.isclose(m["cninfo_float_shares"], ref, rtol=0, atol=tolerance_shares)
+                for m in matches
+                if m.get("cninfo_float_shares") is not None
+            ):
                 continue
             # 窗口内仅有定期报告、日线无跳变：记录为点检而非失败。
             report_only.append({
                 "cninfo_change_date": row["变动日期"].strftime("%Y-%m-%d") if pd.notna(row["变动日期"]) else None,
-                "cninfo_float_shares": float(row["float_shares"]),
+                "cninfo_float_shares": float(ref),
                 "cninfo_reason": row.get("变动原因"),
                 "daily_jump_in_window": False,
             })
@@ -99,7 +123,8 @@ def match_share_events(
         "unmatched_daily_jumps": unmatched_daily,
         "cninfo_rows_without_daily_jump": report_only,
         "all_daily_jumps_matched": bool(len(changes) == 0 or (len(unmatched_daily) == 0 and len(matches) == len(changes))),
-        "unit_assumption": "cninfo_已流通股份_and_总股本_in_wan_shares_times_10000",
+        "unit_assumption": "cninfo_人民币普通股_preferred_else_已流通股份_and_总股本_in_wan_shares_times_10000",
+        "field_policy": "docs/G4_FIELD_SEMANTICS.md",
     }
 
 

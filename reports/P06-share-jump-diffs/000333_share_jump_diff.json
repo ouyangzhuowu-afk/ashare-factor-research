@@ -4,7 +4,7 @@
     "start": "20171201",
     "end": "20180331"
   },
-  "unit_assumption": "cninfo_已流通股份_and_总股本_in_wan_shares_times_10000",
+  "unit_assumption": "cninfo_人民币普通股_preferred_else_已流通股份_and_总股本_in_wan_shares_times_10000",
   "baseline_match": {
     "daily_jumps_in_window": 3,
     "matched_jumps": [
@@ -13,6 +13,7 @@
         "daily_outstanding_share": 6349030409.0,
         "cninfo_change_date": "2017-12-31",
         "cninfo_float_shares": 6349030409.0,
+        "cninfo_field": "人民币普通股",
         "cninfo_reason": "定期报告",
         "matched": true
       },
@@ -21,6 +22,7 @@
         "daily_outstanding_share": 6358119286.0,
         "cninfo_change_date": "2018-02-07",
         "cninfo_float_shares": 6358119286.0,
+        "cninfo_field": "人民币普通股",
         "cninfo_reason": "增发新股上市,股权激励,期权行权",
         "matched": true
       }

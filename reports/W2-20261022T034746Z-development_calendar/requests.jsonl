@@ -1,0 +1,1 @@
+{"endpoint": "tool_trade_date_hist_sina", "path": "data/raw/W2-20261022T034746Z-development_calendar/00_market_tool_trade_date_hist_sina.csv", "rows": 8797, "raw_sha256": "1d5ff82a6718fc4e19b95c98456813043b30aeaa1b452d591376b1d427c2b60d", "date_min": "1990-12-19", "date_max": "2026-12-31", "issues": [], "status": "passed_checks"}

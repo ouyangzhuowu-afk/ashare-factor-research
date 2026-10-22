@@ -13,10 +13,12 @@
         "tool_trade_date_hist_sina"
       ],
       "universe": "market_calendar_only",
-      "status": "planned_not_fetched",
+      "status": "fetched",
       "blocks_if_missing": [
         "trade_calendar"
-      ]
+      ],
+      "snapshot": "W2-20261022T034746Z-development_calendar",
+      "evidence": "reports/W2-20261022T034746Z-development_calendar/batch_summary.json"
     },
     {
       "batch_id": "development_ten_stock_daily",
@@ -72,7 +74,7 @@
           "exchange": "sh"
         }
       ],
-      "status": "planned_not_fetched",
+      "status": "partial_2018_only",
       "blocks_if_missing": [
         "raw_adjusted_prices",
         "historical_float_shares"
@@ -81,7 +83,10 @@
         "segmented_small_batch_not_full_market",
         "do_not_release_final_test_until_gates_pass",
         "eastmoney_failures_must_not_silent_merge"
-      ]
+      ],
+      "snapshot": "W2-20261022T034753Z-development_ten_stock_daily_2018",
+      "evidence": "reports/W2-20261022T034753Z-development_ten_stock_daily_2018/batch_summary.json",
+      "note_update": "2019-2021 segments still planned_not_fetched"
     },
     {
       "batch_id": "validation_calendar",
@@ -321,5 +326,5 @@
       ]
     }
   ],
-  "decision": "计划已生成；未执行取数前覆盖矩阵研究时期保持 missing/blocked。"
+  "decision": "development_calendar_done; development_daily_2018_done; gates_still_block_formal_research"
 }

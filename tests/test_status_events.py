@@ -97,6 +97,24 @@ class StatusEventTests(unittest.TestCase):
         )
         self.assertFalse(bad["all_daily_jumps_matched"])
 
+    def test_share_match_prefers_a_share_float_field(self):
+        """书面确认后：日线优先对齐人民币普通股，而非已流通股份。"""
+        daily = pd.DataFrame({
+            "date": pd.to_datetime(["2017-12-29", "2018-01-02"]),
+            "outstanding_share": [9709165105.0, 9715170043.0],
+            "close": [10.0, 10.0],
+        })
+        cninfo = pd.DataFrame({
+            "变动日期": ["2017-12-31"],
+            "已流通股份": [1103012.5511],
+            "人民币普通股": [971517.0043],
+            "总股本": [1103915.2001],
+            "变动原因": ["定期报告"],
+        })
+        matched = match_share_events(daily, cninfo, "2017-12-01", "2018-03-31")
+        self.assertTrue(matched["all_daily_jumps_matched"])
+        self.assertEqual(matched["matched_jumps"][0]["cninfo_field"], "人民币普通股")
+
     def test_panel_clears_st_unknown_only_when_covered_normal(self):
         frames = synthetic_frames()
         lookup = {
