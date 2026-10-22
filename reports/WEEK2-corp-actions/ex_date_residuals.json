@@ -1,0 +1,920 @@
+{
+  "gap_limit": 0.005,
+  "cash_unit": "yuan_per_10_shares",
+  "audited_events": 92,
+  "max_abs_gap": 0.003169734657226364,
+  "independent_corp_action_verified": true,
+  "scope": "implemented_dividends_whose_ex_date_falls_in_acquired_daily_prices",
+  "stocks_without_audited_event": [],
+  "not_a_claim_outside_acquired_prices": true,
+  "stocks": [
+    {
+      "stock_id": "000001",
+      "audited_events": 12,
+      "max_abs_gap": 5.958294036489953e-06,
+      "verified": true,
+      "events": [
+        {
+          "ex_date": "2025-10-15",
+          "trade_date": "2025-10-15",
+          "cash_per_10": 2.36,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 5.460568024862056e-06,
+          "passed": true
+        },
+        {
+          "ex_date": "2025-06-12",
+          "trade_date": "2025-06-12",
+          "cash_per_10": 3.62,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 2.493458403529658e-06,
+          "passed": true
+        },
+        {
+          "ex_date": "2024-10-10",
+          "trade_date": "2024-10-10",
+          "cash_per_10": 2.46,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 3.1682047325620744e-06,
+          "passed": true
+        },
+        {
+          "ex_date": "2024-06-14",
+          "trade_date": "2024-06-14",
+          "cash_per_10": 7.19,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 4.032820655197611e-07,
+          "passed": true
+        },
+        {
+          "ex_date": "2023-06-14",
+          "trade_date": "2023-06-14",
+          "cash_per_10": 2.85,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 3.741795794320879e-07,
+          "passed": true
+        },
+        {
+          "ex_date": "2022-07-22",
+          "trade_date": "2022-07-22",
+          "cash_per_10": 2.28,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 1.248273047149695e-07,
+          "passed": true
+        },
+        {
+          "ex_date": "2021-05-14",
+          "trade_date": "2021-05-14",
+          "cash_per_10": 1.8,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 5.439636636683787e-07,
+          "passed": true
+        },
+        {
+          "ex_date": "2020-05-28",
+          "trade_date": "2020-05-28",
+          "cash_per_10": 2.18,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 5.081482568058959e-09,
+          "passed": true
+        },
+        {
+          "ex_date": "2019-06-26",
+          "trade_date": "2019-06-26",
+          "cash_per_10": 1.45,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 4.274665469594652e-06,
+          "passed": true
+        },
+        {
+          "ex_date": "2018-07-12",
+          "trade_date": "2018-07-12",
+          "cash_per_10": 1.36,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 1.882671311514983e-06,
+          "passed": true
+        },
+        {
+          "ex_date": "2017-07-21",
+          "trade_date": "2017-07-21",
+          "cash_per_10": 1.58,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 5.135356973662297e-06,
+          "passed": true
+        },
+        {
+          "ex_date": "2016-06-16",
+          "trade_date": "2016-06-16",
+          "cash_per_10": 1.53,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 2.0,
+          "abs_gap_vs_hfq": 5.958294036489953e-06,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "stock_id": "000002",
+      "audited_events": 6,
+      "max_abs_gap": 0.00047540956118341526,
+      "verified": true,
+      "events": [
+        {
+          "ex_date": "2023-08-25",
+          "trade_date": "2023-08-25",
+          "cash_per_10": 6.8,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 0.00040676412267526274,
+          "passed": true
+        },
+        {
+          "ex_date": "2022-08-25",
+          "trade_date": "2022-08-25",
+          "cash_per_10": 9.76126,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 0.00047540956118341526,
+          "passed": true
+        },
+        {
+          "ex_date": "2021-08-25",
+          "trade_date": "2021-08-25",
+          "cash_per_10": 12.5,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 1.3152284794593072e-06,
+          "passed": true
+        },
+        {
+          "ex_date": "2020-08-14",
+          "trade_date": "2020-08-14",
+          "cash_per_10": 10.1661,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 8.661236730045374e-07,
+          "passed": true
+        },
+        {
+          "ex_date": "2019-08-15",
+          "trade_date": "2019-08-15",
+          "cash_per_10": 10.451,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 8.353835860841485e-07,
+          "passed": true
+        },
+        {
+          "ex_date": "2018-08-23",
+          "trade_date": "2018-08-23",
+          "cash_per_10": 9.0,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 5.797255877570962e-07,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "stock_id": "000063",
+      "audited_events": 6,
+      "max_abs_gap": 1.2051477345842443e-05,
+      "verified": true,
+      "events": [
+        {
+          "ex_date": "2025-04-16",
+          "trade_date": "2025-04-16",
+          "cash_per_10": 6.17,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 8.026900311097762e-07,
+          "passed": true
+        },
+        {
+          "ex_date": "2024-07-15",
+          "trade_date": "2024-07-15",
+          "cash_per_10": 6.83,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 1.2051477345842443e-05,
+          "passed": true
+        },
+        {
+          "ex_date": "2023-05-16",
+          "trade_date": "2023-05-16",
+          "cash_per_10": 4.0,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 9.176432733903894e-06,
+          "passed": true
+        },
+        {
+          "ex_date": "2022-05-10",
+          "trade_date": "2022-05-10",
+          "cash_per_10": 3.0,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 9.89322245015245e-07,
+          "passed": true
+        },
+        {
+          "ex_date": "2021-08-20",
+          "trade_date": "2021-08-20",
+          "cash_per_10": 2.0,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 2.546860936591955e-07,
+          "passed": true
+        },
+        {
+          "ex_date": "2020-08-12",
+          "trade_date": "2020-08-12",
+          "cash_per_10": 2.0,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 7.115160243209573e-07,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "stock_id": "000333",
+      "audited_events": 9,
+      "max_abs_gap": 0.0010291201400154382,
+      "verified": true,
+      "events": [
+        {
+          "ex_date": "2025-11-18",
+          "trade_date": "2025-11-18",
+          "cash_per_10": 5.0,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 0.00012627038561585646,
+          "passed": true
+        },
+        {
+          "ex_date": "2025-06-12",
+          "trade_date": "2025-06-12",
+          "cash_per_10": 35.0,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 0.0002919448931197888,
+          "passed": true
+        },
+        {
+          "ex_date": "2024-05-15",
+          "trade_date": "2024-05-15",
+          "cash_per_10": 30.0,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 0.0003113638986296241,
+          "passed": true
+        },
+        {
+          "ex_date": "2023-06-01",
+          "trade_date": "2023-06-01",
+          "cash_per_10": 25.0,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 0.0010291201400154382,
+          "passed": true
+        },
+        {
+          "ex_date": "2022-06-02",
+          "trade_date": "2022-06-02",
+          "cash_per_10": 17.0089,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 0.0005670121258124494,
+          "passed": true
+        },
+        {
+          "ex_date": "2021-06-02",
+          "trade_date": "2021-06-02",
+          "cash_per_10": 16.0058,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 0.00041071131122483173,
+          "passed": true
+        },
+        {
+          "ex_date": "2020-06-02",
+          "trade_date": "2020-06-02",
+          "cash_per_10": 16.0,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 1.3190392861073263e-05,
+          "passed": true
+        },
+        {
+          "ex_date": "2019-05-30",
+          "trade_date": "2019-05-30",
+          "cash_per_10": 13.0396,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 9.096260633834063e-06,
+          "passed": true
+        },
+        {
+          "ex_date": "2018-05-04",
+          "trade_date": "2018-05-04",
+          "cash_per_10": 12.0,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 3.16251278462687e-05,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "stock_id": "600000",
+      "audited_events": 8,
+      "max_abs_gap": 3.955098841501581e-05,
+      "verified": true,
+      "events": [
+        {
+          "ex_date": "2025-07-16",
+          "trade_date": "2025-07-16",
+          "cash_per_10": 4.1,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 2.54311636378457e-05,
+          "passed": true
+        },
+        {
+          "ex_date": "2024-07-18",
+          "trade_date": "2024-07-18",
+          "cash_per_10": 3.21,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 1.4656818350999856e-05,
+          "passed": true
+        },
+        {
+          "ex_date": "2023-07-21",
+          "trade_date": "2023-07-21",
+          "cash_per_10": 3.2,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 8.421611386255634e-06,
+          "passed": true
+        },
+        {
+          "ex_date": "2022-07-21",
+          "trade_date": "2022-07-21",
+          "cash_per_10": 4.1,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 3.431351493332624e-05,
+          "passed": true
+        },
+        {
+          "ex_date": "2021-07-21",
+          "trade_date": "2021-07-21",
+          "cash_per_10": 4.8,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 2.7618019565300855e-05,
+          "passed": true
+        },
+        {
+          "ex_date": "2020-07-23",
+          "trade_date": "2020-07-23",
+          "cash_per_10": 6.0,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 3.5109325036808414e-05,
+          "passed": true
+        },
+        {
+          "ex_date": "2019-06-11",
+          "trade_date": "2019-06-11",
+          "cash_per_10": 3.5,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 3.955098841501581e-05,
+          "passed": true
+        },
+        {
+          "ex_date": "2018-07-13",
+          "trade_date": "2018-07-13",
+          "cash_per_10": 1.0,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 2.756266099868121e-05,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "stock_id": "600030",
+      "audited_events": 9,
+      "max_abs_gap": 4.921997715279236e-05,
+      "verified": true,
+      "events": [
+        {
+          "ex_date": "2025-08-25",
+          "trade_date": "2025-08-25",
+          "cash_per_10": 2.8,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 2.4622793152406786e-05,
+          "passed": true
+        },
+        {
+          "ex_date": "2024-12-20",
+          "trade_date": "2024-12-20",
+          "cash_per_10": 2.4,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 1.0465015419569568e-05,
+          "passed": true
+        },
+        {
+          "ex_date": "2024-08-26",
+          "trade_date": "2024-08-26",
+          "cash_per_10": 4.75,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 4.921997715279236e-05,
+          "passed": true
+        },
+        {
+          "ex_date": "2023-08-25",
+          "trade_date": "2023-08-25",
+          "cash_per_10": 4.9,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 1.4942898888259393e-05,
+          "passed": true
+        },
+        {
+          "ex_date": "2022-08-26",
+          "trade_date": "2022-08-26",
+          "cash_per_10": 5.4,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 2.7908482506111554e-06,
+          "passed": true
+        },
+        {
+          "ex_date": "2021-08-20",
+          "trade_date": "2021-08-20",
+          "cash_per_10": 4.0,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 1.1102230246251565e-16,
+          "passed": true
+        },
+        {
+          "ex_date": "2020-08-21",
+          "trade_date": "2020-08-21",
+          "cash_per_10": 5.0,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 1.304938925361654e-06,
+          "passed": true
+        },
+        {
+          "ex_date": "2019-08-02",
+          "trade_date": "2019-08-02",
+          "cash_per_10": 3.5,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 2.7687148828947628e-05,
+          "passed": true
+        },
+        {
+          "ex_date": "2018-08-24",
+          "trade_date": "2018-08-24",
+          "cash_per_10": 4.0,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 2.7922369933319757e-05,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "stock_id": "600036",
+      "audited_events": 9,
+      "max_abs_gap": 4.623861919283989e-05,
+      "verified": true,
+      "events": [
+        {
+          "ex_date": "2026-01-16",
+          "trade_date": "2026-01-16",
+          "cash_per_10": 10.13,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 1.530597038568171e-05,
+          "passed": true
+        },
+        {
+          "ex_date": "2025-07-11",
+          "trade_date": "2025-07-11",
+          "cash_per_10": 20.0,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 7.282615676729165e-06,
+          "passed": true
+        },
+        {
+          "ex_date": "2024-07-11",
+          "trade_date": "2024-07-11",
+          "cash_per_10": 19.72,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 1.3989378000678343e-05,
+          "passed": true
+        },
+        {
+          "ex_date": "2023-07-13",
+          "trade_date": "2023-07-13",
+          "cash_per_10": 17.38,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 3.505662973490864e-05,
+          "passed": true
+        },
+        {
+          "ex_date": "2022-07-15",
+          "trade_date": "2022-07-15",
+          "cash_per_10": 15.22,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 4.0505283869785025e-05,
+          "passed": true
+        },
+        {
+          "ex_date": "2021-07-13",
+          "trade_date": "2021-07-13",
+          "cash_per_10": 12.53,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 3.20620120231041e-05,
+          "passed": true
+        },
+        {
+          "ex_date": "2020-07-10",
+          "trade_date": "2020-07-10",
+          "cash_per_10": 12.0,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 3.095230319138942e-05,
+          "passed": true
+        },
+        {
+          "ex_date": "2019-07-12",
+          "trade_date": "2019-07-12",
+          "cash_per_10": 9.4,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 3.1101460872484665e-05,
+          "passed": true
+        },
+        {
+          "ex_date": "2018-07-12",
+          "trade_date": "2018-07-12",
+          "cash_per_10": 8.4,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 4.623861919283989e-05,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "stock_id": "600519",
+      "audited_events": 12,
+      "max_abs_gap": 5.179137179922577e-05,
+      "verified": true,
+      "events": [
+        {
+          "ex_date": "2025-12-19",
+          "trade_date": "2025-12-19",
+          "cash_per_10": 239.57,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 1.3711935165083844e-07,
+          "passed": true
+        },
+        {
+          "ex_date": "2025-06-26",
+          "trade_date": "2025-06-26",
+          "cash_per_10": 276.73,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 5.179137179922577e-05,
+          "passed": true
+        },
+        {
+          "ex_date": "2024-12-20",
+          "trade_date": "2024-12-20",
+          "cash_per_10": 238.82,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 3.722695107732932e-08,
+          "passed": true
+        },
+        {
+          "ex_date": "2024-06-19",
+          "trade_date": "2024-06-19",
+          "cash_per_10": 308.76,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 1.4622762734006756e-07,
+          "passed": true
+        },
+        {
+          "ex_date": "2023-12-20",
+          "trade_date": "2023-12-20",
+          "cash_per_10": 191.06,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 3.7864964164135984e-08,
+          "passed": true
+        },
+        {
+          "ex_date": "2023-06-30",
+          "trade_date": "2023-06-30",
+          "cash_per_10": 259.11,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 2.3974380769509196e-07,
+          "passed": true
+        },
+        {
+          "ex_date": "2022-12-27",
+          "trade_date": "2022-12-27",
+          "cash_per_10": 219.1,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 3.121983116471938e-08,
+          "passed": true
+        },
+        {
+          "ex_date": "2022-06-30",
+          "trade_date": "2022-06-30",
+          "cash_per_10": 216.75,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 1.3957656008756203e-07,
+          "passed": true
+        },
+        {
+          "ex_date": "2021-06-25",
+          "trade_date": "2021-06-25",
+          "cash_per_10": 192.93,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 3.7619581516601386e-07,
+          "passed": true
+        },
+        {
+          "ex_date": "2020-06-24",
+          "trade_date": "2020-06-24",
+          "cash_per_10": 170.25,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 5.975318795314877e-08,
+          "passed": true
+        },
+        {
+          "ex_date": "2019-06-28",
+          "trade_date": "2019-06-28",
+          "cash_per_10": 145.39,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 4.303154308438195e-07,
+          "passed": true
+        },
+        {
+          "ex_date": "2018-06-15",
+          "trade_date": "2018-06-15",
+          "cash_per_10": 109.99,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 3.9559532483135484e-07,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "stock_id": "601318",
+      "audited_events": 16,
+      "max_abs_gap": 0.003169734657226364,
+      "verified": true,
+      "events": [
+        {
+          "ex_date": "2025-10-24",
+          "trade_date": "2025-10-24",
+          "cash_per_10": 9.5,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 3.6302564683232674e-06,
+          "passed": true
+        },
+        {
+          "ex_date": "2025-06-30",
+          "trade_date": "2025-06-30",
+          "cash_per_10": 16.2,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 0.0002441683778182657,
+          "passed": true
+        },
+        {
+          "ex_date": "2024-10-18",
+          "trade_date": "2024-10-18",
+          "cash_per_10": 9.3,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 0.00021334938469763642,
+          "passed": true
+        },
+        {
+          "ex_date": "2024-07-26",
+          "trade_date": "2024-07-26",
+          "cash_per_10": 15.0,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 0.00040439025736982437,
+          "passed": true
+        },
+        {
+          "ex_date": "2023-10-25",
+          "trade_date": "2023-10-25",
+          "cash_per_10": 9.3,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 0.0002125139025108691,
+          "passed": true
+        },
+        {
+          "ex_date": "2023-06-14",
+          "trade_date": "2023-06-14",
+          "cash_per_10": 15.0,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 0.0004983058637701987,
+          "passed": true
+        },
+        {
+          "ex_date": "2022-10-20",
+          "trade_date": "2022-10-20",
+          "cash_per_10": 9.2,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 0.0003673544858416866,
+          "passed": true
+        },
+        {
+          "ex_date": "2022-06-20",
+          "trade_date": "2022-06-20",
+          "cash_per_10": 15.0,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 0.000333263184176702,
+          "passed": true
+        },
+        {
+          "ex_date": "2021-10-25",
+          "trade_date": "2021-10-25",
+          "cash_per_10": 8.8,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 0.00012851939689240144,
+          "passed": true
+        },
+        {
+          "ex_date": "2021-04-22",
+          "trade_date": "2021-04-22",
+          "cash_per_10": 14.0,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 1.0306579024232931e-05,
+          "passed": true
+        },
+        {
+          "ex_date": "2020-09-16",
+          "trade_date": "2020-09-16",
+          "cash_per_10": 8.0,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 8.622572690075714e-06,
+          "passed": true
+        },
+        {
+          "ex_date": "2020-05-08",
+          "trade_date": "2020-05-08",
+          "cash_per_10": 13.0,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 1.697551850887713e-05,
+          "passed": true
+        },
+        {
+          "ex_date": "2019-09-04",
+          "trade_date": "2019-09-04",
+          "cash_per_10": 7.5,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 2.6224523730133953e-05,
+          "passed": true
+        },
+        {
+          "ex_date": "2019-05-23",
+          "trade_date": "2019-05-23",
+          "cash_per_10": 11.0,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 2.0124320782799465e-05,
+          "passed": true
+        },
+        {
+          "ex_date": "2018-09-06",
+          "trade_date": "2018-09-06",
+          "cash_per_10": 6.2,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 1.5069289362457106e-05,
+          "passed": true
+        },
+        {
+          "ex_date": "2018-06-07",
+          "trade_date": "2018-06-07",
+          "cash_per_10": 10.0,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 0.003169734657226364,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "stock_id": "603777",
+      "audited_events": 5,
+      "max_abs_gap": 0.00020457638600512862,
+      "verified": true,
+      "events": [
+        {
+          "ex_date": "2024-07-04",
+          "trade_date": "2024-07-04",
+          "cash_per_10": 0.5117,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 2.955388516601154e-05,
+          "passed": true
+        },
+        {
+          "ex_date": "2023-06-19",
+          "trade_date": "2023-06-19",
+          "cash_per_10": 0.91,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 0.00020457638600512862,
+          "passed": true
+        },
+        {
+          "ex_date": "2020-07-15",
+          "trade_date": "2020-07-15",
+          "cash_per_10": 1.0,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 0.00010059792894034914,
+          "passed": true
+        },
+        {
+          "ex_date": "2019-07-16",
+          "trade_date": "2019-07-16",
+          "cash_per_10": 1.5,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 0.0,
+          "abs_gap_vs_hfq": 5.4416712567006975e-05,
+          "passed": true
+        },
+        {
+          "ex_date": "2018-06-06",
+          "trade_date": "2018-06-06",
+          "cash_per_10": 4.0,
+          "bonus_per_10": 0.0,
+          "cap_per_10": 4.0,
+          "abs_gap_vs_hfq": 8.832733558561401e-06,
+          "passed": true
+        }
+      ]
+    }
+  ]
+}

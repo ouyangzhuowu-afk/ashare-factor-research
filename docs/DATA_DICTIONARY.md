@@ -53,16 +53,19 @@ date 用实际交易日期；成交量统一为股，成交额统一为元。原
 
 P05 已产生十股四个月流程面板、panel_evidence.csv 和独立 calendar.csv，快照为
 P05-20261010T015927Z-59788f32。十只上市日期已从交易所当前基础表取得；
-仅使用历史上市事件日期，当前简称、ST 名称与当前股本均不进入历史信号。
-历史 ST、完整退市状态和历史股票池仍缺证据，正式 eligibility 规则保持原约定。
+仅使用历史上市事件日期，当前简称与当前股本均不进入历史信号。
+该快照当时没有 ST/退市查找表，40 行都是 unknown，文件保持原样。
+
+2026-10-23 的重放在 `reports/P06-sample-panel/`：构建器读简称链和历史池，
+十股四个截点全部写成 eligible=true。范围是这十只预选股票，不是全市场。
 
 panel_evidence.csv 逐行保留上市日期/来源、满六个自然月判断、历史 ST/退市
 覆盖状态、实际股本日期/股数和价格陈旧标记。原价、复权价与股本必须同日；
 不跨月填充价格、复权价或股本。缺月、缺价、陈旧或股本不一致明确 false，
 其他证据不足保持 unknown；两种情况都保留全部未知原因。
 source 中 listing:unknown 表示未取得对应上市证据，不能读成请求成功。
-P06 起构建器可选用 `status_lookup`：仅当深市简称变更表在截点上 coverage=covered
-时写入 historical_st，并去掉对应 historical_st_unknown；ST/*ST 等非 normal
-记为 eligible=false。沪市或无截至截点更名记录时仍为 unknown。
-不能手改 CSV 把 unknown 改成 true。仍未取得历史总股本或总市值；
-历史退市覆盖未过关前，正式面板不得出现 eligible=true。
+`status_lookup` 仅当 coverage=covered 时去掉 historical_st_unknown；
+st_status 不是 normal 时记 eligible=false。简称链出现 ST 标记但没有生效日期时
+仍是 unknown。`delist_lookup` 仅当 coverage=covered 且 active 时去掉退市未知；
+active 为 false 时记 delisted_at_cutoff。两个查找表都未提供时保持 unknown。
+eligible=true 只在确定排除和未知原因都为空时由构建器写出。不能手改 CSV。

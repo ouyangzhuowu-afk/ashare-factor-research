@@ -139,6 +139,56 @@ def match_share_events(
     }
 
 
+EX_DATE_GAP_LIMIT = 0.005
+
+
+def ex_date_set_verified(
+    gaps: Iterable[float],
+    *,
+    limit: float = EX_DATE_GAP_LIMIT,
+    minimum_events: int = 1,
+) -> bool:
+    """全部已审计除权日的残差都不超过阈值时，才算这批事件已核对。"""
+    values = [float(gap) for gap in gaps]
+    if len(values) < minimum_events:
+        return False
+    return all(gap <= limit for gap in values)
+
+
+def ex_date_residual(
+    prev_raw: float,
+    raw_close: float,
+    prev_hfq: float,
+    hfq_close: float,
+    cash_per_10_shares: float,
+    bonus_shares_per_10: float,
+    capitalization_per_10: float,
+) -> dict:
+    """
+    派息/送股/转增按每 10 股口径。
+    理论除权价 = (前收 - 每股派息) / (1 + 每股送转)。
+    去掉该机械跌幅后的收益应接近后复权收益。
+    """
+    cash = float(cash_per_10_shares) / 10.0
+    bonus = float(bonus_shares_per_10) / 10.0
+    cap = float(capitalization_per_10) / 10.0
+    theoretical = (float(prev_raw) - cash) / (1.0 + bonus + cap)
+    raw_ret = float(raw_close) / float(prev_raw) - 1.0
+    theo_ret = theoretical / float(prev_raw) - 1.0
+    hfq_ret = float(hfq_close) / float(prev_hfq) - 1.0
+    residual = (1.0 + raw_ret) / (1.0 + theo_ret) - 1.0
+    gap = abs(residual - hfq_ret)
+    return {
+        "theoretical_raw_close": theoretical,
+        "raw_return": raw_ret,
+        "theoretical_return": theo_ret,
+        "hfq_return": hfq_ret,
+        "residual_return": residual,
+        "abs_gap_vs_hfq": gap,
+        "cash_unit": "yuan_per_10_shares",
+    }
+
+
 def dividend_events_in_window(dividend: pd.DataFrame, window_start: str, window_end: str) -> pd.DataFrame:
     """筛选除权除息日落在窗口内的分红送转记录。"""
     if dividend is None or dividend.empty:

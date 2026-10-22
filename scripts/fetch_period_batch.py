@@ -21,6 +21,11 @@ YEAR_BATCHES = {
     "development_ten_stock_daily_2019": ("20190101", "20191231"),
     "development_ten_stock_daily_2020": ("20200101", "20201231"),
     "development_ten_stock_daily_2021": ("20210101", "20211231"),
+    "validation_ten_stock_daily_2022": ("20220101", "20221231"),
+    "stability_ten_stock_daily_2023": ("20230101", "20231231"),
+    "stability_ten_stock_daily_2024": ("20240101", "20241231"),
+    "final_test_ten_stock_daily_2025": ("20250101", "20251231"),
+    "buffer_ten_stock_daily_202601": ("20260101", "20260131"),
 }
 
 

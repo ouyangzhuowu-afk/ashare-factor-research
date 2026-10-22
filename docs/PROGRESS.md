@@ -16,9 +16,15 @@
 | P05 参考证据与面板 | 十股四月、40 行；全 unknown | 已合并 PR #3 | reports/P05_DELIVERY.md |
 | 第一周复盘 | 四项 OK 已齐 | 已合并 PR #7 | docs/WEEK1_REVIEW.md |
 | P06 历史状态与公司行动 | 深市 3 股 ST 可覆盖；沪市/退市/复权仍缺口 | **已合并 PR #4** | reports/P06_DELIVERY.md、reports/P06-20261019T061500Z-status |
-| 第二周覆盖审计 | 日历+2018 日线小批已取；矩阵已回填 | PR 本分支 | docs/WEEK2_COVERAGE_PLAN.md、reports/WEEK2-coverage-matrix/、reports/W2-* |
-| 4.2 缺口跟踪 | G1–G6 阻断均仍在；有部分推进 | PR 本分支 | docs/WEEK2_GAP_TRACKER.md |
-| 正式研究 | 未开始 | 未开始 | 历史状态与独立公司行动门槛未通过 |
+| 第二周覆盖审计 | 十股 2018–2025 与 2026-01 日线已取；矩阵已回填 | PR 本分支 | docs/WEEK2_COVERAGE_PLAN.md、reports/WEEK2-coverage-matrix/、reports/W2-* |
+| 4.2 缺口跟踪 | 六项在十股范围内已过关 | PR 本分支 | docs/WEEK2_GAP_TRACKER.md、docs/WEEK1_REVIEW.md §4.2 |
+| 正式研究 | 十股试点面板可排序；全市场未开始 | 未放行 | `formal_research_ready=false`；`final_test_released=false` |
+
+2026-10-23（Asia/Shanghai）：§4.2 六项按预选十股关闭。简称链十股均为 normal，
+区间从上市日起；000333 深市更名 0 行。历史池 4967 只，十股试点截点均在池内。
+百度月频总市值与巨潮总股本交叉核对通过，单位亿元。92 个除权日残差最大 0.00317。
+2018–2025 与 2026-01 日线各 20/20。主源登记为新浪日线。试点面板 40 行
+`eligible=true`。全市场 `formal_research_ready=false`，`final_test_released=false`。
 
 2026-10-22（根因执行）：对照 §4.2 仍未过关的原因见 `docs/WEEK2_ROOT_CAUSE.md`。
 已执行：G3 十股总市值 10/10；G5 development 日线 2018–2021 共 80/80；G4

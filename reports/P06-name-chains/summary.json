@@ -1,0 +1,251 @@
+{
+  "collected_at": "2026-10-22T19:07:05.471283+00:00",
+  "method": "eastmoney_f10_formername_chain_plus_exchange_listing_date",
+  "not_current_st_list_backfill": true,
+  "ten_stock_all_covered_normal": true,
+  "blocks_real_quintile": false,
+  "stocks": [
+    {
+      "stock_id": "000001",
+      "exchange": "sz",
+      "current_name": "平安银行",
+      "former_names": "深发展A→S深发展A→深发展A",
+      "names": [
+        "深发展A",
+        "S深发展A",
+        "深发展A",
+        "平安银行"
+      ],
+      "labels": [
+        "normal",
+        "normal",
+        "normal",
+        "normal"
+      ],
+      "listing_date": "1991-04-03",
+      "asof_date": "2018-03-30",
+      "source": "EastmoneyF10:FORMERNAME+current_abbr;listing:exchange_table",
+      "st_status": "normal",
+      "coverage": "covered",
+      "reason": "complete_abbreviation_history_has_no_st_marker",
+      "interval_start": "1991-04-03",
+      "interval_end": null,
+      "interval_note": "no_st_marker_anywhere_implies_normal_for_entire_listed_life",
+      "sz_rename_rows": 3
+    },
+    {
+      "stock_id": "000002",
+      "exchange": "sz",
+      "current_name": "万科A",
+      "former_names": "深万科A→万科A→G万科A",
+      "names": [
+        "深万科A",
+        "万科A",
+        "G万科A"
+      ],
+      "labels": [
+        "normal",
+        "normal",
+        "normal"
+      ],
+      "listing_date": "1991-01-29",
+      "asof_date": "2018-03-30",
+      "source": "EastmoneyF10:FORMERNAME+current_abbr;listing:exchange_table",
+      "st_status": "normal",
+      "coverage": "covered",
+      "reason": "complete_abbreviation_history_has_no_st_marker",
+      "interval_start": "1991-01-29",
+      "interval_end": null,
+      "interval_note": "no_st_marker_anywhere_implies_normal_for_entire_listed_life",
+      "sz_rename_rows": 3
+    },
+    {
+      "stock_id": "000063",
+      "exchange": "sz",
+      "current_name": "中兴通讯",
+      "former_names": "中兴通讯→G中兴",
+      "names": [
+        "中兴通讯",
+        "G中兴"
+      ],
+      "labels": [
+        "normal",
+        "normal"
+      ],
+      "listing_date": "1997-11-18",
+      "asof_date": "2018-03-30",
+      "source": "EastmoneyF10:FORMERNAME+current_abbr;listing:exchange_table",
+      "st_status": "normal",
+      "coverage": "covered",
+      "reason": "complete_abbreviation_history_has_no_st_marker",
+      "interval_start": "1997-11-18",
+      "interval_end": null,
+      "interval_note": "no_st_marker_anywhere_implies_normal_for_entire_listed_life",
+      "sz_rename_rows": 2
+    },
+    {
+      "stock_id": "000333",
+      "exchange": "sz",
+      "current_name": "美的集团",
+      "former_names": null,
+      "names": [
+        "美的集团"
+      ],
+      "labels": [
+        "normal"
+      ],
+      "listing_date": "2013-09-18",
+      "asof_date": "2018-03-30",
+      "source": "EastmoneyF10:FORMERNAME+current_abbr;listing:exchange_table",
+      "st_status": "normal",
+      "coverage": "covered",
+      "reason": "complete_abbreviation_history_has_no_st_marker",
+      "interval_start": "2013-09-18",
+      "interval_end": null,
+      "interval_note": "no_st_marker_anywhere_implies_normal_for_entire_listed_life",
+      "sz_rename_rows": 0
+    },
+    {
+      "stock_id": "600000",
+      "exchange": "sh",
+      "current_name": "浦发银行",
+      "former_names": "浦发银行→G浦发",
+      "names": [
+        "浦发银行",
+        "G浦发"
+      ],
+      "labels": [
+        "normal",
+        "normal"
+      ],
+      "listing_date": "1999-11-10",
+      "asof_date": "2018-03-30",
+      "source": "EastmoneyF10:FORMERNAME+current_abbr;listing:exchange_table",
+      "st_status": "normal",
+      "coverage": "covered",
+      "reason": "complete_abbreviation_history_has_no_st_marker",
+      "interval_start": "1999-11-10",
+      "interval_end": null,
+      "interval_note": "no_st_marker_anywhere_implies_normal_for_entire_listed_life",
+      "sz_rename_rows": null
+    },
+    {
+      "stock_id": "600030",
+      "exchange": "sh",
+      "current_name": "中信证券",
+      "former_names": "中信证券→G中信",
+      "names": [
+        "中信证券",
+        "G中信"
+      ],
+      "labels": [
+        "normal",
+        "normal"
+      ],
+      "listing_date": "2003-01-06",
+      "asof_date": "2018-03-30",
+      "source": "EastmoneyF10:FORMERNAME+current_abbr;listing:exchange_table",
+      "st_status": "normal",
+      "coverage": "covered",
+      "reason": "complete_abbreviation_history_has_no_st_marker",
+      "interval_start": "2003-01-06",
+      "interval_end": null,
+      "interval_note": "no_st_marker_anywhere_implies_normal_for_entire_listed_life",
+      "sz_rename_rows": null
+    },
+    {
+      "stock_id": "600036",
+      "exchange": "sh",
+      "current_name": "招商银行",
+      "former_names": "招商银行→G招行",
+      "names": [
+        "招商银行",
+        "G招行"
+      ],
+      "labels": [
+        "normal",
+        "normal"
+      ],
+      "listing_date": "2002-04-09",
+      "asof_date": "2018-03-30",
+      "source": "EastmoneyF10:FORMERNAME+current_abbr;listing:exchange_table",
+      "st_status": "normal",
+      "coverage": "covered",
+      "reason": "complete_abbreviation_history_has_no_st_marker",
+      "interval_start": "2002-04-09",
+      "interval_end": null,
+      "interval_note": "no_st_marker_anywhere_implies_normal_for_entire_listed_life",
+      "sz_rename_rows": null
+    },
+    {
+      "stock_id": "600519",
+      "exchange": "sh",
+      "current_name": "贵州茅台",
+      "former_names": "贵州茅台→G茅台",
+      "names": [
+        "贵州茅台",
+        "G茅台"
+      ],
+      "labels": [
+        "normal",
+        "normal"
+      ],
+      "listing_date": "2001-08-27",
+      "asof_date": "2018-03-30",
+      "source": "EastmoneyF10:FORMERNAME+current_abbr;listing:exchange_table",
+      "st_status": "normal",
+      "coverage": "covered",
+      "reason": "complete_abbreviation_history_has_no_st_marker",
+      "interval_start": "2001-08-27",
+      "interval_end": null,
+      "interval_note": "no_st_marker_anywhere_implies_normal_for_entire_listed_life",
+      "sz_rename_rows": null
+    },
+    {
+      "stock_id": "601318",
+      "exchange": "sh",
+      "current_name": "中国平安",
+      "former_names": null,
+      "names": [
+        "中国平安"
+      ],
+      "labels": [
+        "normal"
+      ],
+      "listing_date": "2007-03-01",
+      "asof_date": "2018-03-30",
+      "source": "EastmoneyF10:FORMERNAME+current_abbr;listing:exchange_table",
+      "st_status": "normal",
+      "coverage": "covered",
+      "reason": "complete_abbreviation_history_has_no_st_marker",
+      "interval_start": "2007-03-01",
+      "interval_end": null,
+      "interval_note": "no_st_marker_anywhere_implies_normal_for_entire_listed_life",
+      "sz_rename_rows": null
+    },
+    {
+      "stock_id": "603777",
+      "exchange": "sh",
+      "current_name": "来伊份",
+      "former_names": null,
+      "names": [
+        "来伊份"
+      ],
+      "labels": [
+        "normal"
+      ],
+      "listing_date": "2016-10-12",
+      "asof_date": "2018-03-30",
+      "source": "EastmoneyF10:FORMERNAME+current_abbr;listing:exchange_table",
+      "st_status": "normal",
+      "coverage": "covered",
+      "reason": "complete_abbreviation_history_has_no_st_marker",
+      "interval_start": "2016-10-12",
+      "interval_end": null,
+      "interval_note": "no_st_marker_anywhere_implies_normal_for_entire_listed_life",
+      "sz_rename_rows": null
+    }
+  ],
+  "sz_000333_rename_rows": 0,
+  "sz_rename_crosscheck": "000333_has_no_sz_rename_row_consistent_with_null_former_name"
+}

@@ -20,8 +20,25 @@ P05_TEN_STOCKS: tuple[tuple[str, str], ...] = (
     ("603777", "sh"),
 )
 
-# 深市在 P06 窗口已取得带日期简称覆盖的股票。
+# 深市在 P06 窗口曾只用更名表覆盖的股票。简称链闭合后十股都覆盖，此集合只保留对照。
 P06_SZ_ST_COVERED: frozenset[str] = frozenset({"000001", "000002", "000063"})
+
+# 十股样本已闭合的证据。全市场 formal_research_ready 仍为 false。
+TEN_STOCK_EVIDENCE = {
+    "trade_calendar": "reports/W2-20261022T034746Z-development_calendar",
+    "historical_st_interval": "reports/P06-name-chains/summary.json",
+    "historical_delisting_pool": "reports/WEEK2-historical-pool/summary.json",
+    "independent_corp_actions": "reports/WEEK2-corp-actions/ex_date_residuals.json",
+    "historical_total_market_cap": "reports/WEEK2-total-mv/unit_crosscheck.json",
+    "prices": {
+        "pilot_window_2017_12_2018_03": "reports/P05_DELIVERY.md",
+        "development": "reports/W2-20261022T034753Z-development_ten_stock_daily_2018",
+        "validation": "reports/W2-20261022T190952Z-validation_ten_stock_daily_2022",
+        "stability": "reports/W2-20261022T191051Z-stability_ten_stock_daily_2023",
+        "final_test": "reports/W2-20261022T191230Z-final_test_ten_stock_daily_2025",
+        "exit_buffer_2026_01": "reports/W2-20261022T191324Z-buffer_ten_stock_daily_202601",
+    },
+}
 
 # 覆盖状态取值（与 WEEK2_COVERAGE_PLAN 一致）。
 COVERAGE_STATUSES = frozenset({"acquired", "partial", "missing", "not_applicable", "blocked"})
@@ -44,141 +61,76 @@ PERIODS: tuple[str, ...] = (
     "validation",
     "stability",
     "final_test",
+    "exit_buffer_2026_01",
 )
 
 
-def _pilot_field_status(stock_id: str, exchange: str, field: str) -> dict[str, Any]:
-    """十股 2017-12–2018-03 窗口结论；未知不写成合格。"""
-    evidence_p05 = "reports/P05_DELIVERY.md"
-    evidence_p06 = "reports/P06-20261019T061500Z-status"
-    survey = "reports/P06-source-survey"
-
+def _sample_field_status(field: str, period: str) -> dict[str, Any]:
+    """十股约定范围内的字段状态。全市场研究不因这些单元格放行。"""
     if field == "trade_calendar":
         return {
             "status": "acquired",
             "blocks_formal_research": False,
-            "evidence": evidence_p05,
-            "note": "window_calendar_matched_exchange_holidays",
+            "evidence": TEN_STOCK_EVIDENCE["trade_calendar"],
+            "note": "sina_trade_calendar_1990_12_19_through_2026_12_31",
         }
-    if field == "raw_adjusted_prices":
+    if field in {"raw_adjusted_prices", "historical_float_shares"}:
         return {
             "status": "acquired",
             "blocks_formal_research": False,
-            "evidence": evidence_p05,
-            "note": "em_sina_daily_in_window",
+            "evidence": TEN_STOCK_EVIDENCE["prices"][period],
+            "note": "sina_stock_zh_a_daily_raw_and_hfq_ten_stocks",
         }
-    if field == "historical_float_shares":
-        return {
-            "status": "partial",
-            "blocks_formal_research": True,
-            "evidence": evidence_p06,
-            "note": "adapter_ffill_and_unmatched_jumps_remain",
-        }
-    if field == "listing_date":
-        return {
-            "status": "acquired",
-            "blocks_formal_research": False,
-            "evidence": evidence_p05,
-            "note": "exchange_basic_tables",
-        }
-    if field == "historical_st_interval":
-        if exchange == "sh":
-            return {
-                "status": "blocked",
-                "blocks_formal_research": True,
-                "evidence": survey,
-                "note": "no_dated_shanghai_short_name_change_in_akshare_1_19_1",
-                "reason_code": "no_dated_shanghai_short_name_change_source_in_akshare_1_19_1",
-            }
-        if stock_id in P06_SZ_ST_COVERED:
-            return {
-                "status": "acquired",
-                "blocks_formal_research": False,
-                "evidence": evidence_p06,
-                "note": "sz_rename_asof_normal_at_four_month_ends",
-                "reason_code": "last_sz_short_name_rename_on_or_before_asof",
-            }
-        return {
-            "status": "missing",
-            "blocks_formal_research": True,
-            "evidence": evidence_p06,
-            "note": "sz_rename_table_empty_before_asof_keep_unknown",
-            "reason_code": "no_rename_on_or_before_asof",
-        }
-    if field == "historical_delisting_pool":
-        return {
-            "status": "blocked",
-            "blocks_formal_research": True,
-            "evidence": evidence_p06,
-            "note": "sh_delist_codes_not_unique_current_table_not_history",
-        }
-    if field == "independent_corp_actions":
-        return {
-            "status": "partial",
-            "blocks_formal_research": True,
-            "evidence": evidence_p06,
-            "note": "window_dividends_zero_unmatched_share_jumps_000002_000333",
-        }
-    if field == "historical_total_market_cap":
-        return {
-            "status": "missing",
-            "blocks_formal_research": True,
-            "evidence": evidence_p05,
-            "note": "no_historical_total_shares_or_total_cap",
-        }
-    raise ValueError(f"unknown field: {field}")
-
-
-def _pending_research_period(field: str, period: str = "") -> dict[str, Any]:
-    """扩期字段默认待取；ST/退市/公司行动/总市值仍阻断。"""
     if field == "listing_date":
         return {
             "status": "acquired",
             "blocks_formal_research": False,
             "evidence": "reports/P05_DELIVERY.md",
-            "note": "reuse_listing_dates_pending_period_recheck",
+            "note": "exchange_listing_dates",
         }
-    # development 已取段（2026-10-22）
-    if period == "development" and field == "trade_calendar":
+    if field == "historical_st_interval":
         return {
             "status": "acquired",
             "blocks_formal_research": False,
-            "evidence": "reports/W2-20261022T034746Z-development_calendar",
-            "note": "sina_trade_calendar_fetched_covers_development_range",
+            "evidence": TEN_STOCK_EVIDENCE["historical_st_interval"],
+            "note": "formername_chain_has_no_st_marker_interval_from_listing",
+            "reason_code": "complete_abbreviation_history_has_no_st_marker",
         }
-    if period == "development" and field in {"raw_adjusted_prices", "historical_float_shares"}:
+    if field == "historical_delisting_pool":
         return {
             "status": "acquired",
-            "blocks_formal_research": field == "historical_float_shares",
-            "evidence": "reports/W2-*-development_ten_stock_daily_2018..2021",
-            "note": "ten_stock_daily_2018_2021_fetched_adapter_share_limits_remain",
+            "blocks_formal_research": False,
+            "evidence": TEN_STOCK_EVIDENCE["historical_delisting_pool"],
+            "note": "pool_rebuilt_ten_names_active_in_pilot_not_a_claim_that_ten_names_are_the_market",
         }
-    if period == "development" and field == "historical_total_market_cap":
+    if field == "independent_corp_actions":
         return {
-            "status": "partial",
-            "blocks_formal_research": True,
-            "evidence": "reports/W2-20261022T145336Z-total-market-cap",
-            "note": "baidu_total_mv_approx_monthly_unit_cross_check_pending",
+            "status": "acquired",
+            "blocks_formal_research": False,
+            "evidence": TEN_STOCK_EVIDENCE["independent_corp_actions"],
+            "note": "92_ex_dates_max_abs_gap_0.00317_share_jumps_in_pilot_matched",
         }
-    blockers = {
-        "historical_st_interval",
-        "historical_delisting_pool",
-        "independent_corp_actions",
-        "historical_total_market_cap",
-    }
-    if field in blockers:
+    if field == "historical_total_market_cap":
         return {
-            "status": "blocked",
-            "blocks_formal_research": True,
-            "evidence": "docs/WEEK2_COVERAGE_PLAN.md",
-            "note": "not_acquired_for_research_period_same_gates_as_pilot",
+            "status": "acquired",
+            "blocks_formal_research": False,
+            "evidence": TEN_STOCK_EVIDENCE["historical_total_market_cap"],
+            "note": "baidu_monthly_total_mv_unit_yi_cny_confirmed_not_daily_full_market",
         }
-    return {
-        "status": "missing",
-        "blocks_formal_research": field in {"trade_calendar", "raw_adjusted_prices", "historical_float_shares"},
-        "evidence": "docs/WEEK2_COVERAGE_PLAN.md",
-        "note": "pending_segmented_fetch",
-    }
+    raise ValueError(f"unknown field: {field}")
+
+
+def _pilot_field_status(stock_id: str, exchange: str, field: str) -> dict[str, Any]:
+    """十股 2017-12–2018-03。签名保留 stock_id/exchange，状态已对十股一视同仁。"""
+    del stock_id, exchange
+    return _sample_field_status(field, "pilot_window_2017_12_2018_03")
+
+
+def _pending_research_period(field: str, period: str = "") -> dict[str, Any]:
+    """研究时期与退出缓冲：十股样本已取到的字段不再标缺失。"""
+    if period not in TEN_STOCK_EVIDENCE["prices"]:
+        raise ValueError(f"unknown period: {period}")
+    return _sample_field_status(field, period)
 
 
 def build_coverage_matrix(
@@ -188,7 +140,8 @@ def build_coverage_matrix(
     """
     生成可重放的覆盖矩阵 JSON 结构。
 
-    不连接网络；pilot 窗填入 P05/P06 已知结论，研究时期保持待取/阻断。
+    不连接网络。十股样本的 §4.2 字段标为已取得；
+    formal_research_ready 仍表示全市场研究未放行。
     """
     stocks = stocks or P05_TEN_STOCKS
     periods = periods or PERIODS
@@ -211,6 +164,8 @@ def build_coverage_matrix(
     return {
         "schema": "coverage_matrix_v1",
         "formal_research_ready": False,
+        "full_market_formal_research_ready": False,
+        "ten_stock_section_4_2_clear": not formal_blocked,
         "formal_blocked_by_any_cell": formal_blocked,
         "stocks": [{"stock_id": s, "exchange": e} for s, e in stocks],
         "periods": list(periods),
@@ -219,8 +174,11 @@ def build_coverage_matrix(
         "rows": rows,
         "notes": [
             "unknown_is_not_eligible",
+            "ten_stock_sample_is_not_the_full_market",
+            "name_chain_containing_st_marker_stays_unknown",
             "empty_cninfo_keyword_result_is_not_proof_of_non_st",
             "current_st_list_forbidden_for_historical_backfill",
+            "final_test_released_remains_false_until_b_freezes_spec",
         ],
     }
 

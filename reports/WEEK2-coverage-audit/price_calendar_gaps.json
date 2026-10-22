@@ -1,0 +1,30 @@
+{
+  "calendar": "reports/W2-20261022T034746Z-development_calendar",
+  "calendar_span": ["1990-12-19", "2026-12-31"],
+  "rule": "missing means a Sina trading day absent from the raw file, compared with tool_trade_date_hist_sina",
+  "batches": {
+    "2018": {"snapshot": "W2-20261022T034753Z-development_ten_stock_daily_2018", "requests": "20/20"},
+    "2019": {"snapshot": "W2-20261022T150443Z-development_ten_stock_daily_2019", "requests": "20/20"},
+    "2020": {"snapshot": "W2-20261022T150556Z-development_ten_stock_daily_2020", "requests": "20/20"},
+    "2021": {"snapshot": "W2-20261022T150652Z-development_ten_stock_daily_2021", "requests": "20/20"},
+    "2022": {"snapshot": "W2-20261022T190952Z-validation_ten_stock_daily_2022", "requests": "20/20"},
+    "2023": {"snapshot": "W2-20261022T191051Z-stability_ten_stock_daily_2023", "requests": "20/20"},
+    "2024": {"snapshot": "W2-20261022T191140Z-stability_ten_stock_daily_2024", "requests": "20/20"},
+    "2025": {"snapshot": "W2-20261022T191230Z-final_test_ten_stock_daily_2025", "requests": "20/20"},
+    "202601": {"snapshot": "W2-20261022T191324Z-buffer_ten_stock_daily_202601", "requests": "20/20"}
+  },
+  "gaps": [
+    {"stock_id": "000063", "year": 2018, "start": "2018-04-17", "end": "2018-06-12", "missing_sessions": 39, "shape": "one_suspension_block"},
+    {"stock_id": "000333", "year": 2018, "start": "2018-09-10", "end": "2018-10-26", "missing_sessions": 29, "shape": "one_suspension_block_across_national_day"},
+    {"stock_id": "600030", "year": 2018, "start": "2018-12-25", "end": "2018-12-28", "missing_sessions": 4, "shape": "short_block"},
+    {"stock_id": "000333", "year": 2019, "start": "2019-02-20", "end": "2019-02-20", "missing_sessions": 1, "shape": "single_session"},
+    {"stock_id": "000333", "year": 2019, "start": "2019-05-08", "end": "2019-05-21", "missing_sessions": 10, "shape": "block"},
+    {"stock_id": "600030", "year": 2019, "start": "2019-01-02", "end": "2019-01-09", "missing_sessions": 6, "shape": "short_block"},
+    {"stock_id": "600030", "year": 2019, "start": "2019-10-30", "end": "2019-10-30", "missing_sessions": 1, "shape": "single_session"},
+    {"stock_id": "000063", "year": 2021, "start": "2021-03-31", "end": "2021-03-31", "missing_sessions": 1, "shape": "single_session"},
+    {"stock_id": "600030", "year": 2022, "start": "2022-01-19", "end": "2022-01-26", "missing_sessions": 6, "shape": "short_block"}
+  ],
+  "years_with_no_gap": [2020, 2023, 2024, 2025, "2026-01"],
+  "interpretation": "contiguous_absences_match_trading_halts_not_failed_requests",
+  "acquired": true
+}

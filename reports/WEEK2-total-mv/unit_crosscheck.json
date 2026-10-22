@@ -1,0 +1,153 @@
+{
+  "unit": "yi_cny",
+  "alignment": "last_trade_on_or_before_baidu_date",
+  "max_lag_days": 5,
+  "pass_rule": "n>=3 and median_rel<0.02 and p95_rel<0.05",
+  "frequency": "approx_monthly",
+  "sample_checks_passed": true,
+  "checks": [
+    {
+      "stock_id": "000001",
+      "aligned_points": 134,
+      "median_rel_abs_error": 9.403376615225114e-07,
+      "p95_rel_abs_error": 2.514759467567925e-06,
+      "worst": {
+        "baidu_date": "2019-08-22",
+        "price_date": "2019-08-22",
+        "rel_abs_error": 3.831104426755169e-05,
+        "baidu_value": 2457.18,
+        "implied_yi": 2457.0858664746
+      },
+      "unit_ok": true
+    },
+    {
+      "stock_id": "000002",
+      "aligned_points": 134,
+      "median_rel_abs_error": 1.0302049120321292e-06,
+      "p95_rel_abs_error": 5.14238055471641e-06,
+      "worst": {
+        "baidu_date": "2025-12-18",
+        "price_date": "2025-12-18",
+        "rel_abs_error": 7.656741240496767e-06,
+        "baidu_value": 581.03,
+        "implied_yi": 581.0255512377
+      },
+      "unit_ok": true
+    },
+    {
+      "stock_id": "000063",
+      "aligned_points": 172,
+      "median_rel_abs_error": 1.9184833401907718e-06,
+      "p95_rel_abs_error": 0.005858714917349503,
+      "worst": {
+        "baidu_date": "2019-12-19",
+        "price_date": "2019-12-19",
+        "rel_abs_error": 0.00818606599457782,
+        "baidu_value": 1457.89,
+        "implied_yi": 1446.0525186507
+      },
+      "unit_ok": true
+    },
+    {
+      "stock_id": "000333",
+      "aligned_points": 409,
+      "median_rel_abs_error": 2.612600017343148e-05,
+      "p95_rel_abs_error": 0.004244401152820372,
+      "worst": {
+        "baidu_date": "2019-06-20",
+        "price_date": "2019-06-20",
+        "rel_abs_error": 0.04942156260674476,
+        "baidu_value": 3694.23,
+        "implied_yi": 3520.2535679023
+      },
+      "unit_ok": true
+    },
+    {
+      "stock_id": "600000",
+      "aligned_points": 186,
+      "median_rel_abs_error": 9.290970618243998e-07,
+      "p95_rel_abs_error": 2.189414750785813e-06,
+      "worst": {
+        "baidu_date": "2025-06-29",
+        "price_date": "2025-06-27",
+        "rel_abs_error": 0.030144901201892036,
+        "baidu_value": 3977.22,
+        "implied_yi": 4100.839398513001
+      },
+      "unit_ok": true
+    },
+    {
+      "stock_id": "600030",
+      "aligned_points": 209,
+      "median_rel_abs_error": 7.661234586598569e-07,
+      "p95_rel_abs_error": 1.7129046313720227e-06,
+      "worst": {
+        "baidu_date": "2018-12-13",
+        "price_date": "2018-12-13",
+        "rel_abs_error": 2.336146112394932e-06,
+        "baidu_value": 2081.68,
+        "implied_yi": 2081.68486312
+      },
+      "unit_ok": true
+    },
+    {
+      "stock_id": "600036",
+      "aligned_points": 194,
+      "median_rel_abs_error": 2.808725400364218e-07,
+      "p95_rel_abs_error": 5.904603445388182e-07,
+      "worst": {
+        "baidu_date": "2019-02-16",
+        "price_date": "2019-02-15",
+        "rel_abs_error": 6.791313036343133e-07,
+        "baidu_value": 7351.58,
+        "implied_yi": 7351.5849926915
+      },
+      "unit_ok": true
+    },
+    {
+      "stock_id": "600519",
+      "aligned_points": 194,
+      "median_rel_abs_error": 1.4433108609923154e-07,
+      "p95_rel_abs_error": 3.978623356117738e-07,
+      "worst": {
+        "baidu_date": "2018-12-18",
+        "price_date": "2018-12-18",
+        "rel_abs_error": 6.359209687583238e-07,
+        "baidu_value": 7423.38,
+        "implied_yi": 7423.375279320001
+      },
+      "unit_ok": true
+    },
+    {
+      "stock_id": "601318",
+      "aligned_points": 266,
+      "median_rel_abs_error": 2.2953377355073134e-07,
+      "p95_rel_abs_error": 5.005457840348132e-07,
+      "worst": {
+        "baidu_date": "2022-10-20",
+        "price_date": "2022-10-20",
+        "rel_abs_error": 6.273158745849727e-07,
+        "baidu_value": 7313.92,
+        "implied_yi": 7313.924588141
+      },
+      "unit_ok": true
+    },
+    {
+      "stock_id": "603777",
+      "aligned_points": 586,
+      "median_rel_abs_error": 5.6116902399214024e-05,
+      "p95_rel_abs_error": 0.00011747901773467765,
+      "worst": {
+        "baidu_date": "2026-02-04",
+        "price_date": "2026-01-30",
+        "rel_abs_error": 0.0293886530111075,
+        "baidu_value": 45.82,
+        "implied_yi": 44.51185649459999
+      },
+      "unit_ok": true
+    }
+  ],
+  "acquired_for_ten_stock_sample": true,
+  "full_market_daily_total_cap": false,
+  "share_source": "data/raw/W2-20261022T191640Z-cninfo-shares"
+}

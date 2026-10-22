@@ -188,6 +188,35 @@ class StatusEventTests(unittest.TestCase):
         self.assertTrue(other.exclusion_reason.str.contains("historical_st_unknown").all())
         self.assertFalse(audit["formal_research_ready"])
 
+    def test_eligible_true_requires_covered_st_and_active_delist(self):
+        frames = synthetic_frames()
+        asofs = ["2017-12-29", "2018-01-31", "2018-02-28", "2018-03-30"]
+        status = {("000001", day): {
+            "st_status": "normal", "coverage": "covered", "source": "name_chain",
+        } for day in asofs}
+        active = {("000001", day): {
+            "coverage": "covered", "active": True, "source": "historical_pool",
+        } for day in asofs}
+        panel, _, _, audit = build_monthly(
+            frames, "SIM-P06", status_lookup=status, delist_lookup=active
+        )
+        one = panel[panel.stock_id.eq("000001")]
+        self.assertTrue(one.eligible.eq("true").all())
+        self.assertTrue(one.exclusion_reason.eq("").all())
+        other = panel[panel.stock_id.eq("600000")]
+        self.assertTrue(other.eligible.eq("unknown").all())
+        self.assertEqual(audit["sample_eligible_true_rows"], 4)
+        self.assertFalse(audit["formal_research_ready"])
+        inactive = {("000001", day): {
+            "coverage": "covered", "active": False, "source": "historical_pool",
+        } for day in asofs}
+        blocked, _, _, _ = build_monthly(
+            frames, "SIM-P06", status_lookup=status, delist_lookup=inactive
+        )
+        bad = blocked[blocked.stock_id.eq("000001")]
+        self.assertTrue(bad.eligible.eq("false").all())
+        self.assertTrue(bad.exclusion_reason.str.contains("delisted_at_cutoff").all())
+
     def test_st_flag_becomes_false_not_true(self):
         frames = synthetic_frames()
         lookup = {("000001", d): {

@@ -2,7 +2,7 @@
   "schema": "period_fetch_plan_v1",
   "formal_research_ready": false,
   "execution_exit_buffer_month": "2026-01",
-  "batch_count": 8,
+  "batch_count": 9,
   "batches": [
     {
       "batch_id": "development_calendar",
@@ -13,7 +13,7 @@
         "tool_trade_date_hist_sina"
       ],
       "universe": "market_calendar_only",
-      "status": "fetched",
+      "status": "covered_by_development_calendar_through_2026_12_31",
       "blocks_if_missing": [
         "trade_calendar"
       ],
@@ -88,10 +88,10 @@
       "evidence": "reports/W2-20261022T034753Z-development_ten_stock_daily_2018/batch_summary.json",
       "note_update": "2019-2021 segments still planned_not_fetched",
       "year_snapshots": {
-        "development_ten_stock_daily_2018": "W2-20261022T034753Z-development_ten_stock_daily_2018",
-        "development_ten_stock_daily_2019": "W2-20261022T150443Z-development_ten_stock_daily_2019",
-        "development_ten_stock_daily_2020": "W2-20261022T150556Z-development_ten_stock_daily_2020",
-        "development_ten_stock_daily_2021": "W2-20261022T150652Z-development_ten_stock_daily_2021"
+        "2018": "W2-20261022T034753Z-development_ten_stock_daily_2018",
+        "2019": "W2-20261022T150443Z-development_ten_stock_daily_2019",
+        "2020": "W2-20261022T150556Z-development_ten_stock_daily_2020",
+        "2021": "W2-20261022T150652Z-development_ten_stock_daily_2021"
       },
       "passed": "80/80"
     },
@@ -104,10 +104,12 @@
         "tool_trade_date_hist_sina"
       ],
       "universe": "market_calendar_only",
-      "status": "planned_not_fetched",
+      "status": "covered_by_development_calendar_through_2026_12_31",
       "blocks_if_missing": [
         "trade_calendar"
-      ]
+      ],
+      "snapshot": "W2-20261022T034746Z-development_calendar",
+      "evidence": "reports/W2-20261022T034746Z-development_calendar/batch_summary.json"
     },
     {
       "batch_id": "validation_ten_stock_daily",
@@ -163,7 +165,7 @@
           "exchange": "sh"
         }
       ],
-      "status": "planned_not_fetched",
+      "status": "fetched",
       "blocks_if_missing": [
         "raw_adjusted_prices",
         "historical_float_shares"
@@ -172,7 +174,10 @@
         "segmented_small_batch_not_full_market",
         "do_not_release_final_test_until_gates_pass",
         "eastmoney_failures_must_not_silent_merge"
-      ]
+      ],
+      "passed": "20/20",
+      "snapshot": "W2-20261022T190952Z-validation_ten_stock_daily_2022",
+      "evidence": "reports/W2-20261022T190952Z-validation_ten_stock_daily_2022/batch_summary.json"
     },
     {
       "batch_id": "stability_calendar",
@@ -183,10 +188,12 @@
         "tool_trade_date_hist_sina"
       ],
       "universe": "market_calendar_only",
-      "status": "planned_not_fetched",
+      "status": "covered_by_development_calendar_through_2026_12_31",
       "blocks_if_missing": [
         "trade_calendar"
-      ]
+      ],
+      "snapshot": "W2-20261022T034746Z-development_calendar",
+      "evidence": "reports/W2-20261022T034746Z-development_calendar/batch_summary.json"
     },
     {
       "batch_id": "stability_ten_stock_daily",
@@ -242,7 +249,7 @@
           "exchange": "sh"
         }
       ],
-      "status": "planned_not_fetched",
+      "status": "fetched_2023_2024",
       "blocks_if_missing": [
         "raw_adjusted_prices",
         "historical_float_shares"
@@ -251,7 +258,12 @@
         "segmented_small_batch_not_full_market",
         "do_not_release_final_test_until_gates_pass",
         "eastmoney_failures_must_not_silent_merge"
-      ]
+      ],
+      "passed": "40/40",
+      "year_snapshots": {
+        "2023": "W2-20261022T191051Z-stability_ten_stock_daily_2023",
+        "2024": "W2-20261022T191140Z-stability_ten_stock_daily_2024"
+      }
     },
     {
       "batch_id": "final_test_calendar",
@@ -262,10 +274,12 @@
         "tool_trade_date_hist_sina"
       ],
       "universe": "market_calendar_only",
-      "status": "planned_not_fetched",
+      "status": "covered_by_development_calendar_through_2026_12_31",
       "blocks_if_missing": [
         "trade_calendar"
-      ]
+      ],
+      "snapshot": "W2-20261022T034746Z-development_calendar",
+      "evidence": "reports/W2-20261022T034746Z-development_calendar/batch_summary.json"
     },
     {
       "batch_id": "final_test_ten_stock_daily",
@@ -321,7 +335,7 @@
           "exchange": "sh"
         }
       ],
-      "status": "planned_not_fetched",
+      "status": "fetched",
       "blocks_if_missing": [
         "raw_adjusted_prices",
         "historical_float_shares"
@@ -330,8 +344,33 @@
         "segmented_small_batch_not_full_market",
         "do_not_release_final_test_until_gates_pass",
         "eastmoney_failures_must_not_silent_merge"
+      ],
+      "passed": "20/20",
+      "snapshot": "W2-20261022T191230Z-final_test_ten_stock_daily_2025",
+      "evidence": "reports/W2-20261022T191230Z-final_test_ten_stock_daily_2025/batch_summary.json"
+    },
+    {
+      "batch_id": "buffer_ten_stock_daily_202601",
+      "period": "exit_buffer",
+      "start": "2026-01-01",
+      "end": "2026-01-31",
+      "endpoints": [
+        "stock_zh_a_daily"
+      ],
+      "adjust": [
+        "",
+        "hfq"
+      ],
+      "universe": "p05_ten_stocks",
+      "status": "fetched",
+      "passed": "20/20",
+      "snapshot": "W2-20261022T191324Z-buffer_ten_stock_daily_202601",
+      "evidence": "reports/W2-20261022T191324Z-buffer_ten_stock_daily_202601/batch_summary.json",
+      "notes": [
+        "exit_buffer_not_a_research_phase",
+        "eastmoney_not_used"
       ]
     }
   ],
-  "decision": "development_ten_stock_prices_2018_2021_done; other_phases_pending; gates_remain"
+  "decision": "ten_stock_2018_2025_and_2026_01_prices_fetched; full_market_not_fetched; final_test_released_still_false"
 }

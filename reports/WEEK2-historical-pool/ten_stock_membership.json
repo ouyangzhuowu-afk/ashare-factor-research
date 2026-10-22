@@ -1,0 +1,482 @@
+[
+  {
+    "stock_id": "000001",
+    "asof": "2017-12-29",
+    "active": true,
+    "in_pool_table": true
+  },
+  {
+    "stock_id": "000002",
+    "asof": "2017-12-29",
+    "active": true,
+    "in_pool_table": true
+  },
+  {
+    "stock_id": "000063",
+    "asof": "2017-12-29",
+    "active": true,
+    "in_pool_table": true
+  },
+  {
+    "stock_id": "000333",
+    "asof": "2017-12-29",
+    "active": true,
+    "in_pool_table": true
+  },
+  {
+    "stock_id": "600000",
+    "asof": "2017-12-29",
+    "active": true,
+    "in_pool_table": true
+  },
+  {
+    "stock_id": "600030",
+    "asof": "2017-12-29",
+    "active": true,
+    "in_pool_table": true
+  },
+  {
+    "stock_id": "600036",
+    "asof": "2017-12-29",
+    "active": true,
+    "in_pool_table": true
+  },
+  {
+    "stock_id": "600519",
+    "asof": "2017-12-29",
+    "active": true,
+    "in_pool_table": true
+  },
+  {
+    "stock_id": "601318",
+    "asof": "2017-12-29",
+    "active": true,
+    "in_pool_table": true
+  },
+  {
+    "stock_id": "603777",
+    "asof": "2017-12-29",
+    "active": true,
+    "in_pool_table": true
+  },
+  {
+    "stock_id": "000001",
+    "asof": "2018-01-31",
+    "active": true,
+    "in_pool_table": true
+  },
+  {
+    "stock_id": "000002",
+    "asof": "2018-01-31",
+    "active": true,
+    "in_pool_table": true
+  },
+  {
+    "stock_id": "000063",
+    "asof": "2018-01-31",
+    "active": true,
+    "in_pool_table": true
+  },
+  {
+    "stock_id": "000333",
+    "asof": "2018-01-31",
+    "active": true,
+    "in_pool_table": true
+  },
+  {
+    "stock_id": "600000",
+    "asof": "2018-01-31",
+    "active": true,
+    "in_pool_table": true
+  },
+  {
+    "stock_id": "600030",
+    "asof": "2018-01-31",
+    "active": true,
+    "in_pool_table": true
+  },
+  {
+    "stock_id": "600036",
+    "asof": "2018-01-31",
+    "active": true,
+    "in_pool_table": true
+  },
+  {
+    "stock_id": "600519",
+    "asof": "2018-01-31",
+    "active": true,
+    "in_pool_table": true
+  },
+  {
+    "stock_id": "601318",
+    "asof": "2018-01-31",
+    "active": true,
+    "in_pool_table": true
+  },
+  {
+    "stock_id": "603777",
+    "asof": "2018-01-31",
+    "active": true,
+    "in_pool_table": true
+  },
+  {
+    "stock_id": "000001",
+    "asof": "2018-02-28",
+    "active": true,
+    "in_pool_table": true
+  },
+  {
+    "stock_id": "000002",
+    "asof": "2018-02-28",
+    "active": true,
+    "in_pool_table": true
+  },
+  {
+    "stock_id": "000063",
+    "asof": "2018-02-28",
+    "active": true,
+    "in_pool_table": true
+  },
+  {
+    "stock_id": "000333",
+    "asof": "2018-02-28",
+    "active": true,
+    "in_pool_table": true
+  },
+  {
+    "stock_id": "600000",
+    "asof": "2018-02-28",
+    "active": true,
+    "in_pool_table": true
+  },
+  {
+    "stock_id": "600030",
+    "asof": "2018-02-28",
+    "active": true,
+    "in_pool_table": true
+  },
+  {
+    "stock_id": "600036",
+    "asof": "2018-02-28",
+    "active": true,
+    "in_pool_table": true
+  },
+  {
+    "stock_id": "600519",
+    "asof": "2018-02-28",
+    "active": true,
+    "in_pool_table": true
+  },
+  {
+    "stock_id": "601318",
+    "asof": "2018-02-28",
+    "active": true,
+    "in_pool_table": true
+  },
+  {
+    "stock_id": "603777",
+    "asof": "2018-02-28",
+    "active": true,
+    "in_pool_table": true
+  },
+  {
+    "stock_id": "000001",
+    "asof": "2018-03-30",
+    "active": true,
+    "in_pool_table": true
+  },
+  {
+    "stock_id": "000002",
+    "asof": "2018-03-30",
+    "active": true,
+    "in_pool_table": true
+  },
+  {
+    "stock_id": "000063",
+    "asof": "2018-03-30",
+    "active": true,
+    "in_pool_table": true
+  },
+  {
+    "stock_id": "000333",
+    "asof": "2018-03-30",
+    "active": true,
+    "in_pool_table": true
+  },
+  {
+    "stock_id": "600000",
+    "asof": "2018-03-30",
+    "active": true,
+    "in_pool_table": true
+  },
+  {
+    "stock_id": "600030",
+    "asof": "2018-03-30",
+    "active": true,
+    "in_pool_table": true
+  },
+  {
+    "stock_id": "600036",
+    "asof": "2018-03-30",
+    "active": true,
+    "in_pool_table": true
+  },
+  {
+    "stock_id": "600519",
+    "asof": "2018-03-30",
+    "active": true,
+    "in_pool_table": true
+  },
+  {
+    "stock_id": "601318",
+    "asof": "2018-03-30",
+    "active": true,
+    "in_pool_table": true
+  },
+  {
+    "stock_id": "603777",
+    "asof": "2018-03-30",
+    "active": true,
+    "in_pool_table": true
+  },
+  {
+    "stock_id": "000001",
+    "asof": "2021-12-31",
+    "active": true,
+    "in_pool_table": true
+  },
+  {
+    "stock_id": "000002",
+    "asof": "2021-12-31",
+    "active": true,
+    "in_pool_table": true
+  },
+  {
+    "stock_id": "000063",
+    "asof": "2021-12-31",
+    "active": true,
+    "in_pool_table": true
+  },
+  {
+    "stock_id": "000333",
+    "asof": "2021-12-31",
+    "active": true,
+    "in_pool_table": true
+  },
+  {
+    "stock_id": "600000",
+    "asof": "2021-12-31",
+    "active": true,
+    "in_pool_table": true
+  },
+  {
+    "stock_id": "600030",
+    "asof": "2021-12-31",
+    "active": true,
+    "in_pool_table": true
+  },
+  {
+    "stock_id": "600036",
+    "asof": "2021-12-31",
+    "active": true,
+    "in_pool_table": true
+  },
+  {
+    "stock_id": "600519",
+    "asof": "2021-12-31",
+    "active": true,
+    "in_pool_table": true
+  },
+  {
+    "stock_id": "601318",
+    "asof": "2021-12-31",
+    "active": true,
+    "in_pool_table": true
+  },
+  {
+    "stock_id": "603777",
+    "asof": "2021-12-31",
+    "active": true,
+    "in_pool_table": true
+  },
+  {
+    "stock_id": "000001",
+    "asof": "2022-12-30",
+    "active": true,
+    "in_pool_table": true
+  },
+  {
+    "stock_id": "000002",
+    "asof": "2022-12-30",
+    "active": true,
+    "in_pool_table": true
+  },
+  {
+    "stock_id": "000063",
+    "asof": "2022-12-30",
+    "active": true,
+    "in_pool_table": true
+  },
+  {
+    "stock_id": "000333",
+    "asof": "2022-12-30",
+    "active": true,
+    "in_pool_table": true
+  },
+  {
+    "stock_id": "600000",
+    "asof": "2022-12-30",
+    "active": true,
+    "in_pool_table": true
+  },
+  {
+    "stock_id": "600030",
+    "asof": "2022-12-30",
+    "active": true,
+    "in_pool_table": true
+  },
+  {
+    "stock_id": "600036",
+    "asof": "2022-12-30",
+    "active": true,
+    "in_pool_table": true
+  },
+  {
+    "stock_id": "600519",
+    "asof": "2022-12-30",
+    "active": true,
+    "in_pool_table": true
+  },
+  {
+    "stock_id": "601318",
+    "asof": "2022-12-30",
+    "active": true,
+    "in_pool_table": true
+  },
+  {
+    "stock_id": "603777",
+    "asof": "2022-12-30",
+    "active": true,
+    "in_pool_table": true
+  },
+  {
+    "stock_id": "000001",
+    "asof": "2024-12-31",
+    "active": true,
+    "in_pool_table": true
+  },
+  {
+    "stock_id": "000002",
+    "asof": "2024-12-31",
+    "active": true,
+    "in_pool_table": true
+  },
+  {
+    "stock_id": "000063",
+    "asof": "2024-12-31",
+    "active": true,
+    "in_pool_table": true
+  },
+  {
+    "stock_id": "000333",
+    "asof": "2024-12-31",
+    "active": true,
+    "in_pool_table": true
+  },
+  {
+    "stock_id": "600000",
+    "asof": "2024-12-31",
+    "active": true,
+    "in_pool_table": true
+  },
+  {
+    "stock_id": "600030",
+    "asof": "2024-12-31",
+    "active": true,
+    "in_pool_table": true
+  },
+  {
+    "stock_id": "600036",
+    "asof": "2024-12-31",
+    "active": true,
+    "in_pool_table": true
+  },
+  {
+    "stock_id": "600519",
+    "asof": "2024-12-31",
+    "active": true,
+    "in_pool_table": true
+  },
+  {
+    "stock_id": "601318",
+    "asof": "2024-12-31",
+    "active": true,
+    "in_pool_table": true
+  },
+  {
+    "stock_id": "603777",
+    "asof": "2024-12-31",
+    "active": true,
+    "in_pool_table": true
+  },
+  {
+    "stock_id": "000001",
+    "asof": "2025-12-31",
+    "active": true,
+    "in_pool_table": true
+  },
+  {
+    "stock_id": "000002",
+    "asof": "2025-12-31",
+    "active": true,
+    "in_pool_table": true
+  },
+  {
+    "stock_id": "000063",
+    "asof": "2025-12-31",
+    "active": true,
+    "in_pool_table": true
+  },
+  {
+    "stock_id": "000333",
+    "asof": "2025-12-31",
+    "active": true,
+    "in_pool_table": true
+  },
+  {
+    "stock_id": "600000",
+    "asof": "2025-12-31",
+    "active": true,
+    "in_pool_table": true
+  },
+  {
+    "stock_id": "600030",
+    "asof": "2025-12-31",
+    "active": true,
+    "in_pool_table": true
+  },
+  {
+    "stock_id": "600036",
+    "asof": "2025-12-31",
+    "active": true,
+    "in_pool_table": true
+  },
+  {
+    "stock_id": "600519",
+    "asof": "2025-12-31",
+    "active": true,
+    "in_pool_table": true
+  },
+  {
+    "stock_id": "601318",
+    "asof": "2025-12-31",
+    "active": true,
+    "in_pool_table": true
+  },
+  {
+    "stock_id": "603777",
+    "asof": "2025-12-31",
+    "active": true,
+    "in_pool_table": true
+  }
+]

@@ -1,0 +1,55 @@
+{
+  "pool_rows": 4967,
+  "sh_date_semantics": "暂停上市日期 treated as termination date after code dedupe",
+  "rule": "active if list_date<=asof and (delist_date is null or delist_date>asof)",
+  "counts": [
+    {
+      "asof": "2017-12-29",
+      "active_count": 3482
+    },
+    {
+      "asof": "2018-01-31",
+      "active_count": 3497
+    },
+    {
+      "asof": "2018-02-28",
+      "active_count": 3509
+    },
+    {
+      "asof": "2018-03-30",
+      "active_count": 3519
+    },
+    {
+      "asof": "2021-12-31",
+      "active_count": 4235
+    },
+    {
+      "asof": "2022-12-30",
+      "active_count": 4413
+    },
+    {
+      "asof": "2024-12-31",
+      "active_count": 4543
+    },
+    {
+      "asof": "2025-12-31",
+      "active_count": 4583
+    }
+  ],
+  "ten_stock_active_through_pilot_window": true,
+  "ten_stock_ids": [
+    "000001",
+    "000002",
+    "000063",
+    "000333",
+    "600000",
+    "600030",
+    "600036",
+    "600519",
+    "601318",
+    "603777"
+  ],
+  "proves_full_market_backtest_has_no_bias": false,
+  "data_item_acquired": true,
+  "note": "池已重建。十股仍是预选样本；全市场研究必须改用本池，不能把十股当成全市场。"
+}

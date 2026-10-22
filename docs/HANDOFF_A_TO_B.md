@@ -9,9 +9,9 @@
 
 ## B 当前要做的事
 
-P01/P03/P05 与第一周教学 demo 已在 main。A 已对第一周复盘给出 OK
-（见 docs/WEEK1_REVIEW.md）。请共同复盘；并审阅 PR #4（P06）。
-第二周可做/不可做见 WEEK1_REVIEW 第 4.4 节。真实 unknown 面板仍不放行。
+P01/P03/P05 与第一周教学 demo 已在 main。PR #4 已合并。
+十股 §4.2 的当前结论在 `docs/WEEK1_REVIEW.md`：试点面板 40 行是 `eligible=true`，
+全市场研究不放行，`final_test_released` 仍是 false。请按历史池而不是这十只预选股票做全市场研究，并先冻结因子与 2025 接触记录，再跑最终测试。
 
 模拟回测需要当月 stock_id、signal_month、close_raw、market_cap、cap_type、
 eligible，以及本月与下一日历月 close_adjusted；来源与快照必须标明模拟。
@@ -47,15 +47,15 @@ data/processed/P05-20261010T015927Z-59788f32/monthly_panel.csv，十股四个月
 40 行，保持十二列。配套 panel_evidence.csv 保存上市日期、六个月判断、
 历史状态缺口、股本日期与陈旧标记，calendar.csv 保存 80 个真实交易日。
 
-市值为同日不复权价×历史流动股本，单位元、cap_type=float。后复权价格只
-供接口核验；独立公司行动/总回报核验尚未完成。十股是当前存续股票的预选
-开发样本，有幸存者偏差，不能替代历史全市场名单。
+市值为同日不复权价×历史流动股本，单位元、cap_type=float。后复权除权核验见
+`reports/WEEK2-corp-actions/ex_date_residuals.json`。十股是预选样本，有幸存者偏差，
+不能替代历史全市场名单。
 
-40 行全部 eligible=unknown，每月 true=0。B 只排序字面量 true，不能把非
-false、非空、上市年龄通过或请求成功当合格。当前不能开展真实五组比较，
-应报告合格样本不足；可以继续独立的模拟教学。不能手改 CSV 放行状态。
+P05 原快照 40 行全部 eligible=unknown，每月 true=0。2026-10-23 的重放在
+`reports/P06-sample-panel/`，同一十股四个截点是 eligible=true。B 只排序字面量 true，不能把非
+false、非空、上市年龄通过或请求成功当合格。十只股票可以排序，做不了全市场五组。
+不能手改 CSV。可以继续独立的模拟教学。
 
-P06 已补充深市带日期简称变更审计与股本/分红对照；沪市 ST、完整退市覆盖
-与独立复权事件仍未过关。请 B 在复现 P01 环境后阅读 `docs/P06_RUNBOOK.md`
-与 `reports/P06-20261019T061500Z-status/`，继续用模拟数据做教学回测，
-不要对 overlay/真实面板跑正式五组。真实原始文件仍不入 Git。
+P06 当时的深市更名审计仍在 `reports/P06-20261019T061500Z-status/`。
+十股的当前结论以 `docs/WEEK1_REVIEW.md` §4.2 为准，不要按当时的 unknown 表理解现在的面板。
+真实原始文件仍不入 Git。
