@@ -3,10 +3,13 @@
 ## 已完成
 
 1. **合并 PR #4** → main `918613b`（用户授权）。
-2. **G5**：`development_calendar` 通过；`development_ten_stock_daily_2018` 20/20 通过。
-3. **G4**：`docs/G4_FIELD_SEMANTICS.md`；匹配优先人民币普通股；`P06-dividend-probe` 000001 两笔除权观察。
-4. **G1/G2/G3/G6**：`g1_g2_g3_survey.json`、`g6_eastmoney_retry.json`（部分东财成功，失败不拼源）。
+2. **根因**：`docs/WEEK2_ROOT_CAUSE.md`（为何表上仍未过关）。
+3. **G5**：development 日历 + **2018–2021 十股日线 80/80**。
+4. **G3**：十股百度总市值「全部」10/10（约月频）。
+5. **G4**：人民币普通股优先 + lookforward=40d；样本跳变均匹配。
+6. **G2**：沪市终止表去重 `g2_delist_dedupe.json`（仍不证明历史未退市）。
+7. **G6**：`g6_eastmoney_and_tx_alternate.json`（东财失败；腾讯价备选独立审计）。
 
-## 仍未过关（对照 WEEK1 §4.2）
+## 仍未过关
 
-六项阻断均仍在；`formal_research_ready=false`。不得对真实面板跑正式五组、不解封 2025。
+右列正式研究阻断未解除（G1 无沪市 ST 区间为硬缺口）。`formal_research_ready=false`。
