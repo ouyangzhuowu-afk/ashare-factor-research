@@ -15,10 +15,27 @@
 | P03 真实数据试取 | 已执行并审计 | 已合并 PR #3 | reports/P03-20261009T165851Z-e94b7403 |
 | P05 参考证据与面板 | 十股四月、40 行；全 unknown | 已合并 PR #3 | reports/P05_DELIVERY.md |
 | 第一周复盘 | 四项 OK 已齐 | 已合并 PR #7 | docs/WEEK1_REVIEW.md |
-| P06 历史状态与公司行动 | 深市 3 股 ST 可覆盖；沪市/退市/复权仍缺口 | PR #4 本分支 | reports/P06_DELIVERY.md、reports/P06-20261019T061500Z-status |
-| 第二周覆盖审计 | 计划+源探查+离线矩阵生成器已落盘 | PR #4 本分支 | docs/WEEK2_COVERAGE_PLAN.md、reports/P06-source-survey/、reports/WEEK2-coverage-matrix/ |
-| 4.2 缺口跟踪 | G1–G6 阻断均仍在；跟踪表已更新 | PR #4 本分支 | docs/WEEK2_GAP_TRACKER.md（对照 WEEK1_REVIEW §4.2） |
-| 正式研究 | 未开始 | 未开始 | 历史状态与独立公司行动门槛未通过 |
+| P06 历史状态与公司行动 | 深市 3 股 ST 可覆盖；沪市/退市/复权仍缺口 | **已合并 PR #4** | reports/P06_DELIVERY.md、reports/P06-20261019T061500Z-status |
+| 第二周覆盖审计 | 十股 2018–2025 与 2026-01 日线已取；矩阵已回填 | PR 本分支 | docs/WEEK2_COVERAGE_PLAN.md、reports/WEEK2-coverage-matrix/、reports/W2-* |
+| 4.2 缺口跟踪 | 六项在十股范围内已过关 | PR 本分支 | docs/WEEK2_GAP_TRACKER.md、docs/WEEK1_REVIEW.md §4.2 |
+| 正式研究 | 十股试点面板可排序；全市场未开始 | 未放行 | `formal_research_ready=false`；`final_test_released=false` |
+
+2026-10-23（Asia/Shanghai）：§4.2 六项按预选十股关闭。简称链十股均为 normal，
+区间从上市日起；000333 深市更名 0 行。历史池 4967 只，十股试点截点均在池内。
+百度月频总市值与巨潮总股本交叉核对通过，单位亿元。92 个除权日残差最大 0.00317。
+2018–2025 与 2026-01 日线各 20/20。主源登记为新浪日线。试点面板 40 行
+`eligible=true`。全市场 `formal_research_ready=false`，`final_test_released=false`。
+
+2026-10-22（根因执行）：对照 §4.2 仍未过关的原因见 `docs/WEEK2_ROOT_CAUSE.md`。
+已执行：G3 十股总市值 10/10；G5 development 日线 2018–2021 共 80/80；G4
+lookforward=40d（000002/000333 跳变均匹配）；G2 沪市终止表去重；G6 腾讯价
+备选审计（东财仍失败、禁静默拼源）。**右列正式阻断仍在**（尤其 G1）。
+测试 53 OK；`formal_research_ready=false`。
+
+2026-10-22：用户授权合并 PR #4 → `918613b`。本分支继续推进 §4.2：
+G4 书面确认并落地「人民币普通股」优先匹配；000001 2016–2017 分红窗 2 笔
+除权观察；G5 development 日历 + 2018 十股日线 20/20；G6 东财重试部分成功
+未静默拼源；G1/G2/G3 再探查仍阻断。测试 51 OK；`formal_research_ready=false`。
 
 2026-10-21：推进 G4/G1/G5 证据层并更新仓库。G4：
 `reports/P06-share-jump-diffs/`（000002 字段语义近邻、000333 窗口外日期近邻，
@@ -48,9 +65,9 @@ OK 见 PR #7 / docs/WEEK1_REVIEW.md。
 000333 仍有未匹配跳变，独立公司行动/后复权核验未完成。formal_research_ready
 仍为 false。
 
-下一段：另寻交易所公告库等带日期沪市 ST 源；对 000002/000333 未匹配股本
-跳变逐条写差异；按时期分段小批取日历与日线并回填矩阵。门槛解决前不扩大
-正式研究、不声称全市场覆盖。
+下一段：沪市带生效区间 ST 源（或确认缩小深市）；000333 日期窗论证；
+development 2019–2021 日线小批；东财失败继续重试/备选重审计。门槛解决前
+不扩大正式研究、不声称全市场覆盖。
 
 每段同步流程：先更新远程并读适用规则 → 在任务分支实施 → 运行正常
 与边界检查 → 更新本文件与审计 → 提交并推送 → 核对远程提交回执 → 记录

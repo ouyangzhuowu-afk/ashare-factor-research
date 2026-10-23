@@ -1,0 +1,99 @@
+{
+  "snapshot_id": "W2-20261022T191640Z-cninfo-shares",
+  "endpoint": "stock_share_change_cninfo",
+  "start_date": "19900101",
+  "end_date": "20260131",
+  "passed": 10,
+  "records": [
+    {
+      "stock_id": "000001",
+      "status": "passed_checks",
+      "rows": 100,
+      "date_min": "1991-04-03",
+      "date_max": "2025-12-31",
+      "raw_sha256": "f2d437af9c20ae74f4ee3047cd1c2f89e1831c9e041be1ba3e25fdec964805ff",
+      "path": "data/raw/W2-20261022T191640Z-cninfo-shares/share_000001_stock_share_change_cninfo.csv"
+    },
+    {
+      "stock_id": "000002",
+      "status": "passed_checks",
+      "rows": 109,
+      "date_min": "1991-01-29",
+      "date_max": "2025-12-31",
+      "raw_sha256": "cfce3a2dc306b17b5545cd245040ed6a01e6685b38aa0d5422b2a966b6f72170",
+      "path": "data/raw/W2-20261022T191640Z-cninfo-shares/share_000002_stock_share_change_cninfo.csv"
+    },
+    {
+      "stock_id": "000063",
+      "status": "passed_checks",
+      "rows": 121,
+      "date_min": "1995-12-31",
+      "date_max": "2025-12-31",
+      "raw_sha256": "88e93d74e1841571d79ca8df89e8cbe9a0aeedc638f08cad5437e1c3f03bb161",
+      "path": "data/raw/W2-20261022T191640Z-cninfo-shares/share_000063_stock_share_change_cninfo.csv"
+    },
+    {
+      "stock_id": "000333",
+      "status": "passed_checks",
+      "rows": 109,
+      "date_min": "2013-09-18",
+      "date_max": "2025-12-31",
+      "raw_sha256": "0e8437fdc5c507489ccff93ee5c313a762aed31777b3e8f5af350b291179919e",
+      "path": "data/raw/W2-20261022T191640Z-cninfo-shares/share_000333_stock_share_change_cninfo.csv"
+    },
+    {
+      "stock_id": "600000",
+      "status": "passed_checks",
+      "rows": 106,
+      "date_min": "1997-12-31",
+      "date_max": "2025-12-31",
+      "raw_sha256": "582899da07c77f0ea1513c232260581d0afc1fbb408059571635cfb4c93d159b",
+      "path": "data/raw/W2-20261022T191640Z-cninfo-shares/share_600000_stock_share_change_cninfo.csv"
+    },
+    {
+      "stock_id": "600030",
+      "status": "passed_checks",
+      "rows": 66,
+      "date_min": "2002-12-31",
+      "date_max": "2025-12-31",
+      "raw_sha256": "083fadfa1520442b32247d4e4350f8d2d95bfe436903dc378882324fc247a51b",
+      "path": "data/raw/W2-20261022T191640Z-cninfo-shares/share_600030_stock_share_change_cninfo.csv"
+    },
+    {
+      "stock_id": "600036",
+      "status": "passed_checks",
+      "rows": 74,
+      "date_min": "2002-04-09",
+      "date_max": "2025-12-31",
+      "raw_sha256": "ea0fac35b7b9f2c55b8379840505ddc78dc99e824c40f15c73aac883b2c0183e",
+      "path": "data/raw/W2-20261022T191640Z-cninfo-shares/share_600036_stock_share_change_cninfo.csv"
+    },
+    {
+      "stock_id": "600519",
+      "status": "passed_checks",
+      "rows": 66,
+      "date_min": "2000-12-31",
+      "date_max": "2025-12-31",
+      "raw_sha256": "4c30ce0241012d5b0f87522b7f534aba3b2a589d66c00bcb3ce356e0ba96641a",
+      "path": "data/raw/W2-20261022T191640Z-cninfo-shares/share_600519_stock_share_change_cninfo.csv"
+    },
+    {
+      "stock_id": "601318",
+      "status": "passed_checks",
+      "rows": 51,
+      "date_min": "2006-12-31",
+      "date_max": "2025-12-31",
+      "raw_sha256": "706041beaeed06efbc0fefc5fd10a5bd0dcf5ffc2d3ff1c11aee838fec76589e",
+      "path": "data/raw/W2-20261022T191640Z-cninfo-shares/share_601318_stock_share_change_cninfo.csv"
+    },
+    {
+      "stock_id": "603777",
+      "status": "passed_checks",
+      "rows": 39,
+      "date_min": "2016-10-12",
+      "date_max": "2025-12-31",
+      "raw_sha256": "08069378696e5409ee0295db776ddae6b6b573ebc79eaa6161426a8c1228c3eb",
+      "path": "data/raw/W2-20261022T191640Z-cninfo-shares/share_603777_stock_share_change_cninfo.csv"
+    }
+  ]
+}

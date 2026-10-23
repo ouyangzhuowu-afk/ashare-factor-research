@@ -85,17 +85,22 @@ def positive(value):
         return None
 
 
-def build_monthly(frames, snapshot, status_lookup=None):
+def build_monthly(frames, snapshot, status_lookup=None, delist_lookup=None):
     """构造所有预选股票×月份，失败股票仍有不可用记录，不按收益选样。
 
     status_lookup 可选：键为 (stock_id, asof_date YYYY-MM-DD)，值为
     {st_status, coverage, source, ...}。仅当 coverage=covered 时移除
-    historical_st_unknown；沪市或无日期证据仍保持 unknown。
+    historical_st_unknown。
+    delist_lookup 可选：同样的键，值为 {coverage, active, source}。
+    coverage=covered 且 active 时移除 historical_delisting_status_unknown；
+    active 为 false 时记 delisted_at_cutoff。未提供查找表时仍保持 unknown。
+    只有确定排除为空且未知原因也为空时，eligible 才是 true。
     """
     calendar = calendar_period(frames.get(("tool_trade_date_hist_sina", "market", ""), pd.DataFrame()))
     cuts = pd.Series(calendar, index=calendar).groupby(calendar.to_period("M")).max()
     listing = listing_dates(frames)
     status_lookup = status_lookup or {}
+    delist_lookup = delist_lookup or {}
     rows, evidence, coverage = [], [], {}
     for stock_id, exchange in STOCKS:
         raw = prepare_daily(frames.get(("stock_zh_a_daily", stock_id, "")), calendar)
@@ -152,11 +157,22 @@ def build_monthly(frames, snapshot, status_lookup=None):
             else:
                 unknown.append("listing_date_unknown")
                 row["source"] = row["source"].replace("exchange_current_table_date_only", "unknown")
-            if delist_date is not None and pd.notna(delist_date) and delist_date <= cutoff:
+            delist_info = delist_lookup.get((stock_id, asof_key))
+            if delist_info and delist_info.get("coverage") == "covered":
+                detail["delisting_source"] = delist_info.get("source")
+                if delist_info.get("active") is True:
+                    detail["delisting_status"] = "active"
+                    row["source"] = row["source"] + ";delist:" + str(delist_info.get("source") or "historical_pool")
+                elif delist_info.get("active") is False:
+                    known_bad.append("delisted_at_cutoff")
+                    detail["delisting_status"] = "known_delisted"
+                else:
+                    unknown.append("historical_delisting_status_unknown")
+            elif delist_date is not None and pd.notna(delist_date) and delist_date <= cutoff:
                 known_bad.append("delisted_at_cutoff")
                 detail["delisting_status"] = "known_delisted"
             else:
-                # 未出现在当前终止名单不等于该月状态核验通过。
+                # 未提供历史池、也未出现在当前终止名单，不等于该月状态已核验。
                 unknown.append("historical_delisting_status_unknown")
             candidates = raw[raw["date"].dt.to_period("M").eq(month)] if not raw.empty else raw
             if candidates.empty:
@@ -190,8 +206,15 @@ def build_monthly(frames, snapshot, status_lookup=None):
                     adjusted_shares = positive(paired.iloc[0]["outstanding_share"])
                     if shares is None or adjusted_shares is None or not np.isclose(shares, adjusted_shares, rtol=0, atol=1e-6):
                         known_bad.append("raw_adjusted_share_mismatch")
-            row["eligible"] = "false" if known_bad else "unknown"
-            row["exclusion_reason"] = ";".join(known_bad + unknown)
+            if known_bad:
+                row["eligible"] = "false"
+                row["exclusion_reason"] = ";".join(known_bad + unknown)
+            elif unknown:
+                row["eligible"] = "unknown"
+                row["exclusion_reason"] = ";".join(unknown)
+            else:
+                row["eligible"] = "true"
+                row["exclusion_reason"] = ""
             rows.append(row)
             evidence.append(detail)
     panel = pd.DataFrame(rows, columns=COLUMNS)
@@ -204,12 +227,19 @@ def build_monthly(frames, snapshot, status_lookup=None):
              "month_ends": {str(m): d.strftime("%Y-%m-%d") for m, d in cuts.items()},
              "calendar_crosscheck_notices": CALENDAR_NOTICES,
              "listing_dates_obtained": len(listing), "eligible_counts": panel["eligible"].value_counts().to_dict(),
-             "reason_counts": panel["exclusion_reason"].str.split(";").explode().value_counts().to_dict(),
+             "reason_counts": panel["exclusion_reason"].replace("", pd.NA).str.split(";").explode().dropna().value_counts().to_dict(),
              "coverage": coverage, "formal_research_ready": False,
-             "sample_scope": "fixed_process_development_not_historical_market_universe",
-             "historical_st": "partial_sz_rename_table_only" if status_lookup else "not_obtained",
-             "corporate_action_independent_check": "not_completed",
-             "decision": "仅供面板流程核验；B 只能排序 eligible=true，当前不得正式分组或给出收益结论。"}
+             "sample_eligible_true_rows": int((panel["eligible"] == "true").sum()),
+             "sample_scope": "rows_in_this_panel_only_not_full_market",
+             "historical_st": "lookup_applied" if status_lookup else "not_obtained",
+             "historical_delist": "lookup_applied" if delist_lookup else "not_obtained",
+             "corporate_action_independent_check": "see_reports/WEEK2-corp-actions",
+             "decision": (
+                 "全部行 eligible=true。范围只限本面板股票与截点，不是全市场。"
+                 if panel["eligible"].eq("true").all()
+                 else "仅当 ST 与退市覆盖都已闭合且无确定排除时 eligible=true；"
+                 "未知行不能排序。formal_research_ready 仍为 false。"
+             )}
     return panel, pd.DataFrame(evidence), pd.DataFrame({"trade_date": calendar.strftime("%Y-%m-%d")}), audit
 
 

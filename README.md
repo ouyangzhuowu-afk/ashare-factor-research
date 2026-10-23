@@ -1,9 +1,9 @@
 # A股市值效应实证研究
 
 第一周：A 数据试取与流程面板、B 离线教学回测均已合入 main；A 已给出复盘 OK
-（见 docs/WEEK1_REVIEW.md）。第二周起推进历史状态/公司行动核验（P06）与
-2018–2025 覆盖审计计划。真实面板仍多为 eligible=unknown，正式研究门槛未通过。
-没有真实市场回测结论。
+（见 docs/WEEK1_REVIEW.md）。十股样本的 §4.2 六项已过关：试点面板 40 行
+`eligible=true`，2018–2025 与 2026-01 日线已审计。全市场研究不放行，
+`final_test_released` 仍是 false。没有全市场回测结论。
 
 目标共享仓库是 https://github.com/ouyangzhuowu-afk/Quant 。
 共同约定见根目录 [AGENTS.md](AGENTS.md)；A/B 角色补充见

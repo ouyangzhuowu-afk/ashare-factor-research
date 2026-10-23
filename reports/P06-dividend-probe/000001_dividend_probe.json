@@ -1,0 +1,58 @@
+{
+  "stock_id": "000001",
+  "window": {
+    "start": "20160101",
+    "end": "20171231"
+  },
+  "dividend_rows_total": 38,
+  "dividends_in_window": 2,
+  "dividend_sample": [
+    {
+      "公告日期": "2017-07-17",
+      "送股": "0.0",
+      "转增": "0",
+      "派息": "1.58",
+      "进度": "实施",
+      "除权除息日": "2017-07-21",
+      "股权登记日": "2017-07-20",
+      "红股上市日": "NaT"
+    },
+    {
+      "公告日期": "2016-06-08",
+      "送股": "0.0",
+      "转增": "2",
+      "派息": "1.53",
+      "进度": "实施",
+      "除权除息日": "2016-06-16",
+      "股权登记日": "2016-06-15",
+      "红股上市日": "NaT"
+    }
+  ],
+  "status": "observed",
+  "ex_date_observations": [
+    {
+      "ex_date": "2017-07-21",
+      "matched_trade_date": "2017-07-21",
+      "cash_dividend": 1.58,
+      "stock_dividend": 0.0,
+      "capitalization": 0.0,
+      "raw_return": -0.007292616226071136,
+      "hfq_return": 0.007209071080318097,
+      "status": "observed",
+      "note": "observation_only_not_full_total_return_proof"
+    },
+    {
+      "ex_date": "2016-06-16",
+      "matched_trade_date": "2016-06-16",
+      "cash_dividend": 1.53,
+      "stock_dividend": 0.0,
+      "capitalization": 2.0,
+      "raw_return": -0.1791187739463601,
+      "hfq_return": -0.0002975885069266271,
+      "status": "observed",
+      "note": "observation_only_not_full_total_return_proof"
+    }
+  ],
+  "independent_corp_action_verified": false,
+  "note": "observation_only_not_formal_total_return_proof"
+}

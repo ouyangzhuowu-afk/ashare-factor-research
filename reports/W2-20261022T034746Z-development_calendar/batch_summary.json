@@ -1,0 +1,27 @@
+{
+  "snapshot_id": "W2-20261022T034746Z-development_calendar",
+  "batch_id": "development_calendar",
+  "requested_at": "2026-10-22T03:47:48.036228+00:00",
+  "requests": 1,
+  "passed_checks": 1,
+  "failed": 0,
+  "audit_failed": 0,
+  "formal_research_ready": false,
+  "notes": [
+    "segmented_small_batch_not_full_market",
+    "does_not_release_final_test",
+    "eastmoney_not_used_in_this_batch"
+  ],
+  "records": [
+    {
+      "endpoint": "tool_trade_date_hist_sina",
+      "path": "data/raw/W2-20261022T034746Z-development_calendar/00_market_tool_trade_date_hist_sina.csv",
+      "rows": 8797,
+      "raw_sha256": "1d5ff82a6718fc4e19b95c98456813043b30aeaa1b452d591376b1d427c2b60d",
+      "date_min": "1990-12-19",
+      "date_max": "2026-12-31",
+      "issues": [],
+      "status": "passed_checks"
+    }
+  ]
+}

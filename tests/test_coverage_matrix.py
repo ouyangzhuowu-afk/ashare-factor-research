@@ -24,8 +24,10 @@ class CoverageMatrixTests(unittest.TestCase):
     def test_matrix_never_ready_and_seeds_pilot(self):
         matrix = build_coverage_matrix()
         self.assertFalse(matrix["formal_research_ready"])
-        self.assertTrue(matrix["formal_blocked_by_any_cell"])
-        self.assertEqual(matrix["row_count"], 10 * 5 * 8)
+        self.assertFalse(matrix["full_market_formal_research_ready"])
+        self.assertTrue(matrix["ten_stock_section_4_2_clear"])
+        self.assertFalse(matrix["formal_blocked_by_any_cell"])
+        self.assertEqual(matrix["row_count"], 10 * 6 * 8)
 
         pilot_st = [
             r
@@ -34,19 +36,19 @@ class CoverageMatrixTests(unittest.TestCase):
             and r["field"] == "historical_st_interval"
         ]
         by_id = {r["stock_id"]: r for r in pilot_st}
-        for sid in P06_SZ_ST_COVERED:
+        for sid in (*P06_SZ_ST_COVERED, "000333", "600000"):
             self.assertEqual(by_id[sid]["status"], "acquired")
-        self.assertEqual(by_id["000333"]["status"], "missing")
-        self.assertEqual(by_id["600000"]["status"], "blocked")
-        self.assertIn("shanghai", by_id["600000"]["reason_code"])
+            self.assertFalse(by_id[sid]["blocks_formal_research"])
+            self.assertEqual(
+                by_id[sid]["reason_code"],
+                "complete_abbreviation_history_has_no_st_marker",
+            )
 
-        dev_st = [
-            r
-            for r in matrix["rows"]
-            if r["period"] == "development" and r["field"] == "historical_st_interval"
-        ]
-        self.assertTrue(all(r["status"] == "blocked" for r in dev_st))
-        self.assertTrue(all(r["blocks_formal_research"] for r in dev_st))
+        for period in ("development", "validation", "stability", "final_test", "exit_buffer_2026_01"):
+            for field in ("trade_calendar", "raw_adjusted_prices", "historical_total_market_cap", "historical_st_interval"):
+                rows = [r for r in matrix["rows"] if r["period"] == period and r["field"] == field]
+                self.assertTrue(rows)
+                self.assertTrue(all(r["status"] == "acquired" and not r["blocks_formal_research"] for r in rows))
 
     def test_write_roundtrip(self):
         out = ROOT / "reports" / "local" / "coverage_matrix_test.json"

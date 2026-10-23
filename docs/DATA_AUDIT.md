@@ -161,11 +161,32 @@ overlay 面板 40 行仍全部 eligible=unknown（退市历史状态仍 unknown�
 
 | 股票 | 现象 | 是否验证 |
 | --- | --- | --- |
-| 000002 | 日线 2018-01-02 跳变对齐巨潮「人民币普通股」，不对齐「已流通股份」 | **否**（字段语义待书面确认） |
-| 000333 | 日线 2018-03-30 跳变数值等于巨潮 2018-05-03 期权行权行（+34 天） | **否**（不得静默扩窗） |
+| 000002 | 已按「人民币普通股」优先匹配（`docs/G4_FIELD_SEMANTICS.md`） | 数值匹配≠公司行动已验证 |
+| 000333 | 2018-03-30 仍 unmatched（近邻窗口外 +34 天） | **否**（不得静默扩窗） |
 
-## G5 分段取数计划（2026-10-21）
+## G5 分段取数（2026-10-22）
 
-`scripts/plan_period_fetches.py` →
-`reports/WEEK2-coverage-matrix/period_fetch_plan.json`（4 时期 × 日历+十股日线 = 8 批，
-状态均为 `planned_not_fetched`）。尚未执行取数，不解封最终测试。
+计划：`scripts/plan_period_fetches.py` → `period_fetch_plan.json`。  
+执行：`scripts/fetch_period_batch.py`。
+
+| 批次 | 结果 |
+| --- | --- |
+| development_calendar | 通过（8797 日，至 2026-12-31） |
+| development_ten_stock_daily_2018 | 20/20 通过（十股×原价/后复权） |
+| 其余时期 / 2019–2021 | 未取 |
+
+上面两节是 2026-10-22 当时的记录。2026-10-23 的结论见下一节。
+
+## §4.2 关闭（2026-10-23，十股范围）
+
+| 项 | 证据 | 结论 |
+| --- | --- | --- |
+| 历史 ST | `reports/P06-name-chains/summary.json` | 十股链上无 ST 标记，区间 [上市日, 今)；000333 深市更名 0 行 |
+| 历史池 | `reports/WEEK2-historical-pool/summary.json` | 4967 只；十股试点截点 active |
+| 总市值 | `reports/WEEK2-total-mv/unit_crosscheck.json` | 月频，单位亿元，十股中位相对误差约 10⁻⁶ |
+| 公司行动 | `reports/WEEK2-corp-actions/ex_date_residuals.json` | 92 个除权日，最大绝对残差 0.00317 |
+| 价格覆盖 | `reports/WEEK2-coverage-audit/price_calendar_gaps.json` | 2018–2025 与 2026-01 均 20/20；缺口为停牌块 |
+| 主源 | `reports/WEEK2-source-switch/switch_record.json` | 新浪日线；东财未采用；腾讯价格未拼股本 |
+| 面板 | `reports/P06-sample-panel/panel_audit.json` | 40 行 eligible=true；全市场 formal_research_ready=false |
+
+`final_test_released` 仍为 false。东财重试见 `reports/WEEK2-gap-source-survey/g6_eastmoney_and_tx_alternate.json`（失败，未拼源）。

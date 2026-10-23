@@ -1,0 +1,15 @@
+{
+  "switched_on": "2026-10-23",
+  "primary_price_and_shares": "AKShare:stock_zh_a_daily",
+  "primary_vendor": "Sina",
+  "used_by": [
+    "scripts/collect_panel_data.py",
+    "scripts/fetch_period_batch.py",
+    "scripts/build_panel.py"
+  ],
+  "eastmoney_stock_zh_a_hist": "failed_not_used",
+  "tencent_stock_zh_a_hist_tx": "price_only_alternate_audited",
+  "tencent_shares_spliced_from_sina": false,
+  "silent_merge": false,
+  "evidence": "reports/WEEK2-gap-source-survey/g6_eastmoney_and_tx_alternate.json"
+}

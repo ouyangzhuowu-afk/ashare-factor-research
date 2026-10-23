@@ -1,0 +1,65 @@
+{
+  "probe": "G6_eastmoney_retry",
+  "results": [
+    {
+      "endpoint": "stock_zh_a_hist",
+      "stock_id": "000001",
+      "adjust": "",
+      "status": "failed",
+      "error": "('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
+    },
+    {
+      "endpoint": "stock_zh_a_hist",
+      "stock_id": "000001",
+      "adjust": "hfq",
+      "status": "returned",
+      "rows": 80,
+      "columns": [
+        "日期",
+        "股票代码",
+        "开盘",
+        "收盘",
+        "最高",
+        "最低",
+        "成交量",
+        "成交额",
+        "振幅",
+        "涨跌幅",
+        "涨跌额",
+        "换手率"
+      ],
+      "has_market_cap_col": false
+    },
+    {
+      "endpoint": "stock_zh_a_hist",
+      "stock_id": "000002",
+      "adjust": "",
+      "status": "returned",
+      "rows": 80,
+      "columns": [
+        "日期",
+        "股票代码",
+        "开盘",
+        "收盘",
+        "最高",
+        "最低",
+        "成交量",
+        "成交额",
+        "振幅",
+        "涨跌幅",
+        "涨跌额",
+        "换手率"
+      ],
+      "has_market_cap_col": false
+    },
+    {
+      "endpoint": "stock_zh_a_hist",
+      "stock_id": "603777",
+      "adjust": "",
+      "status": "failed",
+      "error": "('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
+    }
+  ],
+  "decision": "failures_keep_logs_no_silent_merge_with_sina",
+  "alternate_used": false
+}
