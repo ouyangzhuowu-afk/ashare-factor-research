@@ -4,6 +4,7 @@
 （见 docs/WEEK1_REVIEW.md）。十股样本的 §4.2 六项已过关：试点面板 40 行
 `eligible=true`，2018–2025 与 2026-01 日线已审计。全市场研究不放行，
 `final_test_released` 仍是 false。没有全市场回测结论。
+A/B 现在谁该做什么，看 docs/COLLAB_BOARD.md。
 
 目标共享仓库是 https://github.com/ouyangzhuowu-afk/Quant 。
 共同约定见根目录 [AGENTS.md](AGENTS.md)；A/B 角色补充见

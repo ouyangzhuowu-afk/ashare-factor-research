@@ -16,9 +16,15 @@
 | P05 参考证据与面板 | 十股四月、40 行；全 unknown | 已合并 PR #3 | reports/P05_DELIVERY.md |
 | 第一周复盘 | 四项 OK 已齐 | 已合并 PR #7 | docs/WEEK1_REVIEW.md |
 | P06 历史状态与公司行动 | 深市 3 股 ST 可覆盖；沪市/退市/复权仍缺口 | **已合并 PR #4** | reports/P06_DELIVERY.md、reports/P06-20261019T061500Z-status |
-| 第二周覆盖审计 | 十股 2018–2025 与 2026-01 日线已取；矩阵已回填 | PR 本分支 | docs/WEEK2_COVERAGE_PLAN.md、reports/WEEK2-coverage-matrix/、reports/W2-* |
-| 4.2 缺口跟踪 | 六项在十股范围内已过关 | PR 本分支 | docs/WEEK2_GAP_TRACKER.md、docs/WEEK1_REVIEW.md §4.2 |
-| 正式研究 | 十股试点面板可排序；全市场未开始 | 未放行 | `formal_research_ready=false`；`final_test_released=false` |
+| 第二周覆盖审计 | 十股 2018–2025 与 2026-01 日线已取；矩阵已回填 | 已合并 PR #8 | docs/WEEK2_COVERAGE_PLAN.md、reports/WEEK2-coverage-matrix/ |
+| 4.2 缺口跟踪 | 六项在十股范围内已过关 | 已合并 PR #8 | docs/WEEK1_REVIEW.md §4.2 |
+| 协作板 | A 单独做数据与 score；两个闸门等 B | 本分支 | docs/COLLAB_BOARD.md |
+| 十股因子面板 | 四个 score，不汇总收益 | 本分支 | docs/FACTOR_PANEL.md、reports/W2-factor-panel/ |
+| 正式研究 | 十股可排序；全市场与 2025 评价未放行 | 未放行 | `formal_research_ready=false`；`final_test_released=false` |
+
+2026-10-23（Asia/Shanghai，续）：用户接受十股范围，PR #8 已合并为 `376f5b9`。
+协作改成一块板 `docs/COLLAB_BOARD.md`：A 继续做数据和 score，B 只在市值口径和 2025 解封两道闸门上需要确认。
+十股因子面板只含四个 score 和下月后复权价，摘要不汇总收益。
 
 2026-10-23（Asia/Shanghai）：§4.2 六项按预选十股关闭。简称链十股均为 normal，
 区间从上市日起；000333 深市更名 0 行。历史池 4967 只，十股试点截点均在池内。

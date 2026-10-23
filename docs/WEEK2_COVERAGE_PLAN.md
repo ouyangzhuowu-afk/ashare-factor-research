@@ -1,5 +1,7 @@
 # 第二周：2018–2025 覆盖审计计划（A）
 
+2026-10-23 起，执行状态以 `docs/COLLAB_BOARD.md` 为准。下文是 2026-10-20 的计划原文。
+
 日期：2026-10-20。依据：`docs/WEEK1_REVIEW.md` 第 4.4 节、`docs/RESEARCH_TIME_SPLIT.md`。  
 缺口逐项跟踪见 `docs/WEEK2_GAP_TRACKER.md`（对应 §4.2 的 G1–G6）。  
 **不全市场下载**；先固定十股（及后续经双方确认的小扩样），不因扩期放宽门槛。

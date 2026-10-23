@@ -1,0 +1,81 @@
+{
+  "universe": "p05_ten_stocks",
+  "rows": 970,
+  "eligible_counts": {
+    "true": 965,
+    "false": 5
+  },
+  "by_research_return_phase": {
+    "development": {
+      "rows": 480,
+      "eligible_true": 475,
+      "eligible_false": 5,
+      "eligible_unknown": 0,
+      "reversal_present": 472,
+      "momentum_present": 413,
+      "low_vol_present": 469,
+      "size_present": 475,
+      "next_label_missing": 5
+    },
+    "exit_buffer": {
+      "rows": 10,
+      "eligible_true": 10,
+      "eligible_false": 0,
+      "eligible_unknown": 0,
+      "reversal_present": 10,
+      "momentum_present": 10,
+      "low_vol_present": 10,
+      "size_present": 10,
+      "next_label_missing": 0
+    },
+    "final_test": {
+      "rows": 120,
+      "eligible_true": 120,
+      "eligible_false": 0,
+      "eligible_unknown": 0,
+      "reversal_present": 120,
+      "momentum_present": 120,
+      "low_vol_present": 120,
+      "size_present": 120,
+      "next_label_missing": 0
+    },
+    "stability": {
+      "rows": 240,
+      "eligible_true": 240,
+      "eligible_false": 0,
+      "eligible_unknown": 0,
+      "reversal_present": 240,
+      "momentum_present": 240,
+      "low_vol_present": 240,
+      "size_present": 240,
+      "next_label_missing": 0
+    },
+    "validation": {
+      "rows": 120,
+      "eligible_true": 120,
+      "eligible_false": 0,
+      "eligible_unknown": 0,
+      "reversal_present": 119,
+      "momentum_present": 119,
+      "low_vol_present": 118,
+      "size_present": 120,
+      "next_label_missing": 0
+    }
+  },
+  "formulas": {
+    "reversal_20": "-(hfq_t / hfq_t_minus_20 - 1)",
+    "momentum_120_20": "hfq_t_minus_20 / hfq_t_minus_120 - 1",
+    "low_vol_20": "-std(20 complete hfq daily returns, ddof=1)",
+    "size_score_float": "-ln(raw_close * outstanding_share)"
+  },
+  "cap_type_for_size_score": "float",
+  "size_cap_pending_b_confirm": true,
+  "total_mv_column": "informational_yi_cny_not_used_in_size_score",
+  "returns_not_summarized": true,
+  "final_test_performance_not_read": true,
+  "formal_research_ready": false,
+  "full_market": false,
+  "note": "下月后复权价只作为 B 的标签输入。本摘要没有分组收益、IC 或 2025 业绩。",
+  "momentum_history": "2017-12至2018-05凑不满120个交易日的本地后复权价，动量记缺失；其后的缺失来自停牌，不填0",
+  "ineligible_month_ends": "月末交易日停牌则eligible=false，不是下载失败"
+}
