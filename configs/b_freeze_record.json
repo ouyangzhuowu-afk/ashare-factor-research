@@ -1,0 +1,46 @@
+{
+  "record_version": "1",
+  "recorded_on": "2026-10-24",
+  "status": "draft_pending_peer_validation",
+  "final_test_release_requested": false,
+  "specification": {
+    "factors": {
+      "reversal_20": "-(P_t/P_t_minus_20-1)",
+      "momentum_120_20": "P_t_minus_20/P_t_minus_120-1",
+      "low_vol_20": "-std(20 complete daily returns,ddof=1)",
+      "size_score_float": "-ln(same_day_raw_close*historical_float_shares_in_yuan)"
+    },
+    "universe": {
+      "name": "p05_preselected_ten_stocks",
+      "stock_ids": ["000001", "000002", "000063", "000333", "600000", "600030", "600036", "600519", "601318", "603777"],
+      "eligible": "literal_true_only_at_signal",
+      "factor_missing": "exclude_only_from_that_factor_before_selection_and_report_counts",
+      "held_return_missing": "stop_affected_performance_output_never_zero_or_renormalize",
+      "survivorship_bias_disclosed": true,
+      "historical_full_universe_expansion": false
+    },
+    "costs": {
+      "one_way_comprehensive_bps": [0, 10, 30],
+      "charge": "absolute_actual_buy_plus_sell_notional",
+      "initial_purchase_cost": true,
+      "cash_borrowing": false,
+      "round_lot_and_real_tax_model": false,
+      "teaching_ledger": "fractional_shares_with_explicit_tradability"
+    },
+    "grouping": "score_ascending_ties_stock_id_Q5_high_Q5_minus_Q1",
+    "research_interval": "signal_month_end_to_next_month_end",
+    "execution_interval": "next_month_first_trading_close_to_following_month_first_trading_close",
+    "model_selection": "no_machine_learning_in_current_delivery",
+    "period_config": "configs/research_periods.json"
+  },
+  "specification_sha256": null,
+  "code_commit": null,
+  "data_snapshot": null,
+  "frozen_at": null,
+  "approvals": {"A": false, "B": false},
+  "exposure": {
+    "A": {"seen_performance": null, "used_for_selection": null, "recorded_at": null, "statement": "Await A personal confirmation"},
+    "B": {"seen_performance": false, "used_for_selection": false, "recorded_at": "2026-10-24", "statement": "User confirmed no project real-2025 performance seen; simulated charts and coverage statistics excluded"}
+  },
+  "remaining_before_freeze": ["A_confirm_exposure_and_size_basis", "peer_validate_reader_and_ledger", "pin_final_code_commit_and_input_snapshot", "calculate_specification_sha256", "A_and_B_explicit_release_approval"]
+}
