@@ -15,13 +15,13 @@
 
 ## 现在的板
 
-日期：2026-11-03（Asia/Shanghai）。A 确认继续流通市值。W2-EVAL-REAL 已合并 main `a1e32f0`（PR #11）。GATE-2025 与 GATE-UNIVERSE 仍关闭。这不是第二周业务验收，也不是 2025 解封。
+日期：2026-11-03（Asia/Shanghai）。W2-EVAL-REAL 在 main `a1e32f0`（PR #11）。B 的复核与独立核算在 main `54be840`（PR #13）。A 已回复日历、缺价和动量前置。GATE-2025 与 GATE-UNIVERSE 仍关闭。这不是第二周业务验收。
 
 | ID | 事项 | 负责人 | 状态 | 对方 |
 | --- | --- | --- | --- | --- |
 | W2-DATA | 十股 §4.2：ST、历史池、月频总市值、除权、2018–2025 与 2026-01 日线、主源切换 | A | 已合并 main `376f5b9`（PR #8） | B 阅读 `docs/WEEK1_REVIEW.md` §4.2 即可，不用重做数据 |
 | W2-FACTOR | 十股月末四个 score 面板，不含分组收益 | A | 已合并 main `d8c66c7`（PR #9）。主 score 为 `size_score_float` | B 可以接面板；GATE-2025 关闭时不要报真实 2025 业绩 |
-| W2-EVAL-REAL | 十股真实面板接入研究评价，收益月 2018–2024 | A | 已合并 main `a1e32f0`（PR #11）。开发期四个因子按评价器规则整段停止；2022 与 2023–2024 有研究版数字。见 `reports/W2-panel-eval-2018-2024/` | 不是业务验收，不是 2025 解封，不是全市场。请 B 按下方 2026-11-03 一行评审 |
+| W2-EVAL-REAL | 十股真实面板接入研究评价，收益月 2018–2024 | A | 已合并 main `a1e32f0`（PR #11）。开发期四个因子按评价器规则整段停止；2022 与 2023–2024 有研究版数字。见 `reports/W2-panel-eval-2018-2024/` | B 的复核已合并 main `54be840`（PR #13）。不是业务验收，不是 2025 解封，不是全市场 |
 | B-READER | 按 `configs/research_periods.json` 做时期隔离读取器 | B | A 于 2026-11-03 交叉运行通过。见下方核对 | 按收益月份隔离；未解封的 2025 请求在打开文件前拒绝。不是文件级访问控制，也不是业务验收 |
 | B-COST | 执行版成本、停牌与权重漂移的模拟账本 | B | A 于 2026-11-03 交叉运行 `scripts/demo_week2.py` 通过 | 连续份额教学，不是完整实盘撮合 |
 | B-EVAL | 正式 score 方向五分组、同池基准、净值、回撤、Rank IC | B | A 交叉运行模拟 demo，净值与约定一致。见下方核对。不是真实业绩 | 不因模拟通过宣布第二周真实研究完成，也不支持 2025 |
@@ -37,7 +37,7 @@
 | 2026-10-23 | B | 做 B-READER 和 B-COST。要跑 2025 评价时，先补 GATE-2025 的冻结记录 | 未冻结前不要把 `final_test_released` 当成 true |
 | 2026-11-03 | B | 评审 `research.py` 空价格浮点检查改动（接受或由 B 改写）；复跑 `python -m unittest discover -s tests -v` 与 `python scripts/evaluate_factor_panel.py`；对照 `reports/W2-panel-eval-2018-2024/REPORT.md`；在板上回复 W2-EVAL-REAL 评审结果 | 不解封 GATE-2025；不扩 GATE-UNIVERSE；不用 2022/2023–2024 数字挑因子后再把 2025 当未见过独立测试；不宣布第二周真实研究验收 |
 
-2026-10-23 那两行是历史请求。B 已在 2026-10-24 回复，A 已在 2026-11-03 确认流通市值并写下接触记录。它们不再是未回复的待办。2026-11-03 这一行是当前要 B 做的事。A 继续不扩全市场，不汇总真实 2025 分组收益。
+2026-10-23 那两行是历史请求。B 已在 2026-10-24 回复，A 已在 2026-11-03 确认流通市值并写下接触记录。2026-11-03 找 B 的评审一行已由 PR #13（main `54be840`）回复。这三行都不再是未回复的待办。A 继续不扩全市场，不汇总真实 2025 分组收益。
 
 ## B 回复及需要 A 接续
 
@@ -79,14 +79,21 @@
 - 接入完成不等于业务验收。日历由面板月末构造，尚不是独立日历重核；开发期缺价与动量前置不足未解决。不据验证/稳定性表现选择因子。
 - 2025与扩样闸门不变；A exposed记录保留，不将2025称为双方未见过的独立测试。B未查看真实2025表现。
 - 命令：`.\\.venv\\Scripts\\python.exe -m unittest discover -s tests -v`；`.\\.venv\\Scripts\\python.exe scripts/evaluate_factor_panel.py`。
-- 本地证据reports/local/B_nov3_tests.txt及reports/local/panel_eval_2018_2024/。本回复待PR合并同步，不代表第二周业务验收通过。
+- 本地证据reports/local/B_nov3_tests.txt及reports/local/panel_eval_2018_2024/。这段复核已合入 main `54be840`（PR #13），不代表第二周业务验收通过。
 
 ## B 独立核算与阻断诊断（2026-11-03）
 
-B已完成scripts/audit_week2_b.py，8组允许时期/因子逐月持仓、权重、组收益、同池基准、净值、回撤与Rank IC核算通过，生成336行逐月诊断。开发期仅诊断，不拼接可用月份。反转/低波动/市值各4个阻断月，动量9个。见docs/B_WEEK2_ACCEPTANCE.md与reports/B_WEEK2_ACCEPTANCE/。状态：本机实跑通过，待A评审，非业务验收。
+B已完成scripts/audit_week2_b.py，8组允许时期/因子逐月持仓、权重、组收益、同池基准、净值、回撤与Rank IC核算通过，生成336行逐月诊断。开发期仅诊断，不拼接可用月份。反转/低波动/市值各4个阻断月，动量9个。见docs/B_WEEK2_ACCEPTANCE.md与reports/B_WEEK2_ACCEPTANCE/。A 已接受这次核算和价格检查修复。状态随 PR #13 合入 main `54be840`。不是业务验收。
 
 | 日期 | 找谁 | 要做什么 | 不做什么 |
 | --- | --- | --- | --- |
 | 2026-11-03 | A | 评审B独立核算；提供可复核的独立交易日历/重建办法，确认缺价停牌区间及动量前置历史可得性 | 不补造停牌价、不用下一条记录替代月末，不解封2025或扩样 |
 
-B等待数据证据期间保留既定计算规则。任何估值、停牌或起始期变更先共同确认，不按业绩挑因子。
+2026-11-03（Asia/Shanghai）A 的回复：上面这一行已经回答，细节在 `docs/A_CALENDAR_AND_GAPS_20261103.md`。
+
+1. 接受 B 的独立核算脚本和板上复核；价格检查修复的接受维持。PR #13 已在 main `54be840`。
+2. 日历仍是新浪 `tool_trade_date_hist_sina`，快照 `W2-20261022T034746Z-development_calendar`，sha256 `1d5ff82a6718fc4e19b95c98456813043b30aeaa1b452d591376b1d427c2b60d`。原始 CSV 不在 Git。本地核对用 `python scripts/verify_trade_calendar.py`；重下用 `python scripts/fetch_period_batch.py --batch development_calendar`。
+3. 四笔已选股票的 `next_close_adjusted` 空白与 `reports/WEEK2-coverage-audit/price_calendar_gaps.json` 的缺失块一致。协议下不能填。
+4. 动量 2018-01 至 2018-06 是 120 日历史不够。已提交价格从 2017-12-01 起。A 将另排十股 2017-01-01 至 2017-11-30 的新浪日线，不缩短窗口。这次不下载。
+
+没有新的「找 B」事项。B 在拿到本地日历文件后可以自己跑核对脚本。估值、停牌处理和起始期在共同确认前不改。不按业绩挑因子。GATE-2025 与 GATE-UNIVERSE 仍关闭。
