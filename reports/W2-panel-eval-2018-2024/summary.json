@@ -1,0 +1,491 @@
+{
+  "source": "REAL",
+  "universe": "p05_ten_stocks",
+  "panel": "reports/W2-factor-panel/factor_panel.csv",
+  "panel_sha256": "70d1ca24920b5fe493001babad0f55b5f509e68ba0eb7a45025b363b1ade1d68",
+  "window_return_months": {
+    "start": "2018-01",
+    "end": "2024-12"
+  },
+  "rows_passed_to_reader": 840,
+  "rows_not_passed_to_reader_by_phase": {
+    "final_test": 120,
+    "exit_buffer": 10
+  },
+  "final_test_released": false,
+  "final_test_requested": false,
+  "final_test_performance_computed": false,
+  "gate_2025": "closed",
+  "gate_universe": "ten_stocks_only",
+  "business_acceptance": false,
+  "research_not_execution": true,
+  "costs_not_applied": true,
+  "sort_field": "score ascending, ties by stock_id",
+  "sort_direction": "Q1 low score, Q5 high score, spread is Q5-Q1 and has no compounded nav",
+  "calendar": {
+    "used": "month_ends_already_stored_on_the_factor_panel",
+    "daily_snapshot": "W2-20261022T034746Z-development_calendar",
+    "daily_file_sha256": "1d5ff82a6718fc4e19b95c98456813043b30aeaa1b452d591376b1d427c2b60d",
+    "daily_file_in_git": false,
+    "limitation": "评价器只核对价格日是否等于传入日历的当月最后一天。完整新浪日线日历不在 Git，这里用面板已写下的月末复核分组，不能重新证明日历没有漏日。"
+  },
+  "phases": {
+    "development": {
+      "reversal_20": {
+        "status": "blocked",
+        "error": "2018-04持仓next_close_adjusted缺失或非正；停止业绩，不删股或填零",
+        "coverage": {
+          "input_rows": 480,
+          "months": 48,
+          "ineligible_rows": 5,
+          "missing_score_rows": 3,
+          "selected_rows": 472,
+          "selected_count_min": 9,
+          "selected_count_max": 10,
+          "blocking_rows": [
+            {
+              "stock_id": "000063",
+              "signal_month": "2018-03",
+              "return_month": "2018-04",
+              "field": "next_close_adjusted",
+              "reason": "selected_price_missing_or_nonpositive"
+            },
+            {
+              "stock_id": "000333",
+              "signal_month": "2018-08",
+              "return_month": "2018-09",
+              "field": "next_close_adjusted",
+              "reason": "selected_price_missing_or_nonpositive"
+            },
+            {
+              "stock_id": "600030",
+              "signal_month": "2018-11",
+              "return_month": "2018-12",
+              "field": "next_close_adjusted",
+              "reason": "selected_price_missing_or_nonpositive"
+            },
+            {
+              "stock_id": "000063",
+              "signal_month": "2021-02",
+              "return_month": "2021-03",
+              "field": "next_close_adjusted",
+              "reason": "selected_price_missing_or_nonpositive"
+            }
+          ]
+        }
+      },
+      "momentum_120_20": {
+        "status": "blocked",
+        "error": "2018-01有效股票0只，少于5只；不能生成完整业绩",
+        "coverage": {
+          "input_rows": 480,
+          "months": 48,
+          "ineligible_rows": 5,
+          "missing_score_rows": 65,
+          "selected_rows": 410,
+          "selected_count_min": 0,
+          "selected_count_max": 10,
+          "blocking_rows": [
+            {
+              "stock_id": "000333",
+              "signal_month": "2018-08",
+              "return_month": "2018-09",
+              "field": "next_close_adjusted",
+              "reason": "selected_price_missing_or_nonpositive"
+            },
+            {
+              "stock_id": "600030",
+              "signal_month": "2018-11",
+              "return_month": "2018-12",
+              "field": "next_close_adjusted",
+              "reason": "selected_price_missing_or_nonpositive"
+            },
+            {
+              "stock_id": "000063",
+              "signal_month": "2021-02",
+              "return_month": "2021-03",
+              "field": "next_close_adjusted",
+              "reason": "selected_price_missing_or_nonpositive"
+            }
+          ]
+        }
+      },
+      "low_vol_20": {
+        "status": "blocked",
+        "error": "2018-04持仓next_close_adjusted缺失或非正；停止业绩，不删股或填零",
+        "coverage": {
+          "input_rows": 480,
+          "months": 48,
+          "ineligible_rows": 5,
+          "missing_score_rows": 6,
+          "selected_rows": 469,
+          "selected_count_min": 9,
+          "selected_count_max": 10,
+          "blocking_rows": [
+            {
+              "stock_id": "000063",
+              "signal_month": "2018-03",
+              "return_month": "2018-04",
+              "field": "next_close_adjusted",
+              "reason": "selected_price_missing_or_nonpositive"
+            },
+            {
+              "stock_id": "000333",
+              "signal_month": "2018-08",
+              "return_month": "2018-09",
+              "field": "next_close_adjusted",
+              "reason": "selected_price_missing_or_nonpositive"
+            },
+            {
+              "stock_id": "600030",
+              "signal_month": "2018-11",
+              "return_month": "2018-12",
+              "field": "next_close_adjusted",
+              "reason": "selected_price_missing_or_nonpositive"
+            },
+            {
+              "stock_id": "000063",
+              "signal_month": "2021-02",
+              "return_month": "2021-03",
+              "field": "next_close_adjusted",
+              "reason": "selected_price_missing_or_nonpositive"
+            }
+          ]
+        }
+      },
+      "size_score_float": {
+        "status": "blocked",
+        "error": "2018-04持仓next_close_adjusted缺失或非正；停止业绩，不删股或填零",
+        "coverage": {
+          "input_rows": 480,
+          "months": 48,
+          "ineligible_rows": 5,
+          "missing_score_rows": 0,
+          "selected_rows": 475,
+          "selected_count_min": 9,
+          "selected_count_max": 10,
+          "blocking_rows": [
+            {
+              "stock_id": "000063",
+              "signal_month": "2018-03",
+              "return_month": "2018-04",
+              "field": "next_close_adjusted",
+              "reason": "selected_price_missing_or_nonpositive"
+            },
+            {
+              "stock_id": "000333",
+              "signal_month": "2018-08",
+              "return_month": "2018-09",
+              "field": "next_close_adjusted",
+              "reason": "selected_price_missing_or_nonpositive"
+            },
+            {
+              "stock_id": "600030",
+              "signal_month": "2018-11",
+              "return_month": "2018-12",
+              "field": "next_close_adjusted",
+              "reason": "selected_price_missing_or_nonpositive"
+            },
+            {
+              "stock_id": "000063",
+              "signal_month": "2021-02",
+              "return_month": "2021-03",
+              "field": "next_close_adjusted",
+              "reason": "selected_price_missing_or_nonpositive"
+            }
+          ]
+        }
+      }
+    },
+    "validation": {
+      "reversal_20": {
+        "coverage": {
+          "input_rows": 120,
+          "months": 12,
+          "ineligible_rows": 0,
+          "missing_score_rows": 1,
+          "selected_rows": 119,
+          "selected_count_min": 9,
+          "selected_count_max": 10,
+          "blocking_rows": []
+        },
+        "status": "completed",
+        "months": 12,
+        "holdings": 119,
+        "terminal_nav": {
+          "BENCHMARK": 0.9237435778536942,
+          "Q1": 0.7483252649504785,
+          "Q2": 0.704511036014534,
+          "Q3": 0.914971348353589,
+          "Q4": 0.9069060580694892,
+          "Q5": 1.4778045062896188
+        },
+        "max_drawdown": {
+          "BENCHMARK": -0.274914877657812,
+          "Q1": -0.39841341622270476,
+          "Q2": -0.39366542438769725,
+          "Q3": -0.3129478286607372,
+          "Q4": -0.312182922982161,
+          "Q5": -0.10098566339079051
+        },
+        "mean_monthly_q5_minus_q1": 0.054542197372117164,
+        "mean_rank_ic": 0.30227272727272725,
+        "rank_ic_missing_months": 0,
+        "exclusion_reasons": {
+          "missing_score": 1
+        }
+      },
+      "momentum_120_20": {
+        "coverage": {
+          "input_rows": 120,
+          "months": 12,
+          "ineligible_rows": 0,
+          "missing_score_rows": 1,
+          "selected_rows": 119,
+          "selected_count_min": 9,
+          "selected_count_max": 10,
+          "blocking_rows": []
+        },
+        "status": "completed",
+        "months": 12,
+        "holdings": 119,
+        "terminal_nav": {
+          "BENCHMARK": 0.9237435778536942,
+          "Q1": 0.8226702863164616,
+          "Q2": 0.8926887154468727,
+          "Q3": 1.0761685902596434,
+          "Q4": 0.7927719750277118,
+          "Q5": 1.0413375943236058
+        },
+        "max_drawdown": {
+          "BENCHMARK": -0.274914877657812,
+          "Q1": -0.353358969168184,
+          "Q2": -0.322169524436024,
+          "Q3": -0.13673553995185628,
+          "Q4": -0.3422612270321779,
+          "Q5": -0.21985341297819205
+        },
+        "mean_monthly_q5_minus_q1": 0.019865020828285198,
+        "mean_rank_ic": 0.018813131313131323,
+        "rank_ic_missing_months": 0,
+        "exclusion_reasons": {
+          "missing_score": 1
+        }
+      },
+      "low_vol_20": {
+        "coverage": {
+          "input_rows": 120,
+          "months": 12,
+          "ineligible_rows": 0,
+          "missing_score_rows": 2,
+          "selected_rows": 118,
+          "selected_count_min": 9,
+          "selected_count_max": 10,
+          "blocking_rows": []
+        },
+        "status": "completed",
+        "months": 12,
+        "holdings": 118,
+        "terminal_nav": {
+          "BENCHMARK": 0.9248517929347767,
+          "Q1": 0.9573539206511423,
+          "Q2": 0.9822043022495365,
+          "Q3": 0.7472310787991282,
+          "Q4": 1.0151689830395207,
+          "Q5": 0.9197650739063861
+        },
+        "max_drawdown": {
+          "BENCHMARK": -0.2740449931066087,
+          "Q1": -0.30625793839529547,
+          "Q2": -0.2860677718179504,
+          "Q3": -0.38828909362151653,
+          "Q4": -0.26378266315347443,
+          "Q5": -0.18367824080567274
+        },
+        "mean_monthly_q5_minus_q1": -0.009883056882365923,
+        "mean_rank_ic": 0.06969696969696969,
+        "rank_ic_missing_months": 0,
+        "exclusion_reasons": {
+          "missing_score": 2
+        }
+      },
+      "size_score_float": {
+        "coverage": {
+          "input_rows": 120,
+          "months": 12,
+          "ineligible_rows": 0,
+          "missing_score_rows": 0,
+          "selected_rows": 120,
+          "selected_count_min": 10,
+          "selected_count_max": 10,
+          "blocking_rows": []
+        },
+        "status": "completed",
+        "months": 12,
+        "holdings": 120,
+        "terminal_nav": {
+          "BENCHMARK": 0.9194406147670424,
+          "Q1": 0.8393175468903893,
+          "Q2": 0.8497014583246753,
+          "Q3": 0.7834755643576823,
+          "Q4": 1.0046864167240706,
+          "Q5": 1.092010272428392
+        },
+        "max_drawdown": {
+          "BENCHMARK": -0.2782924540663735,
+          "Q1": -0.3751559742886851,
+          "Q2": -0.3439503542756829,
+          "Q3": -0.3549982606447667,
+          "Q4": -0.18898873007870842,
+          "Q5": -0.255901400976572
+        },
+        "mean_monthly_q5_minus_q1": 0.02142227524248341,
+        "mean_rank_ic": -0.03535353535353536,
+        "rank_ic_missing_months": 0,
+        "exclusion_reasons": {}
+      }
+    },
+    "stability": {
+      "reversal_20": {
+        "coverage": {
+          "input_rows": 240,
+          "months": 24,
+          "ineligible_rows": 0,
+          "missing_score_rows": 0,
+          "selected_rows": 240,
+          "selected_count_min": 10,
+          "selected_count_max": 10,
+          "blocking_rows": []
+        },
+        "status": "completed",
+        "months": 24,
+        "holdings": 240,
+        "terminal_nav": {
+          "BENCHMARK": 1.1576795537816735,
+          "Q1": 1.1363114744360152,
+          "Q2": 1.5725929389256652,
+          "Q3": 1.0701483874790163,
+          "Q4": 1.417496964567918,
+          "Q5": 0.6904135260815515
+        },
+        "max_drawdown": {
+          "BENCHMARK": -0.19608235056057,
+          "Q1": -0.3051984688270578,
+          "Q2": -0.16193998683262356,
+          "Q3": -0.19090758391808238,
+          "Q4": -0.12623206851388213,
+          "Q5": -0.3840896704484691
+        },
+        "mean_monthly_q5_minus_q1": -0.020290530590206426,
+        "mean_rank_ic": -0.08939393939393937,
+        "rank_ic_missing_months": 0,
+        "exclusion_reasons": {}
+      },
+      "momentum_120_20": {
+        "coverage": {
+          "input_rows": 240,
+          "months": 24,
+          "ineligible_rows": 0,
+          "missing_score_rows": 0,
+          "selected_rows": 240,
+          "selected_count_min": 10,
+          "selected_count_max": 10,
+          "blocking_rows": []
+        },
+        "status": "completed",
+        "months": 24,
+        "holdings": 240,
+        "terminal_nav": {
+          "BENCHMARK": 1.1576795537816735,
+          "Q1": 0.9954846892395484,
+          "Q2": 1.3054039813205813,
+          "Q3": 1.1622122719138022,
+          "Q4": 1.2323570778775068,
+          "Q5": 0.9831785996447346
+        },
+        "max_drawdown": {
+          "BENCHMARK": -0.19608235056057,
+          "Q1": -0.4217650728802903,
+          "Q2": -0.2506001486811109,
+          "Q3": -0.18200791806389427,
+          "Q4": -0.24732060246760446,
+          "Q5": -0.1966172469741594
+        },
+        "mean_monthly_q5_minus_q1": -0.0031796188731753328,
+        "mean_rank_ic": 0.043434343434343416,
+        "rank_ic_missing_months": 0,
+        "exclusion_reasons": {}
+      },
+      "low_vol_20": {
+        "coverage": {
+          "input_rows": 240,
+          "months": 24,
+          "ineligible_rows": 0,
+          "missing_score_rows": 0,
+          "selected_rows": 240,
+          "selected_count_min": 10,
+          "selected_count_max": 10,
+          "blocking_rows": []
+        },
+        "status": "completed",
+        "months": 24,
+        "holdings": 240,
+        "terminal_nav": {
+          "BENCHMARK": 1.1576795537816735,
+          "Q1": 0.866814648283866,
+          "Q2": 1.1544684787238357,
+          "Q3": 1.281165546007654,
+          "Q4": 1.2768016883613176,
+          "Q5": 1.1281484200846637
+        },
+        "max_drawdown": {
+          "BENCHMARK": -0.19608235056057,
+          "Q1": -0.38107938235817174,
+          "Q2": -0.3155730293472119,
+          "Q3": -0.17200840964307818,
+          "Q4": -0.18844801753176088,
+          "Q5": -0.22381513636873662
+        },
+        "mean_monthly_q5_minus_q1": 0.007854010287050276,
+        "mean_rank_ic": 0.10252525252525252,
+        "rank_ic_missing_months": 0,
+        "exclusion_reasons": {}
+      },
+      "size_score_float": {
+        "coverage": {
+          "input_rows": 240,
+          "months": 24,
+          "ineligible_rows": 0,
+          "missing_score_rows": 0,
+          "selected_rows": 240,
+          "selected_count_min": 10,
+          "selected_count_max": 10,
+          "blocking_rows": []
+        },
+        "status": "completed",
+        "months": 24,
+        "holdings": 240,
+        "terminal_nav": {
+          "BENCHMARK": 1.1576795537816735,
+          "Q1": 1.068955742877374,
+          "Q2": 1.4257415151457942,
+          "Q3": 1.3693700943315739,
+          "Q4": 0.9541524148867635,
+          "Q5": 0.9460846548858551
+        },
+        "max_drawdown": {
+          "BENCHMARK": -0.19608235056057,
+          "Q1": -0.16765122636180507,
+          "Q2": -0.16889050100884662,
+          "Q3": -0.20830340060505947,
+          "Q4": -0.3363955489871946,
+          "Q5": -0.3817286723986132
+        },
+        "mean_monthly_q5_minus_q1": -0.0023416046607644403,
+        "mean_rank_ic": -0.11565656565656564,
+        "rank_ic_missing_months": 0,
+        "exclusion_reasons": {}
+      }
+    }
+  }
+}

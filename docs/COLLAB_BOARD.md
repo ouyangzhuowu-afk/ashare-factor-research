@@ -15,12 +15,13 @@
 
 ## 现在的板
 
-日期：2026-11-03（Asia/Shanghai）。A 确认继续流通市值，并把本人 2025 接触记为看过 / exposed。GATE-2025 与 GATE-UNIVERSE 仍关闭。这不是第二周业务验收。
+日期：2026-11-03（Asia/Shanghai）。A 确认继续流通市值，并已把十股真实面板接到 2018–2024 研究评价。GATE-2025 与 GATE-UNIVERSE 仍关闭。这不是第二周业务验收，也不是 2025 解封。
 
 | ID | 事项 | 负责人 | 状态 | 对方 |
 | --- | --- | --- | --- | --- |
 | W2-DATA | 十股 §4.2：ST、历史池、月频总市值、除权、2018–2025 与 2026-01 日线、主源切换 | A | 已合并 main `376f5b9`（PR #8） | B 阅读 `docs/WEEK1_REVIEW.md` §4.2 即可，不用重做数据 |
-| W2-FACTOR | 十股月末四个 score 面板，不含分组收益 | A | 本分支交付 `reports/W2-factor-panel/`。主 score 已确认为 `size_score_float` | B 可以接面板；GATE-2025 关闭时不要报真实 2025 业绩 |
+| W2-FACTOR | 十股月末四个 score 面板，不含分组收益 | A | 已合并 main `d8c66c7`（PR #9）。主 score 为 `size_score_float` | B 可以接面板；GATE-2025 关闭时不要报真实 2025 业绩 |
+| W2-EVAL-REAL | 十股真实面板接入研究评价，收益月 2018–2024 | A | 本分支已跑。开发期四个因子都被评价器整段停住；2022 与 2023–2024 有研究版数字。见 `reports/W2-panel-eval-2018-2024/` | 不是业务验收，不是 2025 解封，不是全市场 |
 | B-READER | 按 `configs/research_periods.json` 做时期隔离读取器 | B | A 于 2026-11-03 交叉运行通过。见下方核对 | 按收益月份隔离；未解封的 2025 请求在打开文件前拒绝。不是文件级访问控制，也不是业务验收 |
 | B-COST | 执行版成本、停牌与权重漂移的模拟账本 | B | A 于 2026-11-03 交叉运行 `scripts/demo_week2.py` 通过 | 连续份额教学，不是完整实盘撮合 |
 | B-EVAL | 正式 score 方向五分组、同池基准、净值、回撤、Rank IC | B | A 交叉运行模拟 demo，净值与约定一致。见下方核对。不是真实业绩 | 不因模拟通过宣布第二周真实研究完成，也不支持 2025 |
@@ -35,7 +36,7 @@
 | 2026-10-23 | B | 看 `docs/FACTOR_PANEL.md`。确认 GATE-SIZE：继续用流通市值，或改成已核对的月频总市值 | 不用重下数据，不用先跑五组 |
 | 2026-10-23 | B | 做 B-READER 和 B-COST。要跑 2025 评价时，先补 GATE-2025 的冻结记录 | 未冻结前不要把 `final_test_released` 当成 true |
 
-上面两行是 2026-10-23 的历史请求。B 已在 2026-10-24 回复，A 已在 2026-11-03 确认流通市值并写下接触记录。它们不再是未回复的待办。A 继续不扩全市场，不汇总真实分组收益。
+上面两行是 2026-10-23 的历史请求。B 已在 2026-10-24 回复，A 已在 2026-11-03 确认流通市值并写下接触记录。它们不再是未回复的待办。A 继续不扩全市场，不汇总真实 2025 分组收益。
 
 ## B 回复及需要 A 接续
 
@@ -59,4 +60,12 @@
 | `python scripts/demo_week2.py` | 开发期选出 30 行；`final_test_blocked_before_file_open=true`；`real_2025_performance_evaluated=false` |
 | `python scripts/demo_research.py` | 模拟末净值 Q5=`1.1576250000000001`，Q1=`0.941192`，同池基准=`1.0241925120000002`。与约定 1.157625 / 0.941192 / 1.024192512 一致，差别只在浮点尾数。`final_test_released=false` |
 
-这三步只说明 B 的教学程序在本机可复现。不宣布第二周真实研究验收通过。PR #10 的提交已经快进进本分支；在 #9 合入 main 之前，不把 #10 的基线改到 main，否则 #10 会再带上一份相同改动。
+这三步只说明 B 的教学程序在本机可复现。不宣布第二周真实研究验收通过。PR #9 已合入 main `d8c66c7`。
+
+## A 接入真实评价（2026-11-03，Asia/Shanghai）
+
+从 main `d8c66c7` 新开分支。用已提交的 `reports/W2-factor-panel/factor_panel.csv`，按收益月接到 B 的 `period_reader` 和 `evaluate_research`。窗口是 development 2018–2021、validation 2022、stability 2023–2024。没有读取 final_test，`final_test_released` 仍是 false，股票池仍是十股。
+
+命令：`python scripts/evaluate_factor_panel.py`
+
+开发期四个因子都没有完整净值：反转、低波动和流通市值在 2018-04 因已选股票缺下月价格而整段停止；动量在 2018-01 有效股票为 0（历史窗口不够）而停止。2022 与 2023–2024 的研究版末净值和平均 Rank IC 写在 `reports/W2-panel-eval-2018-2024/REPORT.md`。这是研究版月末收益，不是成交回测，也不是第二周验收。

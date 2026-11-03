@@ -22,7 +22,10 @@
 | 十股因子面板 | 四个 score，主市值分为流通市值；不汇总收益 | 本分支 | docs/FACTOR_PANEL.md、reports/W2-factor-panel/ |
 | B 教学交叉核对 | 94 项测试与两个模拟 demo 已跑 | 本分支 | reports/A_CROSSCHECK_20261103.md |
 | 2025 接触 | A 记为看过 / exposed（2026-11-03） | 已记录，未解封 | configs/research_periods.json；`final_test_released=false` |
+| 十股 2018–2024 研究评价 | 已接入 B 的评价器。开发期整段停止；2022 与 2023–2024 有研究版数字 | 本分支 | reports/W2-panel-eval-2018-2024/ |
 | 正式研究 | 十股可排序；全市场与 2025 评价未放行 | 未放行 | `formal_research_ready=false`；`final_test_released=false` |
+
+2026-11-03（Asia/Shanghai，续）：从 main `d8c66c7` 把十股因子面板接到研究评价，只做收益月 2018–2024。`python scripts/evaluate_factor_panel.py` 已跑完。交给读取器 840 行；2025 的 120 行和 2026-01 的 10 行没有进入评价。开发期四个因子都没有完整净值：反转、低波动、流通市值停在 2018-04 的缺价，动量停在 2018-01 的有效股票不足 5 只。2022 与 2023–2024 的研究版数字在 `reports/W2-panel-eval-2018-2024/REPORT.md`。字符串空价格原先会被 pandas 的 `.all()` 跳过，已在评价器的价格检查里改成先转成浮点再判断，分组公式没有改。这不是业务验收，`final_test_released` 仍是 false。
 
 2026-11-03（Asia/Shanghai）：A 确认市值基准继续流通市值，与 B 对齐，主 score 仍是 `size_score_float`。Joe 本人确认看过本项目真实 2025 分组收益、净值与 IC，接触记录写成看过 / exposed。`final_test_released` 仍是 false，GATE-2025 与全市场闸门保持关闭，本段没有输出真实 2025 业绩。已把 PR #10 的读取器、成本账本和研究评价快进到本分支。`.venv` 下 `python -m unittest discover -s tests -v` 为 94 OK；`scripts/demo_week2.py` 在打开文件前拒绝最终测试；`scripts/demo_research.py` 的模拟末净值 Q5=1.1576250000000001、Q1=0.941192、同池基准=1.0241925120000002，与约定一致。这不是第二周业务验收。
 

@@ -66,12 +66,15 @@ def evaluate_research(panel, *, score_column, calendar):
         chosen["group"] = np.repeat([f"Q{i}" for i in range(1, 6)], counts)
         chosen["weight"] = chosen.groupby("group").stock_id.transform("size").rdiv(1.0)
         # 分组完成后才核验未来价格，绝不按未来收益可得性删股。
+        # 字符串面板里的空价格会变成 pd.NA。Series.all 默认跳过 NA，
+        # 缺价会被当成通过，所以先落到 numpy 浮点再检查。
         for col in ("close_adjusted", "next_close_adjusted"):
-            chosen[col] = pd.to_numeric(chosen[col], errors="coerce")
-            if not (np.isfinite(chosen[col]) & chosen[col].gt(0)).all():
+            values = pd.to_numeric(chosen[col], errors="coerce").to_numpy(dtype="float64")
+            if not (np.isfinite(values) & (values > 0)).all():
                 raise ValueError(f"{month}持仓{col}缺失或非正；停止业绩，不删股或填零")
+            chosen[col] = values
         chosen["stock_return"] = chosen.next_close_adjusted / chosen.close_adjusted - 1
-        if not np.isfinite(chosen.stock_return).all():
+        if not np.isfinite(np.asarray(chosen.stock_return, dtype="float64")).all():
             raise ValueError("收益非有限数值")
         chosen["weighted_return"] = chosen.weight * chosen.stock_return
         group_returns = chosen.groupby("group").weighted_return.sum()

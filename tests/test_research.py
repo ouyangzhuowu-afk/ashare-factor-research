@@ -54,6 +54,14 @@ class ResearchTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "停止业绩"):
             self.run_panel(p)
 
+    def test_string_dtype_blank_price_is_not_skipped(self):
+        p = self.panel.copy()
+        p["close_adjusted"] = p["close_adjusted"].astype("string")
+        p["next_close_adjusted"] = p["next_close_adjusted"].astype("string")
+        p.loc[0, "next_close_adjusted"] = ""
+        with self.assertRaisesRegex(ValueError, "停止业绩"):
+            self.run_panel(p)
+
     def test_missing_score_excluded_before_selection(self):
         p = self.panel.copy()
         p.loc[0, "size_score_float"] = np.nan
