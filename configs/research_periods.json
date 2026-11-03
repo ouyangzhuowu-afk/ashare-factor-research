@@ -1,6 +1,6 @@
 {
   "protocol_version": "1.1",
-  "updated_on": "2026-10-23",
+  "updated_on": "2026-11-03",
   "period_key": "return_month",
   "research_period_assignment": "exit_month",
   "execution_period_assignment": "entry_month",
@@ -10,13 +10,32 @@
     {"name": "stability", "start": "2023-01", "end": "2024-12"},
     {"name": "final_test", "start": "2025-01", "end": "2025-12"}
   ],
-  "final_test_prior_exposure": "unverified",
+  "final_test_prior_exposure": "exposed",
+  "final_test_prior_exposure_detail": {
+    "A": {
+      "status": "exposed",
+      "status_zh": "看过",
+      "date": "2026-11-03",
+      "timezone": "Asia/Shanghai",
+      "seen": "real_2025_group_returns_nav_and_ic",
+      "used_for_selection": null,
+      "statement": "Joe（A）本人确认已看过本项目真实2025分组收益、净值与IC。接触不等于解封。"
+    },
+    "B": {
+      "status": "unseen",
+      "date": "2026-10-24",
+      "statement": "B本人记录未见过本项目真实2025表现。这是B自己的记录，不因A已看过而改写。"
+    }
+  },
+  "exposure_is_not_release": true,
+  "gate_2025": "closed",
   "final_test_data_coverage_audited": true,
   "final_test_data_coverage_scope": "p05_ten_stocks_2018_2025_plus_2026_01_exit_buffer",
   "final_test_released": false,
   "final_test_release_remaining": [
     "B_freeze_factor_universe_cost_and_spec",
-    "record_whether_2025_performance_was_seen",
+    "declare_whether_A_exposure_was_used_for_selection",
+    "joint_explicit_release_approval",
     "reader_enforcement_implemented"
   ],
   "reader_enforcement_implemented": false,

@@ -18,9 +18,13 @@
 | P06 历史状态与公司行动 | 深市 3 股 ST 可覆盖；沪市/退市/复权仍缺口 | **已合并 PR #4** | reports/P06_DELIVERY.md、reports/P06-20261019T061500Z-status |
 | 第二周覆盖审计 | 十股 2018–2025 与 2026-01 日线已取；矩阵已回填 | 已合并 PR #8 | docs/WEEK2_COVERAGE_PLAN.md、reports/WEEK2-coverage-matrix/ |
 | 4.2 缺口跟踪 | 六项在十股范围内已过关 | 已合并 PR #8 | docs/WEEK1_REVIEW.md §4.2 |
-| 协作板 | A 单独做数据与 score；两个闸门等 B | 本分支 | docs/COLLAB_BOARD.md |
-| 十股因子面板 | 四个 score，不汇总收益 | 本分支 | docs/FACTOR_PANEL.md、reports/W2-factor-panel/ |
+| 协作板 | 流通市值双方已确认；2025 闸门仍关闭 | 本分支 | docs/COLLAB_BOARD.md |
+| 十股因子面板 | 四个 score，主市值分为流通市值；不汇总收益 | 本分支 | docs/FACTOR_PANEL.md、reports/W2-factor-panel/ |
+| B 教学交叉核对 | 94 项测试与两个模拟 demo 已跑 | 本分支 | reports/A_CROSSCHECK_20261103.md |
+| 2025 接触 | A 记为看过 / exposed（2026-11-03） | 已记录，未解封 | configs/research_periods.json；`final_test_released=false` |
 | 正式研究 | 十股可排序；全市场与 2025 评价未放行 | 未放行 | `formal_research_ready=false`；`final_test_released=false` |
+
+2026-11-03（Asia/Shanghai）：A 确认市值基准继续流通市值，与 B 对齐，主 score 仍是 `size_score_float`。Joe 本人确认看过本项目真实 2025 分组收益、净值与 IC，接触记录写成看过 / exposed。`final_test_released` 仍是 false，GATE-2025 与全市场闸门保持关闭，本段没有输出真实 2025 业绩。已把 PR #10 的读取器、成本账本和研究评价快进到本分支。`.venv` 下 `python -m unittest discover -s tests -v` 为 94 OK；`scripts/demo_week2.py` 在打开文件前拒绝最终测试；`scripts/demo_research.py` 的模拟末净值 Q5=1.1576250000000001、Q1=0.941192、同池基准=1.0241925120000002，与约定一致。这不是第二周业务验收。
 
 2026-10-23（Asia/Shanghai，续）：用户接受十股范围，PR #8 已合并为 `376f5b9`。
 协作改成一块板 `docs/COLLAB_BOARD.md`：A 继续做数据和 score，B 只在市值口径和 2025 解封两道闸门上需要确认。

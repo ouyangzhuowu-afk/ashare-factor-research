@@ -15,17 +15,17 @@
 
 ## 现在的板
 
-日期：2026-10-31（Asia/Shanghai）；本次更新B的交付与回复，A原数据状态保留。
+日期：2026-11-03（Asia/Shanghai）。A 确认继续流通市值，并把本人 2025 接触记为看过 / exposed。GATE-2025 与 GATE-UNIVERSE 仍关闭。这不是第二周业务验收。
 
 | ID | 事项 | 负责人 | 状态 | 对方 |
 | --- | --- | --- | --- | --- |
 | W2-DATA | 十股 §4.2：ST、历史池、月频总市值、除权、2018–2025 与 2026-01 日线、主源切换 | A | 已合并 main `376f5b9`（PR #8） | B 阅读 `docs/WEEK1_REVIEW.md` §4.2 即可，不用重做数据 |
-| W2-FACTOR | 十股月末四个 score 面板，不含分组收益 | A | 本分支交付 `reports/W2-factor-panel/` | B 可以开始接面板；在共同闸门前不要报 2025 业绩 |
-| B-READER | 按 `configs/research_periods.json` 做时期隔离读取器 | B | 已实现并用教学数据验证，待A评审；见B_WEEK2_RUNBOOK.md | 按收益月份隔离；未解封2025请求在文件读取前拒绝；不是文件级访问安全控制 |
-| B-COST | 执行版成本、停牌与权重漂移的模拟账本 | B | 已实现并用教学数据验证，待A评审 | 有现金/成本/未成交；连续份额教学，非完整实盘撮合模型 |
-| B-EVAL | 正式score方向五分组、同池基准、净值、回撤、Rank IC | B | 已实现并离线验证；全套94项测试通过，待A评审；见B_WEEK2_RESEARCH.md | 请交叉核对Q5模拟净值1.157625；尚未接真实业绩，不支持2025 |
-| GATE-SIZE | 市值基准用流通市值还是总市值 | 双方 | **B确认继续float，A待确认**。主score沿用size_score_float，总市值保留独立对照列 | 见B_WEEK2_RESPONSE.md；未经A确认不标为双方通过 |
-| GATE-2025 | `final_test_released` | 双方 | **关闭**。B已列出因子/十股宇宙/成本草案，并本人确认未看过本项目真实2025表现；未完成最终冻结，A接触记录待本人确认 | 见configs/b_freeze_record.json；不改共享开关，不出真实2025收益图 |
+| W2-FACTOR | 十股月末四个 score 面板，不含分组收益 | A | 本分支交付 `reports/W2-factor-panel/`。主 score 已确认为 `size_score_float` | B 可以接面板；GATE-2025 关闭时不要报真实 2025 业绩 |
+| B-READER | 按 `configs/research_periods.json` 做时期隔离读取器 | B | A 于 2026-11-03 交叉运行通过。见下方核对 | 按收益月份隔离；未解封的 2025 请求在打开文件前拒绝。不是文件级访问控制，也不是业务验收 |
+| B-COST | 执行版成本、停牌与权重漂移的模拟账本 | B | A 于 2026-11-03 交叉运行 `scripts/demo_week2.py` 通过 | 连续份额教学，不是完整实盘撮合 |
+| B-EVAL | 正式 score 方向五分组、同池基准、净值、回撤、Rank IC | B | A 交叉运行模拟 demo，净值与约定一致。见下方核对。不是真实业绩 | 不因模拟通过宣布第二周真实研究完成，也不支持 2025 |
+| GATE-SIZE | 市值基准用流通市值还是总市值 | 双方 | **双方确认继续流通市值 float**。B 2026-10-24 确认；A 于 2026-11-03（Asia/Shanghai）确认对齐。主 score 继续 `size_score_float`。总市值仍只作对照列 | 见 `docs/B_WEEK2_RESPONSE.md` 与 `configs/b_freeze_record.json`。这不是第二周业务验收 |
+| GATE-2025 | `final_test_released` | 双方 | **关闭**。开关仍是 false。A 接触记录：**看过 / exposed**，2026-11-03（Asia/Shanghai）。Joe 本人确认看过本项目真实 2025 分组收益、净值与 IC。接触≠解封。B 自己的记录仍是 2026-10-24 未见过 | 见 `configs/research_periods.json` 与 `configs/b_freeze_record.json`。不出真实 2025 收益图，不跑最终测试 |
 | GATE-UNIVERSE | 研究宇宙从十股扩到历史池（4967 只） | 双方 | **未确认** | 确认前 A 不下全市场，B 不用十股结果声称无幸存者偏差 |
 
 ## 需要对方
@@ -35,7 +35,7 @@
 | 2026-10-23 | B | 看 `docs/FACTOR_PANEL.md`。确认 GATE-SIZE：继续用流通市值，或改成已核对的月频总市值 | 不用重下数据，不用先跑五组 |
 | 2026-10-23 | B | 做 B-READER 和 B-COST。要跑 2025 评价时，先补 GATE-2025 的冻结记录 | 未冻结前不要把 `final_test_released` 当成 true |
 
-A 在这两行有回复之前，继续维护数据和 score，不扩全市场，不汇总真实分组收益。
+上面两行是 2026-10-23 的历史请求。B 已在 2026-10-24 回复，A 已在 2026-11-03 确认流通市值并写下接触记录。它们不再是未回复的待办。A 继续不扩全市场，不汇总真实分组收益。
 
 ## B 回复及需要 A 接续
 
@@ -45,3 +45,18 @@ A 在这两行有回复之前，继续维护数据和 score，不扩全市场，
 | --- | --- | --- | --- |
 | 2026-10-24 | A | 确认继续float；运行B教学测试和demo；填写本人2025接触记录 | 不把B回复等同于冻结已完成或2025解封，不自动扩全市场 |
 | 2026-10-31 | A | 运行scripts/demo_research.py，核对持仓、同池基准、Q5净值；先处理PR #9，再调整PR #10目标分支评审 | 不因模拟验证通过宣布第二周真实研究完成 |
+
+## A 回复（2026-11-03，Asia/Shanghai）
+
+1. GATE-SIZE：A 确认继续流通市值，与 B 对齐。主 score 继续 `size_score_float`。总市值对照列不进入这个 score。
+2. GATE-2025：保持关闭。`final_test_released` 仍是 false。A 的 2025 接触记录是 **看过 / exposed**。Joe 本人确认看过本项目真实 2025 的分组收益、净值与 IC。接触不等于解封，本次不出真实 2025 收益图，也不跑最终测试。B 在 2026-10-24 写下的「本人未见过」保持原样。是否已经用这次接触去挑选因子、窗口或模型，本次没有改成「否」，所以还不能把 2025 说成从未看过的独立测试。
+3. GATE-UNIVERSE：仍未确认。不下全市场。
+4. 工程交叉核对（只含模拟教学，不含真实 2025 业绩）见 `reports/A_CROSSCHECK_20261103.md`。
+
+| 命令 | 结果 |
+| --- | --- |
+| `python -m unittest discover -s tests -v` | 94 项 OK（Python 3.12.3，`.venv`，`requirements.txt`） |
+| `python scripts/demo_week2.py` | 开发期选出 30 行；`final_test_blocked_before_file_open=true`；`real_2025_performance_evaluated=false` |
+| `python scripts/demo_research.py` | 模拟末净值 Q5=`1.1576250000000001`，Q1=`0.941192`，同池基准=`1.0241925120000002`。与约定 1.157625 / 0.941192 / 1.024192512 一致，差别只在浮点尾数。`final_test_released=false` |
+
+这三步只说明 B 的教学程序在本机可复现。不宣布第二周真实研究验收通过。PR #10 的提交已经快进进本分支；在 #9 合入 main 之前，不把 #10 的基线改到 main，否则 #10 会再带上一份相同改动。

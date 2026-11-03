@@ -227,15 +227,20 @@ def main() -> int:
             "size_score_float": "-ln(raw_close * outstanding_share)",
         },
         "cap_type_for_size_score": "float",
-        "size_cap_pending_b_confirm": True,
+        "size_cap_pending_b_confirm": False,
+        "size_basis_confirmed": "float",
+        "size_basis_confirmed_on": "2026-11-03",
+        "size_basis_confirmed_by": "A_and_B",
         "total_mv_column": "informational_yi_cny_not_used_in_size_score",
         "returns_not_summarized": True,
         "final_test_performance_not_read": True,
+        "a_2025_exposure_recorded_elsewhere": "exposed",
+        "a_2025_exposure_date": "2026-11-03",
         "formal_research_ready": False,
         "full_market": False,
         "momentum_history": "2017-12至2018-05凑不满120个交易日的本地后复权价，动量记缺失；其后的缺失来自停牌，不填0",
         "ineligible_month_ends": "月末交易日停牌则eligible=false，不是下载失败",
-        "note": "下月后复权价只作为 B 的标签输入。本摘要没有分组收益、IC 或 2025 业绩。",
+        "note": "下月后复权价只作为 B 的标签输入。本摘要没有分组收益、IC 或 2025 业绩。A 已于 2026-11-03 把接触记为看过，记录在协作板和 configs，不把业绩数字写进本摘要。",
     }
     forbidden = ("mean_return", "quintile", "sharpe", "rank_ic")
     blob = json.dumps(summary)
