@@ -26,6 +26,8 @@
 | 日历与缺口回复 | 接受 #13 核算；缺价按停牌保留；动量前置另排 | 本分支 | docs/A_CALENDAR_AND_GAPS_20261103.md |
 | 正式研究 | 十股可排序；全市场与 2025 评价未放行 | 未放行 | `formal_research_ready=false`；`final_test_released=false` |
 
+2026-11-03（Asia/Shanghai，动量前置）：从 main `de224a2` 取十股新浪日线 20170101–20171130，20/20 通过。只补了原先因 120 日历史不够而空着的 59 行动量，停牌日没填。`evaluate_factor_panel.py` 仍只跑 2018–2024。开发期动量仍 blocked，停在 2018-04 的缺价。`final_test_released` 仍是 false。
+
 2026-11-03（Asia/Shanghai，日历回复）：从 main `54be840` 回复 B 的四项请求。接受独立核算和价格检查修复。日历核对脚本是 `scripts/verify_trade_calendar.py`，不下载。四笔开发期 `next_close_adjusted` 空白与缺口清单一致，协议下不填。动量 2018-01 至 2018-06 缺的是 2017 年 12 月之前的后复权价；A 另排十股 2017-01-01 至 2017-11-30 日线，这次未取。`final_test_released` 仍是 false。不是业务验收。
 
 2026-11-03（Asia/Shanghai，续）：从 main `d8c66c7` 把十股因子面板接到研究评价，只做收益月 2018–2024。`python scripts/evaluate_factor_panel.py` 已跑完。交给读取器 840 行；2025 的 120 行和 2026-01 的 10 行没有进入评价。开发期四个因子都没有完整净值：反转、低波动、流通市值停在 2018-04 的缺价，动量停在 2018-01 的有效股票不足 5 只。2022 与 2023–2024 的研究版数字在 `reports/W2-panel-eval-2018-2024/REPORT.md`。字符串空价格原先会被 pandas 的 `.all()` 跳过，已在评价器的价格检查里改成先转成浮点再判断，分组公式没有改。这不是业务验收，`final_test_released` 仍是 false。

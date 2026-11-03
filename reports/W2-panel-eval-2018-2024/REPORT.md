@@ -16,7 +16,7 @@ python scripts/evaluate_factor_panel.py
 
 ## 输入
 
-- 面板 `reports/W2-factor-panel/factor_panel.csv`，sha256 `70d1ca24920b5fe493001babad0f55b5f509e68ba0eb7a45025b363b1ade1d68`。
+- 面板 `reports/W2-factor-panel/factor_panel.csv`，sha256 `5f5ba94aa6021e65031c0c75c34e701eab67c9171936ca29658f53595475cb8a`。
 - 交给读取器的行数：840。
 - 未交给读取器的行：{"final_test": 120, "exit_buffer": 10}。
 - 时期按收益月划分：development 2018–2021，validation 2022，stability 2023–2024。三段分开算，没有接成一条 2018–2024 净值。
@@ -58,12 +58,13 @@ python scripts/evaluate_factor_panel.py
 
 ### development / momentum_120_20
 
-评价器停止：2018-01有效股票0只，少于5只；不能生成完整业绩
+评价器停止：2018-04持仓next_close_adjusted缺失或非正；停止业绩，不删股或填零
 
 这是按月份顺序遇到的第一处错误。下面的缺价清单覆盖整段已选股票，用来说明后面还有哪些月过不了价格检查。
 
 已选股票里缺价或非正价格的行（没有计算这些行的收益）：
 
+- 000063 信号月 2018-03，收益月 2018-04，字段 `next_close_adjusted`
 - 000333 信号月 2018-08，收益月 2018-09，字段 `next_close_adjusted`
 - 600030 信号月 2018-11，收益月 2018-12，字段 `next_close_adjusted`
 - 000063 信号月 2021-02，收益月 2021-03，字段 `next_close_adjusted`

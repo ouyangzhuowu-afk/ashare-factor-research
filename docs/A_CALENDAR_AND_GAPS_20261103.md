@@ -47,7 +47,7 @@ python scripts/fetch_period_batch.py --batch development_calendar
 
 ## 3. 开发期缺价：和已提交缺口一致，协议下不能填
 
-面板是 `reports/W2-factor-panel/factor_panel.csv`（sha256 `70d1ca24920b5fe493001babad0f55b5f509e68ba0eb7a45025b363b1ade1d68`）。
+当时的面板是 `reports/W2-factor-panel/factor_panel.csv`（sha256 `70d1ca24920b5fe493001babad0f55b5f509e68ba0eb7a45025b363b1ade1d68`）。补上 2017 前置动量后，同一文件的 sha256 变为 `5f5ba94aa6021e65031c0c75c34e701eab67c9171936ca29658f53595475cb8a`。停牌缺价没有改。
 缺口清单是 `reports/WEEK2-coverage-audit/price_calendar_gaps.json`。该清单的规则是：新浪交易日在个股文件里没有这一行。对应年份的日线批次都是 20/20 通过。仓库里没有另附交易所停牌公告。
 
 下面四行是已选股票（`eligible=true`）缺下月末价，所以评价器整段停止。同一收益月另外九只的 `next_asof_date` 相同，而且 `next_label_status=acquired`。缺的是这一只在这个月末交易日的行情，不是整月日历缺失。
@@ -85,4 +85,4 @@ python scripts/fetch_period_batch.py --batch development_calendar
 
 可以按现有来源补，而且不必缩短窗口：仍用新浪 `stock_zh_a_daily`，只取这十只，原价和后复权各一份，`start_date=20170101`，`end_date=20171130`。12 月已在 P05。取完后用新快照重建因子面板，信号仍从 2017-12 起，动量公式不变。东财失败的源不拼进来。
 
-这次不下载、不重建面板。A 把这段十股前置日线排进下一次数据任务。在那之前，开发期动量保持缺失，不汇报删月后的净值。
+2026-11-03（Asia/Shanghai）后续：这段取数已经完成，见快照 `W2-20261103T111534Z-development_ten_stock_daily_2017_prehistory`（20/20）。`t−20` 落在 2017-12 至 2018-05，另取了同一来源的桥接行情 `W2-20261103T111807Z-momentum_lag20_bridge_201712_201805`，并先与面板已有月末后复权价核对。写入 59 行动量，窗口没缩短，停牌日没填。开发期动量仍整段停止，原因改为 2018-04 的 000063 缺下月末价。
