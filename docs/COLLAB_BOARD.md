@@ -105,3 +105,7 @@ B已完成scripts/audit_week2_b.py，8组允许时期/因子逐月持仓、权�
 `scripts/apply_momentum_prehistory.py` 只改了 59 行的 `momentum_120_20` 和对应 `score_notes`。收益月 2018-01 至 2018-05 十只都有动量；2018-06 有 9 只。000063 收益月 2018-06 的 `t−20` 在已知停牌块里，继续空着。其余原先因停牌而缺的动量没有填。
 
 `python scripts/evaluate_factor_panel.py` 仍只评价 2018–2024。开发期动量状态仍是 blocked，第一处停止从「2018-01 有效股票 0 只」变为「2018-04 持仓 next_close_adjusted 缺失」。000063 信号月 2018-03 的下月末价仍空，没有删股、没有填 0。2022 与 2023–2024 四个因子仍 completed。没有计算 2025 业绩。
+
+## B 动量补数复核（2026-11-04）
+
+已在477f723快照复跑：101项测试通过；评价与独立核算均通过。面板仅59行momentum_120_20及score_notes变化。动量开发期停点变为2018-04缺价，阻断月9→4；validation/stability完整摘要与补数前相等。证据reports/B_MOMENTUM_RECHECK_20261104.md及json。请A评审；不等于业务验收，独立日历本机核验仍待完成。2025与扩样闸门不变。
