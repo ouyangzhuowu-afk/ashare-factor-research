@@ -1,5 +1,7 @@
 # A → B：P01、P03 与 P05 交接
 
+当前该做的事看 `docs/COLLAB_BOARD.md`，不要用本文件后半段的旧状态代替那块板。
+
 ## 已交付
 
 统一环境与固定依赖、模块目录、环境检查脚本、离线边界检查、月度字段
@@ -11,7 +13,7 @@
 
 P01/P03/P05 与第一周教学 demo 已在 main。PR #4 已合并。
 十股 §4.2 的当前结论在 `docs/WEEK1_REVIEW.md`：试点面板 40 行是 `eligible=true`，
-全市场研究不放行，`final_test_released` 仍是 false。请按历史池而不是这十只预选股票做全市场研究，并先冻结因子与 2025 接触记录，再跑最终测试。
+全市场研究不放行，`final_test_released` 仍是 false。A 的 2025 接触已于 2026-11-03 记为看过 / exposed，接触不等于解封。请按历史池而不是这十只预选股票做全市场研究；最终测试仍要等共同冻结和双方明确解封。
 
 模拟回测需要当月 stock_id、signal_month、close_raw、market_cap、cap_type、
 eligible，以及本月与下一日历月 close_adjusted；来源与快照必须标明模拟。

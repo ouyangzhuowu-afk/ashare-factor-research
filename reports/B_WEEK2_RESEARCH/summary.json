@@ -1,0 +1,18 @@
+{
+  "source": "SIMULATED",
+  "mode": "research",
+  "real_performance_evaluated": false,
+  "final_test_released": false,
+  "holdings": 30,
+  "expected_final_Q5": 1.157625,
+  "expected_final_Q1": 0.941192,
+  "actual_final_nav": {
+    "BENCHMARK": 1.0241925120000002,
+    "Q1": 0.941192,
+    "Q2": 0.9702989999999999,
+    "Q3": 1.0,
+    "Q4": 1.061208,
+    "Q5": 1.1576250000000001
+  },
+  "explanation": "Q5高score，对应模拟小市值；与第一周原始市值标签相反"
+}

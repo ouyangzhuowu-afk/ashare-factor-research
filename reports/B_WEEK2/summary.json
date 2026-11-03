@@ -1,0 +1,27 @@
+{
+  "source": "SIMULATED",
+  "selected_development_rows": 30,
+  "final_test_blocked_before_file_open": true,
+  "real_2025_performance_evaluated": false,
+  "cost_bps": [
+    0,
+    10,
+    30
+  ],
+  "account_steps": 6,
+  "initial_single_asset_check": {
+    "pre_equity": 100.0,
+    "post_equity": 99.90009990009992,
+    "fees": 0.09990009990009992,
+    "cost_bps": 10.0,
+    "turnover_two_way": 0.9990009990009991,
+    "cash": 0.0,
+    "conservation_residual": 1.4210854715202004e-14,
+    "assumptions": "SIMULATED continuous shares; caller-supplied tradability; no tax/lot/impact model"
+  },
+  "limitations": [
+    "continuous shares",
+    "caller-supplied tradability",
+    "no real execution or company-action cash engine"
+  ]
+}
