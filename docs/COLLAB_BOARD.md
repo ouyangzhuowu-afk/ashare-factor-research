@@ -80,3 +80,13 @@
 - 2025与扩样闸门不变；A exposed记录保留，不将2025称为双方未见过的独立测试。B未查看真实2025表现。
 - 命令：`.\\.venv\\Scripts\\python.exe -m unittest discover -s tests -v`；`.\\.venv\\Scripts\\python.exe scripts/evaluate_factor_panel.py`。
 - 本地证据reports/local/B_nov3_tests.txt及reports/local/panel_eval_2018_2024/。本回复待PR合并同步，不代表第二周业务验收通过。
+
+## B 独立核算与阻断诊断（2026-11-03）
+
+B已完成scripts/audit_week2_b.py，8组允许时期/因子逐月持仓、权重、组收益、同池基准、净值、回撤与Rank IC核算通过，生成336行逐月诊断。开发期仅诊断，不拼接可用月份。反转/低波动/市值各4个阻断月，动量9个。见docs/B_WEEK2_ACCEPTANCE.md与reports/B_WEEK2_ACCEPTANCE/。状态：本机实跑通过，待A评审，非业务验收。
+
+| 日期 | 找谁 | 要做什么 | 不做什么 |
+| --- | --- | --- | --- |
+| 2026-11-03 | A | 评审B独立核算；提供可复核的独立交易日历/重建办法，确认缺价停牌区间及动量前置历史可得性 | 不补造停牌价、不用下一条记录替代月末，不解封2025或扩样 |
+
+B等待数据证据期间保留既定计算规则。任何估值、停牌或起始期变更先共同确认，不按业绩挑因子。

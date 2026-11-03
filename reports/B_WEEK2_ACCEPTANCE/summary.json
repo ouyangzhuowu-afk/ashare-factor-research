@@ -1,0 +1,18 @@
+{
+  "source": "REAL",
+  "window": "2018-2024",
+  "universe": "ten_preselected_stocks",
+  "panel_sha256": "70d1ca24920b5fe493001babad0f55b5f509e68ba0eb7a45025b363b1ade1d68",
+  "independent_completed_phase_factor_checks": 8,
+  "monthly_diagnostics": 336,
+  "holding_examples": 8,
+  "blocked_months_by_factor": {
+    "development/low_vol_20": 4,
+    "development/momentum_120_20": 9,
+    "development/reversal_20": 4,
+    "development/size_score_float": 4
+  },
+  "business_acceptance": false,
+  "final_test_performance_computed": false,
+  "calendar_independently_verified": false
+}
