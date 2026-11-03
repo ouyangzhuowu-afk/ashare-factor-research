@@ -1,0 +1,478 @@
+{
+  "filled_count": 59,
+  "left_blank_count": 9,
+  "filled": [
+    {
+      "stock_id": "000001",
+      "signal_month": "2017-12",
+      "research_return_month": "2018-01",
+      "lag_20": "2017-12-01",
+      "lag_120": "2017-07-07"
+    },
+    {
+      "stock_id": "000001",
+      "signal_month": "2018-01",
+      "research_return_month": "2018-02",
+      "lag_20": "2018-01-03",
+      "lag_120": "2017-08-08"
+    },
+    {
+      "stock_id": "000001",
+      "signal_month": "2018-02",
+      "research_return_month": "2018-03",
+      "lag_20": "2018-01-24",
+      "lag_120": "2017-08-29"
+    },
+    {
+      "stock_id": "000001",
+      "signal_month": "2018-03",
+      "research_return_month": "2018-04",
+      "lag_20": "2018-03-02",
+      "lag_120": "2017-09-28"
+    },
+    {
+      "stock_id": "000001",
+      "signal_month": "2018-04",
+      "research_return_month": "2018-05",
+      "lag_20": "2018-03-28",
+      "lag_120": "2017-10-31"
+    },
+    {
+      "stock_id": "000001",
+      "signal_month": "2018-05",
+      "research_return_month": "2018-06",
+      "lag_20": "2018-05-03",
+      "lag_120": "2017-11-30"
+    },
+    {
+      "stock_id": "000002",
+      "signal_month": "2017-12",
+      "research_return_month": "2018-01",
+      "lag_20": "2017-12-01",
+      "lag_120": "2017-07-07"
+    },
+    {
+      "stock_id": "000002",
+      "signal_month": "2018-01",
+      "research_return_month": "2018-02",
+      "lag_20": "2018-01-03",
+      "lag_120": "2017-08-08"
+    },
+    {
+      "stock_id": "000002",
+      "signal_month": "2018-02",
+      "research_return_month": "2018-03",
+      "lag_20": "2018-01-24",
+      "lag_120": "2017-08-29"
+    },
+    {
+      "stock_id": "000002",
+      "signal_month": "2018-03",
+      "research_return_month": "2018-04",
+      "lag_20": "2018-03-02",
+      "lag_120": "2017-09-28"
+    },
+    {
+      "stock_id": "000002",
+      "signal_month": "2018-04",
+      "research_return_month": "2018-05",
+      "lag_20": "2018-03-28",
+      "lag_120": "2017-10-31"
+    },
+    {
+      "stock_id": "000002",
+      "signal_month": "2018-05",
+      "research_return_month": "2018-06",
+      "lag_20": "2018-05-03",
+      "lag_120": "2017-11-30"
+    },
+    {
+      "stock_id": "000063",
+      "signal_month": "2017-12",
+      "research_return_month": "2018-01",
+      "lag_20": "2017-12-01",
+      "lag_120": "2017-07-07"
+    },
+    {
+      "stock_id": "000063",
+      "signal_month": "2018-01",
+      "research_return_month": "2018-02",
+      "lag_20": "2018-01-03",
+      "lag_120": "2017-08-08"
+    },
+    {
+      "stock_id": "000063",
+      "signal_month": "2018-02",
+      "research_return_month": "2018-03",
+      "lag_20": "2018-01-24",
+      "lag_120": "2017-08-29"
+    },
+    {
+      "stock_id": "000063",
+      "signal_month": "2018-03",
+      "research_return_month": "2018-04",
+      "lag_20": "2018-03-02",
+      "lag_120": "2017-09-28"
+    },
+    {
+      "stock_id": "000063",
+      "signal_month": "2018-04",
+      "research_return_month": "2018-05",
+      "lag_20": "2018-03-28",
+      "lag_120": "2017-10-31"
+    },
+    {
+      "stock_id": "000333",
+      "signal_month": "2017-12",
+      "research_return_month": "2018-01",
+      "lag_20": "2017-12-01",
+      "lag_120": "2017-07-07"
+    },
+    {
+      "stock_id": "000333",
+      "signal_month": "2018-01",
+      "research_return_month": "2018-02",
+      "lag_20": "2018-01-03",
+      "lag_120": "2017-08-08"
+    },
+    {
+      "stock_id": "000333",
+      "signal_month": "2018-02",
+      "research_return_month": "2018-03",
+      "lag_20": "2018-01-24",
+      "lag_120": "2017-08-29"
+    },
+    {
+      "stock_id": "000333",
+      "signal_month": "2018-03",
+      "research_return_month": "2018-04",
+      "lag_20": "2018-03-02",
+      "lag_120": "2017-09-28"
+    },
+    {
+      "stock_id": "000333",
+      "signal_month": "2018-04",
+      "research_return_month": "2018-05",
+      "lag_20": "2018-03-28",
+      "lag_120": "2017-10-31"
+    },
+    {
+      "stock_id": "000333",
+      "signal_month": "2018-05",
+      "research_return_month": "2018-06",
+      "lag_20": "2018-05-03",
+      "lag_120": "2017-11-30"
+    },
+    {
+      "stock_id": "600000",
+      "signal_month": "2017-12",
+      "research_return_month": "2018-01",
+      "lag_20": "2017-12-01",
+      "lag_120": "2017-07-07"
+    },
+    {
+      "stock_id": "600000",
+      "signal_month": "2018-01",
+      "research_return_month": "2018-02",
+      "lag_20": "2018-01-03",
+      "lag_120": "2017-08-08"
+    },
+    {
+      "stock_id": "600000",
+      "signal_month": "2018-02",
+      "research_return_month": "2018-03",
+      "lag_20": "2018-01-24",
+      "lag_120": "2017-08-29"
+    },
+    {
+      "stock_id": "600000",
+      "signal_month": "2018-03",
+      "research_return_month": "2018-04",
+      "lag_20": "2018-03-02",
+      "lag_120": "2017-09-28"
+    },
+    {
+      "stock_id": "600000",
+      "signal_month": "2018-04",
+      "research_return_month": "2018-05",
+      "lag_20": "2018-03-28",
+      "lag_120": "2017-10-31"
+    },
+    {
+      "stock_id": "600000",
+      "signal_month": "2018-05",
+      "research_return_month": "2018-06",
+      "lag_20": "2018-05-03",
+      "lag_120": "2017-11-30"
+    },
+    {
+      "stock_id": "600030",
+      "signal_month": "2017-12",
+      "research_return_month": "2018-01",
+      "lag_20": "2017-12-01",
+      "lag_120": "2017-07-07"
+    },
+    {
+      "stock_id": "600030",
+      "signal_month": "2018-01",
+      "research_return_month": "2018-02",
+      "lag_20": "2018-01-03",
+      "lag_120": "2017-08-08"
+    },
+    {
+      "stock_id": "600030",
+      "signal_month": "2018-02",
+      "research_return_month": "2018-03",
+      "lag_20": "2018-01-24",
+      "lag_120": "2017-08-29"
+    },
+    {
+      "stock_id": "600030",
+      "signal_month": "2018-03",
+      "research_return_month": "2018-04",
+      "lag_20": "2018-03-02",
+      "lag_120": "2017-09-28"
+    },
+    {
+      "stock_id": "600030",
+      "signal_month": "2018-04",
+      "research_return_month": "2018-05",
+      "lag_20": "2018-03-28",
+      "lag_120": "2017-10-31"
+    },
+    {
+      "stock_id": "600030",
+      "signal_month": "2018-05",
+      "research_return_month": "2018-06",
+      "lag_20": "2018-05-03",
+      "lag_120": "2017-11-30"
+    },
+    {
+      "stock_id": "600036",
+      "signal_month": "2017-12",
+      "research_return_month": "2018-01",
+      "lag_20": "2017-12-01",
+      "lag_120": "2017-07-07"
+    },
+    {
+      "stock_id": "600036",
+      "signal_month": "2018-01",
+      "research_return_month": "2018-02",
+      "lag_20": "2018-01-03",
+      "lag_120": "2017-08-08"
+    },
+    {
+      "stock_id": "600036",
+      "signal_month": "2018-02",
+      "research_return_month": "2018-03",
+      "lag_20": "2018-01-24",
+      "lag_120": "2017-08-29"
+    },
+    {
+      "stock_id": "600036",
+      "signal_month": "2018-03",
+      "research_return_month": "2018-04",
+      "lag_20": "2018-03-02",
+      "lag_120": "2017-09-28"
+    },
+    {
+      "stock_id": "600036",
+      "signal_month": "2018-04",
+      "research_return_month": "2018-05",
+      "lag_20": "2018-03-28",
+      "lag_120": "2017-10-31"
+    },
+    {
+      "stock_id": "600036",
+      "signal_month": "2018-05",
+      "research_return_month": "2018-06",
+      "lag_20": "2018-05-03",
+      "lag_120": "2017-11-30"
+    },
+    {
+      "stock_id": "600519",
+      "signal_month": "2017-12",
+      "research_return_month": "2018-01",
+      "lag_20": "2017-12-01",
+      "lag_120": "2017-07-07"
+    },
+    {
+      "stock_id": "600519",
+      "signal_month": "2018-01",
+      "research_return_month": "2018-02",
+      "lag_20": "2018-01-03",
+      "lag_120": "2017-08-08"
+    },
+    {
+      "stock_id": "600519",
+      "signal_month": "2018-02",
+      "research_return_month": "2018-03",
+      "lag_20": "2018-01-24",
+      "lag_120": "2017-08-29"
+    },
+    {
+      "stock_id": "600519",
+      "signal_month": "2018-03",
+      "research_return_month": "2018-04",
+      "lag_20": "2018-03-02",
+      "lag_120": "2017-09-28"
+    },
+    {
+      "stock_id": "600519",
+      "signal_month": "2018-04",
+      "research_return_month": "2018-05",
+      "lag_20": "2018-03-28",
+      "lag_120": "2017-10-31"
+    },
+    {
+      "stock_id": "600519",
+      "signal_month": "2018-05",
+      "research_return_month": "2018-06",
+      "lag_20": "2018-05-03",
+      "lag_120": "2017-11-30"
+    },
+    {
+      "stock_id": "601318",
+      "signal_month": "2017-12",
+      "research_return_month": "2018-01",
+      "lag_20": "2017-12-01",
+      "lag_120": "2017-07-07"
+    },
+    {
+      "stock_id": "601318",
+      "signal_month": "2018-01",
+      "research_return_month": "2018-02",
+      "lag_20": "2018-01-03",
+      "lag_120": "2017-08-08"
+    },
+    {
+      "stock_id": "601318",
+      "signal_month": "2018-02",
+      "research_return_month": "2018-03",
+      "lag_20": "2018-01-24",
+      "lag_120": "2017-08-29"
+    },
+    {
+      "stock_id": "601318",
+      "signal_month": "2018-03",
+      "research_return_month": "2018-04",
+      "lag_20": "2018-03-02",
+      "lag_120": "2017-09-28"
+    },
+    {
+      "stock_id": "601318",
+      "signal_month": "2018-04",
+      "research_return_month": "2018-05",
+      "lag_20": "2018-03-28",
+      "lag_120": "2017-10-31"
+    },
+    {
+      "stock_id": "601318",
+      "signal_month": "2018-05",
+      "research_return_month": "2018-06",
+      "lag_20": "2018-05-03",
+      "lag_120": "2017-11-30"
+    },
+    {
+      "stock_id": "603777",
+      "signal_month": "2017-12",
+      "research_return_month": "2018-01",
+      "lag_20": "2017-12-01",
+      "lag_120": "2017-07-07"
+    },
+    {
+      "stock_id": "603777",
+      "signal_month": "2018-01",
+      "research_return_month": "2018-02",
+      "lag_20": "2018-01-03",
+      "lag_120": "2017-08-08"
+    },
+    {
+      "stock_id": "603777",
+      "signal_month": "2018-02",
+      "research_return_month": "2018-03",
+      "lag_20": "2018-01-24",
+      "lag_120": "2017-08-29"
+    },
+    {
+      "stock_id": "603777",
+      "signal_month": "2018-03",
+      "research_return_month": "2018-04",
+      "lag_20": "2018-03-02",
+      "lag_120": "2017-09-28"
+    },
+    {
+      "stock_id": "603777",
+      "signal_month": "2018-04",
+      "research_return_month": "2018-05",
+      "lag_20": "2018-03-28",
+      "lag_120": "2017-10-31"
+    },
+    {
+      "stock_id": "603777",
+      "signal_month": "2018-05",
+      "research_return_month": "2018-06",
+      "lag_20": "2018-05-03",
+      "lag_120": "2017-11-30"
+    }
+  ],
+  "left_blank": [
+    {
+      "stock_id": "000063",
+      "signal_month": "2018-05",
+      "research_return_month": "2018-06",
+      "reason": "lag_inside_known_halt"
+    },
+    {
+      "stock_id": "000063",
+      "signal_month": "2018-06",
+      "research_return_month": "2018-07",
+      "reason": "not_prehistory_gap"
+    },
+    {
+      "stock_id": "000063",
+      "signal_month": "2018-10",
+      "research_return_month": "2018-11",
+      "reason": "not_prehistory_gap"
+    },
+    {
+      "stock_id": "000063",
+      "signal_month": "2018-11",
+      "research_return_month": "2018-12",
+      "reason": "not_prehistory_gap"
+    },
+    {
+      "stock_id": "000333",
+      "signal_month": "2018-10",
+      "research_return_month": "2018-11",
+      "reason": "not_prehistory_gap"
+    },
+    {
+      "stock_id": "000333",
+      "signal_month": "2019-03",
+      "research_return_month": "2019-04",
+      "reason": "not_prehistory_gap"
+    },
+    {
+      "stock_id": "600030",
+      "signal_month": "2019-01",
+      "research_return_month": "2019-02",
+      "reason": "not_prehistory_gap"
+    },
+    {
+      "stock_id": "600030",
+      "signal_month": "2019-06",
+      "research_return_month": "2019-07",
+      "reason": "not_prehistory_gap"
+    },
+    {
+      "stock_id": "600030",
+      "signal_month": "2022-02",
+      "research_return_month": "2022-03",
+      "reason": "not_prehistory_gap"
+    }
+  ],
+  "window_not_shortened": true,
+  "halt_prices_not_filled": true,
+  "final_test_performance_computed": false
+}

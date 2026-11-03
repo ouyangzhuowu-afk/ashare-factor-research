@@ -238,7 +238,7 @@ def main() -> int:
         "a_2025_exposure_date": "2026-11-03",
         "formal_research_ready": False,
         "full_market": False,
-        "momentum_history": "2017-12至2018-05凑不满120个交易日的本地后复权价，动量记缺失；其后的缺失来自停牌，不填0",
+        "momentum_history": "窗口仍是120个交易日。t-120早于本地后复权起点，或某个滞后交易日没有价格，则动量记缺失，不填0，也不改用相邻有价日",
         "ineligible_month_ends": "月末交易日停牌则eligible=false，不是下载失败",
         "note": "下月后复权价只作为 B 的标签输入。本摘要没有分组收益、IC 或 2025 业绩。A 已于 2026-11-03 把接触记为看过，记录在协作板和 configs，不把业绩数字写进本摘要。",
     }

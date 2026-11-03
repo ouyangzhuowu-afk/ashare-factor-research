@@ -2,7 +2,7 @@
   "source": "REAL",
   "universe": "p05_ten_stocks",
   "panel": "reports/W2-factor-panel/factor_panel.csv",
-  "panel_sha256": "70d1ca24920b5fe493001babad0f55b5f509e68ba0eb7a45025b363b1ade1d68",
+  "panel_sha256": "5f5ba94aa6021e65031c0c75c34e701eab67c9171936ca29658f53595475cb8a",
   "window_return_months": {
     "start": "2018-01",
     "end": "2024-12"
@@ -76,16 +76,23 @@
       },
       "momentum_120_20": {
         "status": "blocked",
-        "error": "2018-01有效股票0只，少于5只；不能生成完整业绩",
+        "error": "2018-04持仓next_close_adjusted缺失或非正；停止业绩，不删股或填零",
         "coverage": {
           "input_rows": 480,
           "months": 48,
           "ineligible_rows": 5,
-          "missing_score_rows": 65,
-          "selected_rows": 410,
-          "selected_count_min": 0,
+          "missing_score_rows": 7,
+          "selected_rows": 468,
+          "selected_count_min": 8,
           "selected_count_max": 10,
           "blocking_rows": [
+            {
+              "stock_id": "000063",
+              "signal_month": "2018-03",
+              "return_month": "2018-04",
+              "field": "next_close_adjusted",
+              "reason": "selected_price_missing_or_nonpositive"
+            },
             {
               "stock_id": "000333",
               "signal_month": "2018-08",

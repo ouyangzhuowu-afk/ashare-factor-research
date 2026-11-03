@@ -17,6 +17,8 @@ if str(ROOT) not in sys.path:
 from src.ashare_size.data.coverage_matrix import P05_TEN_STOCKS  # noqa: E402
 
 YEAR_BATCHES = {
+    # 动量 120 日窗口的前置。信号仍从 2017-12 起，不缩短窗口，也不含 12 月（P05 已覆盖）。
+    "development_ten_stock_daily_2017_prehistory": ("20170101", "20171130"),
     "development_ten_stock_daily_2018": ("20180101", "20181231"),
     "development_ten_stock_daily_2019": ("20190101", "20191231"),
     "development_ten_stock_daily_2020": ("20200101", "20201231"),
