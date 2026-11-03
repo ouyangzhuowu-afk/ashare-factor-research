@@ -70,3 +70,23 @@
 命令：`python scripts/evaluate_factor_panel.py`
 
 开发期四个因子都没有完整净值：反转、低波动和流通市值在 2018-04 因已选股票缺下月价格而整段停止；动量在 2018-01 有效股票为 0（历史窗口不够）而停止。2022 与 2023–2024 的研究版末净值和平均 Rank IC 写在 `reports/W2-panel-eval-2018-2024/REPORT.md`。这是研究版月末收益，不是成交回测，也不是第二周验收。这段当时在功能分支上完成，现已合入 main `a1e32f0`（PR #11）。
+
+## B 交接复核（2026-11-03，Asia/Shanghai）
+
+- W2-EVAL-REAL：确认已合并 main `a1e32f0`（PR #11）。本日需要B评审一行已回复。
+- 接受research.py价格检查修复：转numpy float64后检查有限正数，防止nullable字符串空价格经Series.all跳过；不改变分组、收益、净值或Rank IC语义。新增回归用例已运行通过。
+- B在Python 3.12.13环境复跑98项测试全部通过；evaluate_factor_panel.py运行成功，840行进入允许时期。开发期四因子blocked；验证/稳定性各四因子completed。与A共享摘要对照，除Windows路径分隔符外全部一致。
+- 接入完成不等于业务验收。日历由面板月末构造，尚不是独立日历重核；开发期缺价与动量前置不足未解决。不据验证/稳定性表现选择因子。
+- 2025与扩样闸门不变；A exposed记录保留，不将2025称为双方未见过的独立测试。B未查看真实2025表现。
+- 命令：`.\\.venv\\Scripts\\python.exe -m unittest discover -s tests -v`；`.\\.venv\\Scripts\\python.exe scripts/evaluate_factor_panel.py`。
+- 本地证据reports/local/B_nov3_tests.txt及reports/local/panel_eval_2018_2024/。本回复待PR合并同步，不代表第二周业务验收通过。
+
+## B 独立核算与阻断诊断（2026-11-03）
+
+B已完成scripts/audit_week2_b.py，8组允许时期/因子逐月持仓、权重、组收益、同池基准、净值、回撤与Rank IC核算通过，生成336行逐月诊断。开发期仅诊断，不拼接可用月份。反转/低波动/市值各4个阻断月，动量9个。见docs/B_WEEK2_ACCEPTANCE.md与reports/B_WEEK2_ACCEPTANCE/。状态：本机实跑通过，待A评审，非业务验收。
+
+| 日期 | 找谁 | 要做什么 | 不做什么 |
+| --- | --- | --- | --- |
+| 2026-11-03 | A | 评审B独立核算；提供可复核的独立交易日历/重建办法，确认缺价停牌区间及动量前置历史可得性 | 不补造停牌价、不用下一条记录替代月末，不解封2025或扩样 |
+
+B等待数据证据期间保留既定计算规则。任何估值、停牌或起始期变更先共同确认，不按业绩挑因子。
