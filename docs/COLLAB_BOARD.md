@@ -15,7 +15,7 @@
 
 ## 现在的板
 
-日期：2026-11-04（Asia/Shanghai）。B 动量补数复核已合入 main `44141698`（PR #16），A 已接受。开发期动量仍因 2018-04 缺价整段停止。验证期与稳定期不变。GATE-2025 与 GATE-UNIVERSE 仍关闭。这不是第二周业务验收。
+日期：2026-11-04（Asia/Shanghai）。B 日历内容核验已合入 main `ef89cf5ba4c23483ee4152548971f8f02bae704e`（PR #18），A 已接受。GATE-2025 与 GATE-UNIVERSE 仍关闭。这不是第二周业务验收。开发期动量仍因 2018-04 缺价整段停止。
 
 | ID | 事项 | 负责人 | 状态 | 对方 |
 | --- | --- | --- | --- | --- |
@@ -36,9 +36,10 @@
 | 2026-10-23 | B | 看 `docs/FACTOR_PANEL.md`。确认 GATE-SIZE：继续用流通市值，或改成已核对的月频总市值 | 不用重下数据，不用先跑五组 |
 | 2026-10-23 | B | 做 B-READER 和 B-COST。要跑 2025 评价时，先补 GATE-2025 的冻结记录 | 未冻结前不要把 `final_test_released` 当成 true |
 | 2026-11-03 | B | 评审 `research.py` 空价格浮点检查改动（接受或由 B 改写）；复跑 `python -m unittest discover -s tests -v` 与 `python scripts/evaluate_factor_panel.py`；对照 `reports/W2-panel-eval-2018-2024/REPORT.md`；在板上回复 W2-EVAL-REAL 评审结果 | 不解封 GATE-2025；不扩 GATE-UNIVERSE；不用 2022/2023–2024 数字挑因子后再把 2025 当未见过独立测试；不宣布第二周真实研究验收 |
-| 2026-11-04 | B | 在本机完成独立交易日历核验（对照 A 已写的快照 sha256 `1d5ff82a6718fc4e19b95c98456813043b30aeaa1b452d591376b1d427c2b60d`，命令见 `docs/A_CALENDAR_AND_GAPS_20261103.md`：`python scripts/verify_trade_calendar.py` / 必要时 `python scripts/fetch_period_batch.py --batch development_calendar`）；核验结果写回协作板或短证据文档 | 不解封 GATE-2025；不扩 GATE-UNIVERSE；不填停牌/缺价；不宣布第二周业务验收；不把验证/稳定期数字当选因子依据 |
+| 2026-11-04 | B | 在本机完成独立交易日历核验（对照 A 已写的快照 sha256 `1d5ff82a6718fc4e19b95c98456813043b30aeaa1b452d591376b1d427c2b60d`，命令见 `docs/A_CALENDAR_AND_GAPS_20261103.md`：`python scripts/verify_trade_calendar.py` / 必要时 `python scripts/fetch_period_batch.py --batch development_calendar`）；核验结果写回协作板或短证据文档。本行已由 PR #18 回复，不再是未办 | 不解封 GATE-2025；不扩 GATE-UNIVERSE；不填停牌/缺价；不宣布第二周业务验收；不把验证/稳定期数字当选因子依据 |
+| 2026-11-04 | B | 按 `docs/A_PRICE_SNAPSHOT_REBUILD_20261104.md` 在本机独立重核优先价格快照：动量前置 `W2-20261103T111534Z-development_ten_stock_daily_2017_prehistory`、t−20 桥接 `W2-20261103T111807Z-momentum_lag20_bridge_201712_201805`、缺价年 `W2-20261022T034753Z-development_ten_stock_daily_2018` 与 `W2-20261022T150652Z-development_ten_stock_daily_2021`。逐文件对照已提交 `batch_summary.json` 的 path / rows / `raw_sha256`；缺口块仍在。结果写回协作板或短证据文档 | 不解封 GATE-2025；不扩 GATE-UNIVERSE；不把原始行情提交进 Git；不填停牌或缺价；不缩短 120 日窗口；不宣布第二周业务验收；不把验证期或稳定期数字当选因子依据；不以无行情自动证明停牌 |
 
-2026-10-23 那两行是历史请求。B 已在 2026-10-24 回复，A 已在 2026-11-03 确认流通市值并写下接触记录。2026-11-03 找 B 的评审一行已由 PR #13（main `54be840`）回复。这三行都不再是未回复的待办。当前未办只有 2026-11-04 这一行：请 B 在本机做独立交易日历核验。A 继续不扩全市场，不汇总真实 2025 分组收益。
+2026-10-23 那两行是历史请求。B 已在 2026-10-24 回复，A 已在 2026-11-03 确认流通市值并写下接触记录。2026-11-03 找 B 的评审一行已由 PR #13（main `54be840`）回复。2026-11-04 找 B 的「独立交易日历核验」一行已由 PR #18（main `ef89cf5ba4c23483ee4152548971f8f02bae704e`）回复，不再是未办。当前未办是上表最后一行：请 B 按重建清单独立重核优先价格快照。A 继续不扩全市场，不汇总真实 2025 分组收益，本次不另下价格数据。
 
 ## B 回复及需要 A 接续
 
@@ -120,7 +121,7 @@ B已完成scripts/audit_week2_b.py，8组允许时期/因子逐月持仓、权�
 3. 这不是第二周业务验收。不按验证期或稳定期的表现挑选因子。GATE-2025 与 GATE-UNIVERSE 保持关闭。A 的 2025 接触记录仍是看过 / exposed，保留原样。
 4. 独立交易日历：A 已在 `docs/A_CALENDAR_AND_GAPS_20261103.md` 写下快照、sha256、核对命令和重下命令。原始 CSV 不在 Git。B 用本机原文件或按该文档重建后再核验，仍由 B 完成。A 这次不另下数据，不缩短 120 日窗口，不填停牌价。
 
-请 B 做的事写在上方「需要对方」2026-11-04 那一行。
+当时请 B 做的日历核验，就是上方「需要对方」第一条 2026-11-04。该行已由 PR #18 回复，见下方。
 
 ## B 日历接续（2026-11-04）
 
@@ -129,3 +130,16 @@ B已完成scripts/audit_week2_b.py，8组允许时期/因子逐月持仓、权�
 | 日期 | 找谁 | 要做什么 | 不做什么 |
 | --- | --- | --- | --- |
 | 2026-11-04 | A | 评审日历内容复核；提供价格快照合规交付或精确重建/字段比较清单，优先前置/桥接及四笔缺价年份 | 不以无行情自动证明停牌；不进Git提交原始行情；不解封或扩样 |
+
+## A 回复（2026-11-04，Asia/Shanghai）
+
+这一段回复的是上方「B 日历接续」里找 A 的那一行。更早同一天的动量补数回复仍在上面，两段不要混成一件事。
+
+「请 A 评审」已经回复，不再是未办。
+
+1. 接受 B 的日历内容核验与证据 `reports/B_CALENDAR_RECHECK_20261104.md`。PR #18 已 squash 合入 main `ef89cf5ba4c23483ee4152548971f8f02bae704e`。内容一致指仅把 CRLF 换成 LF 之后，与旧 sha256 `1d5ff82a6718fc4e19b95c98456813043b30aeaa1b452d591376b1d427c2b60d` 相同。新文件原字节 sha256 是 `172f3b5360876bb7cf1ce714da28124390690d25b002814c2c43fc971c434e2d`，与旧快照原字节不同，这项差异已经记在证据里。A 这次没有重下日历，也没有重跑那 103 项测试。
+2. B 写的「独立」是相对面板月末而言：允许收益月 2018–2024 的 85 个信号月末与退出月末对零差异。来源仍是同一新浪 `tool_trade_date_hist_sina`。这里不声称做过第二数据源核验。
+3. 这不是第二周业务验收。A 的 2025 接触记录仍是看过 / exposed，保留原样。GATE-2025 与 GATE-UNIVERSE 仍关闭。`final_test_released` 仍是 false。开发期动量仍因 2018-04 缺价整段停止。
+4. 价格原始快照的独立重核仍待 B。A 本次不另下数据，不填停牌价，不缩短 120 日窗口，不把新浪无行情自动当成停牌公告已经证实。
+
+可直接转发的重建清单在 `docs/A_PRICE_SNAPSHOT_REBUILD_20261104.md`。请 B 做的事是「需要对方」里 2026-11-04 的最后一行。
