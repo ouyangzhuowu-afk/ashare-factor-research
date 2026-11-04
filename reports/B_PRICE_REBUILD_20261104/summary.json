@@ -1,0 +1,101 @@
+{
+  "requests": 80,
+  "byte_identical": 0,
+  "newline_only": 80,
+  "rows_all_match": true,
+  "gap_checks": [
+    {
+      "stock_id": "000063",
+      "adjust": "",
+      "batch": "W2-20261103T111807Z-momentum_lag20_bridge_201712_201805",
+      "start": "2018-04-17",
+      "end": "2018-05-31",
+      "missing_trading_days": 31,
+      "present_rows": 0
+    },
+    {
+      "stock_id": "000063",
+      "adjust": "hfq",
+      "batch": "W2-20261103T111807Z-momentum_lag20_bridge_201712_201805",
+      "start": "2018-04-17",
+      "end": "2018-05-31",
+      "missing_trading_days": 31,
+      "present_rows": 0
+    },
+    {
+      "stock_id": "000063",
+      "adjust": "",
+      "batch": "W2-20261022T034753Z-development_ten_stock_daily_2018",
+      "start": "2018-04-17",
+      "end": "2018-06-12",
+      "missing_trading_days": 39,
+      "present_rows": 0
+    },
+    {
+      "stock_id": "000063",
+      "adjust": "hfq",
+      "batch": "W2-20261022T034753Z-development_ten_stock_daily_2018",
+      "start": "2018-04-17",
+      "end": "2018-06-12",
+      "missing_trading_days": 39,
+      "present_rows": 0
+    },
+    {
+      "stock_id": "000333",
+      "adjust": "",
+      "batch": "W2-20261022T034753Z-development_ten_stock_daily_2018",
+      "start": "2018-09-10",
+      "end": "2018-10-26",
+      "missing_trading_days": 29,
+      "present_rows": 0
+    },
+    {
+      "stock_id": "000333",
+      "adjust": "hfq",
+      "batch": "W2-20261022T034753Z-development_ten_stock_daily_2018",
+      "start": "2018-09-10",
+      "end": "2018-10-26",
+      "missing_trading_days": 29,
+      "present_rows": 0
+    },
+    {
+      "stock_id": "600030",
+      "adjust": "",
+      "batch": "W2-20261022T034753Z-development_ten_stock_daily_2018",
+      "start": "2018-12-25",
+      "end": "2018-12-28",
+      "missing_trading_days": 4,
+      "present_rows": 0
+    },
+    {
+      "stock_id": "600030",
+      "adjust": "hfq",
+      "batch": "W2-20261022T034753Z-development_ten_stock_daily_2018",
+      "start": "2018-12-25",
+      "end": "2018-12-28",
+      "missing_trading_days": 4,
+      "present_rows": 0
+    },
+    {
+      "stock_id": "000063",
+      "adjust": "",
+      "batch": "W2-20261022T150652Z-development_ten_stock_daily_2021",
+      "start": "2021-03-31",
+      "end": "2021-03-31",
+      "missing_trading_days": 1,
+      "present_rows": 0
+    },
+    {
+      "stock_id": "000063",
+      "adjust": "hfq",
+      "batch": "W2-20261022T150652Z-development_ten_stock_daily_2021",
+      "start": "2021-03-31",
+      "end": "2021-03-31",
+      "missing_trading_days": 1,
+      "present_rows": 0
+    }
+  ],
+  "business_acceptance": false,
+  "final_test_released": false,
+  "notes": "same Sina source; missing quotes do not prove exchange suspension"
+}
