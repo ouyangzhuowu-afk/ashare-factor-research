@@ -1,0 +1,747 @@
+{
+  "mode": "research",
+  "universe": "ten_preselected_stocks",
+  "development": "blocked",
+  "phases": {
+    "validation": {
+      "reversal_20": {
+        "q5_minus_q1": {
+          "valid_months": 12,
+          "missing_months": 0,
+          "mean": 0.05454219737211714,
+          "median": 0.02072282976109795,
+          "monthly_sample_sd": 0.09957803184177454,
+          "positive_months": 10,
+          "omit_quarters": {
+            "omissions": [
+              {
+                "omitted_quarter": "2022Q1",
+                "mean": 0.0689830763109778,
+                "valid_months": 9
+              },
+              {
+                "omitted_quarter": "2022Q2",
+                "mean": 0.05071109876912669,
+                "valid_months": 9
+              },
+              {
+                "omitted_quarter": "2022Q3",
+                "mean": 0.07078073445500221,
+                "valid_months": 9
+              },
+              {
+                "omitted_quarter": "2022Q4",
+                "mean": 0.027693879953361866,
+                "valid_months": 9
+              }
+            ],
+            "min_mean": 0.027693879953361866,
+            "max_mean": 0.07078073445500221,
+            "opposite_signs": false
+          }
+        },
+        "rank_ic": {
+          "valid_months": 12,
+          "missing_months": 0,
+          "mean": 0.30227272727272725,
+          "median": 0.24848484848484845,
+          "monthly_sample_sd": 0.2500392322501526,
+          "positive_months": 11,
+          "omit_quarters": {
+            "omissions": [
+              {
+                "omitted_quarter": "2022Q1",
+                "mean": 0.3306397306397306,
+                "valid_months": 9
+              },
+              {
+                "omitted_quarter": "2022Q2",
+                "mean": 0.3013468013468013,
+                "valid_months": 9
+              },
+              {
+                "omitted_quarter": "2022Q3",
+                "mean": 0.3242424242424242,
+                "valid_months": 9
+              },
+              {
+                "omitted_quarter": "2022Q4",
+                "mean": 0.25286195286195284,
+                "valid_months": 9
+              }
+            ],
+            "min_mean": 0.25286195286195284,
+            "max_mean": 0.3306397306397306,
+            "opposite_signs": false
+          }
+        }
+      },
+      "momentum_120_20": {
+        "q5_minus_q1": {
+          "valid_months": 12,
+          "missing_months": 0,
+          "mean": 0.01986502082828521,
+          "median": 0.0164659458984492,
+          "monthly_sample_sd": 0.045800065980444116,
+          "positive_months": 6,
+          "omit_quarters": {
+            "omissions": [
+              {
+                "omitted_quarter": "2022Q1",
+                "mean": 0.026900238659589924,
+                "valid_months": 9
+              },
+              {
+                "omitted_quarter": "2022Q2",
+                "mean": 0.015684748349759157,
+                "valid_months": 9
+              },
+              {
+                "omitted_quarter": "2022Q3",
+                "mean": 0.026625360653093157,
+                "valid_months": 9
+              },
+              {
+                "omitted_quarter": "2022Q4",
+                "mean": 0.0102497356506986,
+                "valid_months": 9
+              }
+            ],
+            "min_mean": 0.0102497356506986,
+            "max_mean": 0.026900238659589924,
+            "opposite_signs": false
+          }
+        },
+        "rank_ic": {
+          "valid_months": 12,
+          "missing_months": 0,
+          "mean": 0.018813131313131295,
+          "median": -0.0060606060606061,
+          "monthly_sample_sd": 0.3288932041967637,
+          "positive_months": 6,
+          "omit_quarters": {
+            "omissions": [
+              {
+                "omitted_quarter": "2022Q1",
+                "mean": 0.07878787878787877,
+                "valid_months": 9
+              },
+              {
+                "omitted_quarter": "2022Q2",
+                "mean": 0.021717171717171697,
+                "valid_months": 9
+              },
+              {
+                "omitted_quarter": "2022Q3",
+                "mean": -0.046969696969696974,
+                "valid_months": 9
+              },
+              {
+                "omitted_quarter": "2022Q4",
+                "mean": 0.021717171717171697,
+                "valid_months": 9
+              }
+            ],
+            "min_mean": -0.046969696969696974,
+            "max_mean": 0.07878787878787877,
+            "opposite_signs": true
+          }
+        }
+      },
+      "low_vol_20": {
+        "q5_minus_q1": {
+          "valid_months": 12,
+          "missing_months": 0,
+          "mean": -0.00988305688236591,
+          "median": 0.0015888445530938002,
+          "monthly_sample_sd": 0.09984097049334456,
+          "positive_months": 6,
+          "omit_quarters": {
+            "omissions": [
+              {
+                "omitted_quarter": "2022Q1",
+                "mean": -0.024223566702446825,
+                "valid_months": 9
+              },
+              {
+                "omitted_quarter": "2022Q2",
+                "mean": 0.0003372687233780422,
+                "valid_months": 9
+              },
+              {
+                "omitted_quarter": "2022Q3",
+                "mean": -0.03350193389198037,
+                "valid_months": 9
+              },
+              {
+                "omitted_quarter": "2022Q4",
+                "mean": 0.01785600434158551,
+                "valid_months": 9
+              }
+            ],
+            "min_mean": -0.03350193389198037,
+            "max_mean": 0.01785600434158551,
+            "opposite_signs": true
+          }
+        },
+        "rank_ic": {
+          "valid_months": 12,
+          "missing_months": 0,
+          "mean": 0.06969696969696967,
+          "median": 0.0242424242424242,
+          "monthly_sample_sd": 0.41646601730262517,
+          "positive_months": 7,
+          "omit_quarters": {
+            "omissions": [
+              {
+                "omitted_quarter": "2022Q1",
+                "mean": 0.038383838383838374,
+                "valid_months": 9
+              },
+              {
+                "omitted_quarter": "2022Q2",
+                "mean": 0.08956228956228952,
+                "valid_months": 9
+              },
+              {
+                "omitted_quarter": "2022Q3",
+                "mean": -0.014141414141414163,
+                "valid_months": 9
+              },
+              {
+                "omitted_quarter": "2022Q4",
+                "mean": 0.16498316498316493,
+                "valid_months": 9
+              }
+            ],
+            "min_mean": -0.014141414141414163,
+            "max_mean": 0.16498316498316493,
+            "opposite_signs": true
+          }
+        }
+      },
+      "size_score_float": {
+        "q5_minus_q1": {
+          "valid_months": 12,
+          "missing_months": 0,
+          "mean": 0.021422275242483416,
+          "median": -0.012360734641631151,
+          "monthly_sample_sd": 0.11910220776429473,
+          "positive_months": 6,
+          "omit_quarters": {
+            "omissions": [
+              {
+                "omitted_quarter": "2022Q1",
+                "mean": 0.044496912929370906,
+                "valid_months": 9
+              },
+              {
+                "omitted_quarter": "2022Q2",
+                "mean": 0.021213082093273078,
+                "valid_months": 9
+              },
+              {
+                "omitted_quarter": "2022Q3",
+                "mean": 0.022530276461818342,
+                "valid_months": 9
+              },
+              {
+                "omitted_quarter": "2022Q4",
+                "mean": -0.0025511705145286677,
+                "valid_months": 9
+              }
+            ],
+            "min_mean": -0.0025511705145286677,
+            "max_mean": 0.044496912929370906,
+            "opposite_signs": true
+          }
+        },
+        "rank_ic": {
+          "valid_months": 12,
+          "missing_months": 0,
+          "mean": -0.03535353535353537,
+          "median": 0.06060606060606055,
+          "monthly_sample_sd": 0.4159426884989783,
+          "positive_months": 7,
+          "omit_quarters": {
+            "omissions": [
+              {
+                "omitted_quarter": "2022Q1",
+                "mean": 0.012794612794612765,
+                "valid_months": 9
+              },
+              {
+                "omitted_quarter": "2022Q2",
+                "mean": -0.05185185185185187,
+                "valid_months": 9
+              },
+              {
+                "omitted_quarter": "2022Q3",
+                "mean": -0.045117845117845126,
+                "valid_months": 9
+              },
+              {
+                "omitted_quarter": "2022Q4",
+                "mean": -0.05723905723905725,
+                "valid_months": 9
+              }
+            ],
+            "min_mean": -0.05723905723905725,
+            "max_mean": 0.012794612794612765,
+            "opposite_signs": true
+          }
+        }
+      }
+    },
+    "stability": {
+      "reversal_20": {
+        "q5_minus_q1": {
+          "valid_months": 24,
+          "missing_months": 0,
+          "mean": -0.02029053059020642,
+          "median": -0.015033432628738451,
+          "monthly_sample_sd": 0.08423330794523273,
+          "positive_months": 9,
+          "omit_quarters": {
+            "omissions": [
+              {
+                "omitted_quarter": "2023Q1",
+                "mean": -0.017122011370268697,
+                "valid_months": 21
+              },
+              {
+                "omitted_quarter": "2023Q2",
+                "mean": -0.017921419300040653,
+                "valid_months": 21
+              },
+              {
+                "omitted_quarter": "2023Q3",
+                "mean": -0.0308325310595739,
+                "valid_months": 21
+              },
+              {
+                "omitted_quarter": "2023Q4",
+                "mean": -0.018709844446655348,
+                "valid_months": 21
+              },
+              {
+                "omitted_quarter": "2024Q1",
+                "mean": -0.026079636369607095,
+                "valid_months": 21
+              },
+              {
+                "omitted_quarter": "2024Q2",
+                "mean": -0.020972492146929533,
+                "valid_months": 21
+              },
+              {
+                "omitted_quarter": "2024Q3",
+                "mean": -0.020843595500925786,
+                "valid_months": 21
+              },
+              {
+                "omitted_quarter": "2024Q4",
+                "mean": -0.009842714527650358,
+                "valid_months": 21
+              }
+            ],
+            "min_mean": -0.0308325310595739,
+            "max_mean": -0.009842714527650358,
+            "opposite_signs": false
+          }
+        },
+        "rank_ic": {
+          "valid_months": 24,
+          "missing_months": 0,
+          "mean": -0.08939393939393939,
+          "median": -0.10909090909090904,
+          "monthly_sample_sd": 0.30382635886650267,
+          "positive_months": 10,
+          "omit_quarters": {
+            "omissions": [
+              {
+                "omitted_quarter": "2023Q1",
+                "mean": -0.07763347763347762,
+                "valid_months": 21
+              },
+              {
+                "omitted_quarter": "2023Q2",
+                "mean": -0.07994227994227993,
+                "valid_months": 21
+              },
+              {
+                "omitted_quarter": "2023Q3",
+                "mean": -0.1209235209235209,
+                "valid_months": 21
+              },
+              {
+                "omitted_quarter": "2023Q4",
+                "mean": -0.0984126984126984,
+                "valid_months": 21
+              },
+              {
+                "omitted_quarter": "2024Q1",
+                "mean": -0.09437229437229436,
+                "valid_months": 21
+              },
+              {
+                "omitted_quarter": "2024Q2",
+                "mean": -0.10187590187590186,
+                "valid_months": 21
+              },
+              {
+                "omitted_quarter": "2024Q3",
+                "mean": -0.07878787878787878,
+                "valid_months": 21
+              },
+              {
+                "omitted_quarter": "2024Q4",
+                "mean": -0.06320346320346319,
+                "valid_months": 21
+              }
+            ],
+            "min_mean": -0.1209235209235209,
+            "max_mean": -0.06320346320346319,
+            "opposite_signs": false
+          }
+        }
+      },
+      "momentum_120_20": {
+        "q5_minus_q1": {
+          "valid_months": 24,
+          "missing_months": 0,
+          "mean": -0.0031796188731753484,
+          "median": 0.00470089619948345,
+          "monthly_sample_sd": 0.1113464208367915,
+          "positive_months": 14,
+          "omit_quarters": {
+            "omissions": [
+              {
+                "omitted_quarter": "2023Q1",
+                "mean": 0.0052018905786574594,
+                "valid_months": 21
+              },
+              {
+                "omitted_quarter": "2023Q2",
+                "mean": -0.01871158559329754,
+                "valid_months": 21
+              },
+              {
+                "omitted_quarter": "2023Q3",
+                "mean": 0.001397069248103059,
+                "valid_months": 21
+              },
+              {
+                "omitted_quarter": "2023Q4",
+                "mean": -0.005419493315639898,
+                "valid_months": 21
+              },
+              {
+                "omitted_quarter": "2024Q1",
+                "mean": -0.006103337403128236,
+                "valid_months": 21
+              },
+              {
+                "omitted_quarter": "2024Q2",
+                "mean": -0.014226344256120979,
+                "valid_months": 21
+              },
+              {
+                "omitted_quarter": "2024Q3",
+                "mean": 0.0024666804958205788,
+                "valid_months": 21
+              },
+              {
+                "omitted_quarter": "2024Q4",
+                "mean": 0.00995816926020277,
+                "valid_months": 21
+              }
+            ],
+            "min_mean": -0.01871158559329754,
+            "max_mean": 0.00995816926020277,
+            "opposite_signs": true
+          }
+        },
+        "rank_ic": {
+          "valid_months": 24,
+          "missing_months": 0,
+          "mean": 0.043434343434343416,
+          "median": 0.03030303030303025,
+          "monthly_sample_sd": 0.458450216842403,
+          "positive_months": 14,
+          "omit_quarters": {
+            "omissions": [
+              {
+                "omitted_quarter": "2023Q1",
+                "mean": 0.10937950937950935,
+                "valid_months": 21
+              },
+              {
+                "omitted_quarter": "2023Q2",
+                "mean": -0.00028860028860029337,
+                "valid_months": 21
+              },
+              {
+                "omitted_quarter": "2023Q3",
+                "mean": 0.05339105339105337,
+                "valid_months": 21
+              },
+              {
+                "omitted_quarter": "2023Q4",
+                "mean": 0.042424242424242406,
+                "valid_months": 21
+              },
+              {
+                "omitted_quarter": "2024Q1",
+                "mean": 0.014718614718614707,
+                "valid_months": 21
+              },
+              {
+                "omitted_quarter": "2024Q2",
+                "mean": -0.0037518037518037644,
+                "valid_months": 21
+              },
+              {
+                "omitted_quarter": "2024Q3",
+                "mean": 0.07532467532467531,
+                "valid_months": 21
+              },
+              {
+                "omitted_quarter": "2024Q4",
+                "mean": 0.05627705627705626,
+                "valid_months": 21
+              }
+            ],
+            "min_mean": -0.0037518037518037644,
+            "max_mean": 0.10937950937950935,
+            "opposite_signs": true
+          }
+        }
+      },
+      "low_vol_20": {
+        "q5_minus_q1": {
+          "valid_months": 24,
+          "missing_months": 0,
+          "mean": 0.007854010287050284,
+          "median": 0.0009866444506850499,
+          "monthly_sample_sd": 0.09323152006904174,
+          "positive_months": 12,
+          "omit_quarters": {
+            "omissions": [
+              {
+                "omitted_quarter": "2023Q1",
+                "mean": 0.005697273069560591,
+                "valid_months": 21
+              },
+              {
+                "omitted_quarter": "2023Q2",
+                "mean": 0.01584101542466071,
+                "valid_months": 21
+              },
+              {
+                "omitted_quarter": "2023Q3",
+                "mean": -0.0034429354101348,
+                "valid_months": 21
+              },
+              {
+                "omitted_quarter": "2023Q4",
+                "mean": 0.01120083083015729,
+                "valid_months": 21
+              },
+              {
+                "omitted_quarter": "2024Q1",
+                "mean": 0.006102731086612796,
+                "valid_months": 21
+              },
+              {
+                "omitted_quarter": "2024Q2",
+                "mean": 0.004121073589410953,
+                "valid_months": 21
+              },
+              {
+                "omitted_quarter": "2024Q3",
+                "mean": 0.012096732486614005,
+                "valid_months": 21
+              },
+              {
+                "omitted_quarter": "2024Q4",
+                "mean": 0.011215361219520725,
+                "valid_months": 21
+              }
+            ],
+            "min_mean": -0.0034429354101348,
+            "max_mean": 0.01584101542466071,
+            "opposite_signs": true
+          }
+        },
+        "rank_ic": {
+          "valid_months": 24,
+          "missing_months": 0,
+          "mean": 0.1025252525252525,
+          "median": 0.03636363636363635,
+          "monthly_sample_sd": 0.33806400763702316,
+          "positive_months": 16,
+          "omit_quarters": {
+            "omissions": [
+              {
+                "omitted_quarter": "2023Q1",
+                "mean": 0.11399711399711397,
+                "valid_months": 21
+              },
+              {
+                "omitted_quarter": "2023Q2",
+                "mean": 0.13419913419913418,
+                "valid_months": 21
+              },
+              {
+                "omitted_quarter": "2023Q3",
+                "mean": 0.05743145743145742,
+                "valid_months": 21
+              },
+              {
+                "omitted_quarter": "2023Q4",
+                "mean": 0.14170274170274166,
+                "valid_months": 21
+              },
+              {
+                "omitted_quarter": "2024Q1",
+                "mean": 0.058585858585858575,
+                "valid_months": 21
+              },
+              {
+                "omitted_quarter": "2024Q2",
+                "mean": 0.09956709956709955,
+                "valid_months": 21
+              },
+              {
+                "omitted_quarter": "2024Q3",
+                "mean": 0.0984126984126984,
+                "valid_months": 21
+              },
+              {
+                "omitted_quarter": "2024Q4",
+                "mean": 0.11630591630591629,
+                "valid_months": 21
+              }
+            ],
+            "min_mean": 0.05743145743145742,
+            "max_mean": 0.14170274170274166,
+            "opposite_signs": false
+          }
+        }
+      },
+      "size_score_float": {
+        "q5_minus_q1": {
+          "valid_months": 24,
+          "missing_months": 0,
+          "mean": -0.002341604660764441,
+          "median": 0.00097727786161075,
+          "monthly_sample_sd": 0.08163747003575868,
+          "positive_months": 13,
+          "omit_quarters": {
+            "omissions": [
+              {
+                "omitted_quarter": "2023Q1",
+                "mean": -0.0044122586149023995,
+                "valid_months": 21
+              },
+              {
+                "omitted_quarter": "2023Q2",
+                "mean": -0.003212365609898966,
+                "valid_months": 21
+              },
+              {
+                "omitted_quarter": "2023Q3",
+                "mean": 0.0028647621193074336,
+                "valid_months": 21
+              },
+              {
+                "omitted_quarter": "2023Q4",
+                "mean": -0.003993133403115209,
+                "valid_months": 21
+              },
+              {
+                "omitted_quarter": "2024Q1",
+                "mean": 0.0010543245607501385,
+                "valid_months": 21
+              },
+              {
+                "omitted_quarter": "2024Q2",
+                "mean": 0.004813545653818534,
+                "valid_months": 21
+              },
+              {
+                "omitted_quarter": "2024Q3",
+                "mean": -0.007945575262935833,
+                "valid_months": 21
+              },
+              {
+                "omitted_quarter": "2024Q4",
+                "mean": -0.007902136729139229,
+                "valid_months": 21
+              }
+            ],
+            "min_mean": -0.007945575262935833,
+            "max_mean": 0.004813545653818534,
+            "opposite_signs": true
+          }
+        },
+        "rank_ic": {
+          "valid_months": 24,
+          "missing_months": 0,
+          "mean": -0.11565656565656564,
+          "median": -0.09090909090909086,
+          "monthly_sample_sd": 0.3519869473268674,
+          "positive_months": 9,
+          "omit_quarters": {
+            "omissions": [
+              {
+                "omitted_quarter": "2023Q1",
+                "mean": -0.10995670995670993,
+                "valid_months": 21
+              },
+              {
+                "omitted_quarter": "2023Q2",
+                "mean": -0.11976911976911975,
+                "valid_months": 21
+              },
+              {
+                "omitted_quarter": "2023Q3",
+                "mean": -0.07417027417027415,
+                "valid_months": 21
+              },
+              {
+                "omitted_quarter": "2023Q4",
+                "mean": -0.1457431457431457,
+                "valid_months": 21
+              },
+              {
+                "omitted_quarter": "2024Q1",
+                "mean": -0.0828282828282828,
+                "valid_months": 21
+              },
+              {
+                "omitted_quarter": "2024Q2",
+                "mean": -0.12150072150072147,
+                "valid_months": 21
+              },
+              {
+                "omitted_quarter": "2024Q3",
+                "mean": -0.11630591630591629,
+                "valid_months": 21
+              },
+              {
+                "omitted_quarter": "2024Q4",
+                "mean": -0.15497835497835497,
+                "valid_months": 21
+              }
+            ],
+            "min_mean": -0.15497835497835497,
+            "max_mean": -0.07417027417027415,
+            "opposite_signs": false
+          }
+        }
+      }
+    }
+  }
+}
