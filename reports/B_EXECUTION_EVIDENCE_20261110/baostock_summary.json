@@ -1,0 +1,172 @@
+{
+  "sz.000001": {
+    "dates": [
+      "2018-01-02",
+      "2018-02-01"
+    ],
+    "daily_status": [
+      "1",
+      "1"
+    ],
+    "close_matches_sina": true,
+    "dividend_response_counts": {
+      "2017": 1,
+      "2018": 1
+    },
+    "events_in_window": 0,
+    "adjust_factor_events": 0
+  },
+  "sz.000002": {
+    "dates": [
+      "2018-01-02",
+      "2018-02-01"
+    ],
+    "daily_status": [
+      "1",
+      "1"
+    ],
+    "close_matches_sina": true,
+    "dividend_response_counts": {
+      "2017": 1,
+      "2018": 1
+    },
+    "events_in_window": 0,
+    "adjust_factor_events": 0
+  },
+  "sz.000063": {
+    "dates": [
+      "2018-01-02",
+      "2018-02-01"
+    ],
+    "daily_status": [
+      "1",
+      "1"
+    ],
+    "close_matches_sina": true,
+    "dividend_response_counts": {
+      "2017": 0,
+      "2018": 0
+    },
+    "events_in_window": 0,
+    "adjust_factor_events": 0
+  },
+  "sz.000333": {
+    "dates": [
+      "2018-01-02",
+      "2018-02-01"
+    ],
+    "daily_status": [
+      "1",
+      "1"
+    ],
+    "close_matches_sina": true,
+    "dividend_response_counts": {
+      "2017": 1,
+      "2018": 1
+    },
+    "events_in_window": 0,
+    "adjust_factor_events": 0
+  },
+  "sh.600000": {
+    "dates": [
+      "2018-01-02",
+      "2018-02-01"
+    ],
+    "daily_status": [
+      "1",
+      "1"
+    ],
+    "close_matches_sina": true,
+    "dividend_response_counts": {
+      "2017": 1,
+      "2018": 1
+    },
+    "events_in_window": 0,
+    "adjust_factor_events": 0
+  },
+  "sh.600030": {
+    "dates": [
+      "2018-01-02",
+      "2018-02-01"
+    ],
+    "daily_status": [
+      "1",
+      "1"
+    ],
+    "close_matches_sina": true,
+    "dividend_response_counts": {
+      "2017": 1,
+      "2018": 1
+    },
+    "events_in_window": 0,
+    "adjust_factor_events": 0
+  },
+  "sh.600036": {
+    "dates": [
+      "2018-01-02",
+      "2018-02-01"
+    ],
+    "daily_status": [
+      "1",
+      "1"
+    ],
+    "close_matches_sina": true,
+    "dividend_response_counts": {
+      "2017": 1,
+      "2018": 1
+    },
+    "events_in_window": 0,
+    "adjust_factor_events": 0
+  },
+  "sh.600519": {
+    "dates": [
+      "2018-01-02",
+      "2018-02-01"
+    ],
+    "daily_status": [
+      "1",
+      "1"
+    ],
+    "close_matches_sina": true,
+    "dividend_response_counts": {
+      "2017": 1,
+      "2018": 1
+    },
+    "events_in_window": 0,
+    "adjust_factor_events": 0
+  },
+  "sh.601318": {
+    "dates": [
+      "2018-01-02",
+      "2018-02-01"
+    ],
+    "daily_status": [
+      "1",
+      "1"
+    ],
+    "close_matches_sina": true,
+    "dividend_response_counts": {
+      "2017": 2,
+      "2018": 3
+    },
+    "events_in_window": 0,
+    "adjust_factor_events": 0
+  },
+  "sh.603777": {
+    "dates": [
+      "2018-01-02",
+      "2018-02-01"
+    ],
+    "daily_status": [
+      "1",
+      "1"
+    ],
+    "close_matches_sina": true,
+    "dividend_response_counts": {
+      "2017": 1,
+      "2018": 1
+    },
+    "events_in_window": 0,
+    "adjust_factor_events": 0
+  }
+}
