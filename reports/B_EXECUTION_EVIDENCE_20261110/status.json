@@ -1,0 +1,386 @@
+{
+  "direction_status": [
+    {
+      "stock": "000001.SZ",
+      "date": "2018-01-02",
+      "side": "buy",
+      "status": "unknown",
+      "evidence": null,
+      "reason": "directional_execution_evidence_unavailable"
+    },
+    {
+      "stock": "000001.SZ",
+      "date": "2018-01-02",
+      "side": "sell",
+      "status": "unknown",
+      "evidence": null,
+      "reason": "directional_execution_evidence_unavailable"
+    },
+    {
+      "stock": "000002.SZ",
+      "date": "2018-01-02",
+      "side": "buy",
+      "status": "unknown",
+      "evidence": null,
+      "reason": "directional_execution_evidence_unavailable"
+    },
+    {
+      "stock": "000002.SZ",
+      "date": "2018-01-02",
+      "side": "sell",
+      "status": "unknown",
+      "evidence": null,
+      "reason": "directional_execution_evidence_unavailable"
+    },
+    {
+      "stock": "000063.SZ",
+      "date": "2018-01-02",
+      "side": "buy",
+      "status": "unknown",
+      "evidence": null,
+      "reason": "directional_execution_evidence_unavailable"
+    },
+    {
+      "stock": "000063.SZ",
+      "date": "2018-01-02",
+      "side": "sell",
+      "status": "unknown",
+      "evidence": null,
+      "reason": "directional_execution_evidence_unavailable"
+    },
+    {
+      "stock": "000333.SZ",
+      "date": "2018-01-02",
+      "side": "buy",
+      "status": "unknown",
+      "evidence": null,
+      "reason": "directional_execution_evidence_unavailable"
+    },
+    {
+      "stock": "000333.SZ",
+      "date": "2018-01-02",
+      "side": "sell",
+      "status": "unknown",
+      "evidence": null,
+      "reason": "directional_execution_evidence_unavailable"
+    },
+    {
+      "stock": "600000.SH",
+      "date": "2018-01-02",
+      "side": "buy",
+      "status": "unknown",
+      "evidence": null,
+      "reason": "directional_execution_evidence_unavailable"
+    },
+    {
+      "stock": "600000.SH",
+      "date": "2018-01-02",
+      "side": "sell",
+      "status": "unknown",
+      "evidence": null,
+      "reason": "directional_execution_evidence_unavailable"
+    },
+    {
+      "stock": "600030.SH",
+      "date": "2018-01-02",
+      "side": "buy",
+      "status": "unknown",
+      "evidence": null,
+      "reason": "directional_execution_evidence_unavailable"
+    },
+    {
+      "stock": "600030.SH",
+      "date": "2018-01-02",
+      "side": "sell",
+      "status": "unknown",
+      "evidence": null,
+      "reason": "directional_execution_evidence_unavailable"
+    },
+    {
+      "stock": "600036.SH",
+      "date": "2018-01-02",
+      "side": "buy",
+      "status": "unknown",
+      "evidence": null,
+      "reason": "directional_execution_evidence_unavailable"
+    },
+    {
+      "stock": "600036.SH",
+      "date": "2018-01-02",
+      "side": "sell",
+      "status": "unknown",
+      "evidence": null,
+      "reason": "directional_execution_evidence_unavailable"
+    },
+    {
+      "stock": "600519.SH",
+      "date": "2018-01-02",
+      "side": "buy",
+      "status": "unknown",
+      "evidence": null,
+      "reason": "directional_execution_evidence_unavailable"
+    },
+    {
+      "stock": "600519.SH",
+      "date": "2018-01-02",
+      "side": "sell",
+      "status": "unknown",
+      "evidence": null,
+      "reason": "directional_execution_evidence_unavailable"
+    },
+    {
+      "stock": "601318.SH",
+      "date": "2018-01-02",
+      "side": "buy",
+      "status": "unknown",
+      "evidence": null,
+      "reason": "directional_execution_evidence_unavailable"
+    },
+    {
+      "stock": "601318.SH",
+      "date": "2018-01-02",
+      "side": "sell",
+      "status": "unknown",
+      "evidence": null,
+      "reason": "directional_execution_evidence_unavailable"
+    },
+    {
+      "stock": "603777.SH",
+      "date": "2018-01-02",
+      "side": "buy",
+      "status": "unknown",
+      "evidence": null,
+      "reason": "directional_execution_evidence_unavailable"
+    },
+    {
+      "stock": "603777.SH",
+      "date": "2018-01-02",
+      "side": "sell",
+      "status": "unknown",
+      "evidence": null,
+      "reason": "directional_execution_evidence_unavailable"
+    },
+    {
+      "stock": "000001.SZ",
+      "date": "2018-02-01",
+      "side": "buy",
+      "status": "unknown",
+      "evidence": null,
+      "reason": "directional_execution_evidence_unavailable"
+    },
+    {
+      "stock": "000001.SZ",
+      "date": "2018-02-01",
+      "side": "sell",
+      "status": "unknown",
+      "evidence": null,
+      "reason": "directional_execution_evidence_unavailable"
+    },
+    {
+      "stock": "000002.SZ",
+      "date": "2018-02-01",
+      "side": "buy",
+      "status": "unknown",
+      "evidence": null,
+      "reason": "directional_execution_evidence_unavailable"
+    },
+    {
+      "stock": "000002.SZ",
+      "date": "2018-02-01",
+      "side": "sell",
+      "status": "unknown",
+      "evidence": null,
+      "reason": "directional_execution_evidence_unavailable"
+    },
+    {
+      "stock": "000063.SZ",
+      "date": "2018-02-01",
+      "side": "buy",
+      "status": "unknown",
+      "evidence": null,
+      "reason": "directional_execution_evidence_unavailable"
+    },
+    {
+      "stock": "000063.SZ",
+      "date": "2018-02-01",
+      "side": "sell",
+      "status": "unknown",
+      "evidence": null,
+      "reason": "directional_execution_evidence_unavailable"
+    },
+    {
+      "stock": "000333.SZ",
+      "date": "2018-02-01",
+      "side": "buy",
+      "status": "unknown",
+      "evidence": null,
+      "reason": "directional_execution_evidence_unavailable"
+    },
+    {
+      "stock": "000333.SZ",
+      "date": "2018-02-01",
+      "side": "sell",
+      "status": "unknown",
+      "evidence": null,
+      "reason": "directional_execution_evidence_unavailable"
+    },
+    {
+      "stock": "600000.SH",
+      "date": "2018-02-01",
+      "side": "buy",
+      "status": "unknown",
+      "evidence": null,
+      "reason": "directional_execution_evidence_unavailable"
+    },
+    {
+      "stock": "600000.SH",
+      "date": "2018-02-01",
+      "side": "sell",
+      "status": "unknown",
+      "evidence": null,
+      "reason": "directional_execution_evidence_unavailable"
+    },
+    {
+      "stock": "600030.SH",
+      "date": "2018-02-01",
+      "side": "buy",
+      "status": "unknown",
+      "evidence": null,
+      "reason": "directional_execution_evidence_unavailable"
+    },
+    {
+      "stock": "600030.SH",
+      "date": "2018-02-01",
+      "side": "sell",
+      "status": "unknown",
+      "evidence": null,
+      "reason": "directional_execution_evidence_unavailable"
+    },
+    {
+      "stock": "600036.SH",
+      "date": "2018-02-01",
+      "side": "buy",
+      "status": "unknown",
+      "evidence": null,
+      "reason": "directional_execution_evidence_unavailable"
+    },
+    {
+      "stock": "600036.SH",
+      "date": "2018-02-01",
+      "side": "sell",
+      "status": "unknown",
+      "evidence": null,
+      "reason": "directional_execution_evidence_unavailable"
+    },
+    {
+      "stock": "600519.SH",
+      "date": "2018-02-01",
+      "side": "buy",
+      "status": "unknown",
+      "evidence": null,
+      "reason": "directional_execution_evidence_unavailable"
+    },
+    {
+      "stock": "600519.SH",
+      "date": "2018-02-01",
+      "side": "sell",
+      "status": "unknown",
+      "evidence": null,
+      "reason": "directional_execution_evidence_unavailable"
+    },
+    {
+      "stock": "601318.SH",
+      "date": "2018-02-01",
+      "side": "buy",
+      "status": "unknown",
+      "evidence": null,
+      "reason": "directional_execution_evidence_unavailable"
+    },
+    {
+      "stock": "601318.SH",
+      "date": "2018-02-01",
+      "side": "sell",
+      "status": "unknown",
+      "evidence": null,
+      "reason": "directional_execution_evidence_unavailable"
+    },
+    {
+      "stock": "603777.SH",
+      "date": "2018-02-01",
+      "side": "buy",
+      "status": "unknown",
+      "evidence": null,
+      "reason": "directional_execution_evidence_unavailable"
+    },
+    {
+      "stock": "603777.SH",
+      "date": "2018-02-01",
+      "side": "sell",
+      "status": "unknown",
+      "evidence": null,
+      "reason": "directional_execution_evidence_unavailable"
+    }
+  ],
+  "holder_event_coverage": [
+    {
+      "stock": "000001.SZ",
+      "start": "2018-01-02",
+      "end": "2018-02-01",
+      "status": "unverified"
+    },
+    {
+      "stock": "000002.SZ",
+      "start": "2018-01-02",
+      "end": "2018-02-01",
+      "status": "unverified"
+    },
+    {
+      "stock": "000063.SZ",
+      "start": "2018-01-02",
+      "end": "2018-02-01",
+      "status": "unverified"
+    },
+    {
+      "stock": "000333.SZ",
+      "start": "2018-01-02",
+      "end": "2018-02-01",
+      "status": "unverified"
+    },
+    {
+      "stock": "600000.SH",
+      "start": "2018-01-02",
+      "end": "2018-02-01",
+      "status": "unverified"
+    },
+    {
+      "stock": "600030.SH",
+      "start": "2018-01-02",
+      "end": "2018-02-01",
+      "status": "unverified"
+    },
+    {
+      "stock": "600036.SH",
+      "start": "2018-01-02",
+      "end": "2018-02-01",
+      "status": "unverified"
+    },
+    {
+      "stock": "600519.SH",
+      "start": "2018-01-02",
+      "end": "2018-02-01",
+      "status": "unverified"
+    },
+    {
+      "stock": "601318.SH",
+      "start": "2018-01-02",
+      "end": "2018-02-01",
+      "status": "unverified"
+    },
+    {
+      "stock": "603777.SH",
+      "start": "2018-01-02",
+      "end": "2018-02-01",
+      "status": "unverified"
+    }
+  ]
+}
