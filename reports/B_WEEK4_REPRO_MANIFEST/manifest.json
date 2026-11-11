@@ -1,0 +1,384 @@
+{
+  "source_commit": "e7d6e9fca77f509e84f689b7a80f9ed578c012f1",
+  "scope": "74-file reproduction subset, not a full repository clone or raw-data rebuild",
+  "hash_semantics": "Git blob SHA1 over exact UTF-8 bytes, including Git blob header",
+  "checked_on": "2026-11-11",
+  "checks": {
+    "matches_original_local_manifest": 74,
+    "matches_saved_source_payload": 74,
+    "matches_remote_commit_tree": 74,
+    "remote_tree_truncated": false
+  },
+  "files": [
+    {
+      "path": "configs/b_freeze_record.json",
+      "git_blob_sha1": "ef002f1e417cb761a96e082f1b376767a7ee669f",
+      "utf8_bytes": 3279
+    },
+    {
+      "path": "configs/research_periods.json",
+      "git_blob_sha1": "6a386ae65bd2d7fcca43bdbf11f49e5aef746d0d",
+      "utf8_bytes": 1765
+    },
+    {
+      "path": "docs/DATA_DICTIONARY.md",
+      "git_blob_sha1": "e55efd224426d785b933f8aa900070eb3faf47e3",
+      "utf8_bytes": 5884
+    },
+    {
+      "path": "docs/monthly_panel_header.csv",
+      "git_blob_sha1": "8f06693b4f613e022c011e00234b48ceff5752ea",
+      "utf8_bytes": 133
+    },
+    {
+      "path": "reports/B_WEEK3_RESEARCH_SENSITIVITY/summary.json",
+      "git_blob_sha1": "d15f4c55cf2e671a90d24c7307c66f8cb48963ab",
+      "utf8_bytes": 23161
+    },
+    {
+      "path": "reports/W2-20261022T034746Z-development_calendar/batch_summary.json",
+      "git_blob_sha1": "e09cd8090aabf5d9822e68a75442eaad0cb56340",
+      "utf8_bytes": 812
+    },
+    {
+      "path": "reports/W2-factor-panel/factor_panel.csv",
+      "git_blob_sha1": "b1d8435c696c798098a5b41ada3460301c12f99c",
+      "utf8_bytes": 267376
+    },
+    {
+      "path": "reports/W2-panel-eval-2018-2024/summary.json",
+      "git_blob_sha1": "9e52ce55b55af45b0c09d211af592d1741401baa",
+      "utf8_bytes": 16243
+    },
+    {
+      "path": "requirements.txt",
+      "git_blob_sha1": "506a1568a7001f8e8e1f332248b8732a3801fcc1",
+      "utf8_bytes": 391
+    },
+    {
+      "path": "scripts/__init__.py",
+      "git_blob_sha1": "5841c477ced6de2a74966765c87c8ec67344e235",
+      "utf8_bytes": 49
+    },
+    {
+      "path": "scripts/apply_momentum_prehistory.py",
+      "git_blob_sha1": "7ce287d810e2deb0cf6a910c8efd85bdcb3eefa1",
+      "utf8_bytes": 10813
+    },
+    {
+      "path": "scripts/audit_eastmoney_alternate.py",
+      "git_blob_sha1": "ab41851e20ccd8d8bb1ce92068f69b8c17e57e62",
+      "utf8_bytes": 3702
+    },
+    {
+      "path": "scripts/audit_ex_date_residuals.py",
+      "git_blob_sha1": "5ff00c6f08a9671089e857a46133038835405a10",
+      "utf8_bytes": 6193
+    },
+    {
+      "path": "scripts/audit_status_events.py",
+      "git_blob_sha1": "00a29914857c69dd2e3f64a6c953e4d8275e2266",
+      "utf8_bytes": 7290
+    },
+    {
+      "path": "scripts/audit_total_mv_units.py",
+      "git_blob_sha1": "b4977780acda381ff0d9a213f8334871b26df3ce",
+      "utf8_bytes": 6521
+    },
+    {
+      "path": "scripts/audit_week2_b.py",
+      "git_blob_sha1": "d89cb0057c330cedd04e3e848f889c82be6e0c8b",
+      "utf8_bytes": 6988
+    },
+    {
+      "path": "scripts/build_coverage_matrix.py",
+      "git_blob_sha1": "591febd0f33d7a262d32233218caaaf577587a0f",
+      "utf8_bytes": 1437
+    },
+    {
+      "path": "scripts/build_factor_panel.py",
+      "git_blob_sha1": "0a5e8d619f74afdfef2b5e9a8b328b858a1c3a10",
+      "utf8_bytes": 12112
+    },
+    {
+      "path": "scripts/build_historical_pool.py",
+      "git_blob_sha1": "e51ae86222c743760492a2f1b991847b0687a17d",
+      "utf8_bytes": 5269
+    },
+    {
+      "path": "scripts/build_panel.py",
+      "git_blob_sha1": "3fe23ad008a24aff5c94bd654e7235be7dd3fa21",
+      "utf8_bytes": 15792
+    },
+    {
+      "path": "scripts/build_sample_panel.py",
+      "git_blob_sha1": "ac79735d4c284b295ab8e96b197f06e1f7966db7",
+      "utf8_bytes": 4135
+    },
+    {
+      "path": "scripts/check_env.py",
+      "git_blob_sha1": "a605c579eda386889ae985f662be9371c8cecf61",
+      "utf8_bytes": 3587
+    },
+    {
+      "path": "scripts/collect_name_chains.py",
+      "git_blob_sha1": "50edadd99009fe0832ba4fbc4e333de2f47708aa",
+      "utf8_bytes": 2983
+    },
+    {
+      "path": "scripts/collect_panel_data.py",
+      "git_blob_sha1": "c3cad74d1dd76068f74ba895c3196065d61bd91c",
+      "utf8_bytes": 9621
+    },
+    {
+      "path": "scripts/collect_status_data.py",
+      "git_blob_sha1": "917db6ae03414c099d47e1b3f156963351d4b398",
+      "utf8_bytes": 6220
+    },
+    {
+      "path": "scripts/collect_total_market_cap.py",
+      "git_blob_sha1": "3e5e19bfe360b9e51479e4d84a62159806e8a0ba",
+      "utf8_bytes": 4318
+    },
+    {
+      "path": "scripts/demo.py",
+      "git_blob_sha1": "ef57754d3cd05b427faba98bada154ca0c524cd9",
+      "utf8_bytes": 3562
+    },
+    {
+      "path": "scripts/demo_delayed_execution.py",
+      "git_blob_sha1": "f8ecaa2ad1876fd8615e33b45dd83a44b6988c57",
+      "utf8_bytes": 4951
+    },
+    {
+      "path": "scripts/demo_research.py",
+      "git_blob_sha1": "b21dd05d2f43bcac8232924c80aa732d91b6d1f9",
+      "utf8_bytes": 2657
+    },
+    {
+      "path": "scripts/demo_week2.py",
+      "git_blob_sha1": "156de9ef0bc1f4328def9a090796edd8300a4fdc",
+      "utf8_bytes": 3921
+    },
+    {
+      "path": "scripts/evaluate_factor_panel.py",
+      "git_blob_sha1": "ca6d194351b528e3aaef28a9aba8906b3c05a5a0",
+      "utf8_bytes": 15844
+    },
+    {
+      "path": "scripts/fetch_period_batch.py",
+      "git_blob_sha1": "17cec26f60b6845f8ae2577d63e7ff16fb2b2a34",
+      "utf8_bytes": 7661
+    },
+    {
+      "path": "scripts/make_demo_fixture.py",
+      "git_blob_sha1": "b02c6b952aacf85fa55eef2d2ce87f321c8b4810",
+      "utf8_bytes": 1170
+    },
+    {
+      "path": "scripts/pilot_data.py",
+      "git_blob_sha1": "ee5596b43562ebbcee810f0403b1f7f667730c37",
+      "utf8_bytes": 14418
+    },
+    {
+      "path": "scripts/plan_period_fetches.py",
+      "git_blob_sha1": "93f6efa5ab2ccdc1eb0d5c687f7ea0105253f274",
+      "utf8_bytes": 2809
+    },
+    {
+      "path": "scripts/probe_dividend_window.py",
+      "git_blob_sha1": "23db9fad97092fd904762774e42ed3e189f37175",
+      "utf8_bytes": 3654
+    },
+    {
+      "path": "scripts/probe_gap_sources.py",
+      "git_blob_sha1": "9a5de9b5f33fa9ed4db7af94a4a53b9ec28473f5",
+      "utf8_bytes": 6005
+    },
+    {
+      "path": "scripts/probe_status_sources.py",
+      "git_blob_sha1": "a5f88034b7b4db5f18569a7673eb520976b39b8a",
+      "utf8_bytes": 4959
+    },
+    {
+      "path": "scripts/report_research_sensitivity.py",
+      "git_blob_sha1": "e33cc060dd26582cd2d98776a9530d6975f826bb",
+      "utf8_bytes": 3231
+    },
+    {
+      "path": "scripts/report_share_jump_diffs.py",
+      "git_blob_sha1": "2a831cd9fdbda858ebf1c943571fed6ee7ebffd9",
+      "utf8_bytes": 2565
+    },
+    {
+      "path": "scripts/verify_trade_calendar.py",
+      "git_blob_sha1": "040172e2ae8686fe094d637ab85afa8c58b6d532",
+      "utf8_bytes": 3664
+    },
+    {
+      "path": "src/ashare_size/__init__.py",
+      "git_blob_sha1": "aa9e18cd17c89ce42f43afee409da19cfa97cbd0",
+      "utf8_bytes": 74
+    },
+    {
+      "path": "src/ashare_size/backtest/__init__.py",
+      "git_blob_sha1": "90e7052a2541dd9555a2196db78ebaeda610e290",
+      "utf8_bytes": 90
+    },
+    {
+      "path": "src/ashare_size/backtest/cost_ledger.py",
+      "git_blob_sha1": "739de3435a9a94e5d953deeb6e7ae48cc4e4d11c",
+      "utf8_bytes": 4904
+    },
+    {
+      "path": "src/ashare_size/backtest/demo.py",
+      "git_blob_sha1": "ad9dc968a1dd18d34bbb9099df94f86d628e8c89",
+      "utf8_bytes": 8785
+    },
+    {
+      "path": "src/ashare_size/backtest/period_reader.py",
+      "git_blob_sha1": "92e5a37054a3b8cc08db00ae6677fa23b7f12946",
+      "utf8_bytes": 8584
+    },
+    {
+      "path": "src/ashare_size/backtest/research.py",
+      "git_blob_sha1": "bc9f98db4fab04a467d8fe648ef1eaa24d05ad47",
+      "utf8_bytes": 7318
+    },
+    {
+      "path": "src/ashare_size/data/__init__.py",
+      "git_blob_sha1": "c5385a96c36027b2fd54336a0e09c8acd30667e4",
+      "utf8_bytes": 83
+    },
+    {
+      "path": "src/ashare_size/data/corp_actions.py",
+      "git_blob_sha1": "c4a51e5e9b7ce20ce7b304eafb5a9b63a660e7fe",
+      "utf8_bytes": 12114
+    },
+    {
+      "path": "src/ashare_size/data/coverage_matrix.py",
+      "git_blob_sha1": "a7b6a1d7490d4dce2e82db2721ea9bdce223807c",
+      "utf8_bytes": 8120
+    },
+    {
+      "path": "src/ashare_size/data/name_chains.py",
+      "git_blob_sha1": "f42e93d045ca1789c882c1d1be0ca2395175ba38",
+      "utf8_bytes": 3483
+    },
+    {
+      "path": "src/ashare_size/data/share_jump_diffs.py",
+      "git_blob_sha1": "bc50b17bcb8ddc2b0f9daacee2d7012b32f2001d",
+      "utf8_bytes": 6460
+    },
+    {
+      "path": "src/ashare_size/data/status_events.py",
+      "git_blob_sha1": "45e7e833288359a87ed92cc9e3980b02323f43fe",
+      "utf8_bytes": 9468
+    },
+    {
+      "path": "src/ashare_size/factors/__init__.py",
+      "git_blob_sha1": "6e85b49dc2f34ea184703c5ce3f38068a162993f",
+      "utf8_bytes": 72
+    },
+    {
+      "path": "src/ashare_size/factors/panel.py",
+      "git_blob_sha1": "80759fac842ad759074c7f594c107232a35cfbf5",
+      "utf8_bytes": 3845
+    },
+    {
+      "path": "src/ashare_size/factors/scores.py",
+      "git_blob_sha1": "dd2d0a0820c56098b15283067c0a422f3e161008",
+      "utf8_bytes": 2848
+    },
+    {
+      "path": "src/ashare_size/stats/__init__.py",
+      "git_blob_sha1": "c77510da3cff6cbef7bbcab41509f046e4198b4c",
+      "utf8_bytes": 68
+    },
+    {
+      "path": "tests/fixtures/README.md",
+      "git_blob_sha1": "7de4facc70b7f020ec2acd6f569b88e01f53799d",
+      "utf8_bytes": 424
+    },
+    {
+      "path": "tests/fixtures/demo_calendar.csv",
+      "git_blob_sha1": "8ddadbe9c5842d4baaca79c6dbe8dad274892214",
+      "utf8_bytes": 146
+    },
+    {
+      "path": "tests/fixtures/demo_monthly.csv",
+      "git_blob_sha1": "1d904e092977a7350ce5af3b3c820994ca6401a2",
+      "utf8_bytes": 4073
+    },
+    {
+      "path": "tests/test_apply_momentum_prehistory.py",
+      "git_blob_sha1": "aa000b8fdb85c186a2c7811d0fe2bf8b045e281a",
+      "utf8_bytes": 3887
+    },
+    {
+      "path": "tests/test_bootstrap.py",
+      "git_blob_sha1": "a5a47ccd4eea768fc4e4c4beb7700b1255e8a27c",
+      "utf8_bytes": 3839
+    },
+    {
+      "path": "tests/test_coverage_matrix.py",
+      "git_blob_sha1": "c676f3b2670b82a3087fecde1d8751711f90dc8a",
+      "utf8_bytes": 2617
+    },
+    {
+      "path": "tests/test_demo_backtest.py",
+      "git_blob_sha1": "046e74f70736818e4a991416bb9da85b99b48482",
+      "utf8_bytes": 7349
+    },
+    {
+      "path": "tests/test_factor_scores.py",
+      "git_blob_sha1": "520f10a336db345939cc8ff25d0d5d1d72340d21",
+      "utf8_bytes": 2865
+    },
+    {
+      "path": "tests/test_name_chains.py",
+      "git_blob_sha1": "ac23ea5925159da6b73baa02ce9be203c6d7c73b",
+      "utf8_bytes": 2021
+    },
+    {
+      "path": "tests/test_panel.py",
+      "git_blob_sha1": "80e5712a921989808a28d56b9950428db31058b7",
+      "utf8_bytes": 8780
+    },
+    {
+      "path": "tests/test_panel_eval.py",
+      "git_blob_sha1": "c37df7e57cb4fb2caaca1bb8500faf1dddc781c2",
+      "utf8_bytes": 4104
+    },
+    {
+      "path": "tests/test_pilot_data.py",
+      "git_blob_sha1": "1624668f98b46906c103456e7e9c14db43334db4",
+      "utf8_bytes": 4703
+    },
+    {
+      "path": "tests/test_research.py",
+      "git_blob_sha1": "4fcc2f003424d6263215f314f53f7d8b01110739",
+      "utf8_bytes": 5845
+    },
+    {
+      "path": "tests/test_share_jump_diffs.py",
+      "git_blob_sha1": "bd9b91c8599f5144252c86a6d84ba75132badd5a",
+      "utf8_bytes": 2079
+    },
+    {
+      "path": "tests/test_status_events.py",
+      "git_blob_sha1": "cb299148b7f01ca5b424e1bba31b19713b62f88a",
+      "utf8_bytes": 11690
+    },
+    {
+      "path": "tests/test_verify_trade_calendar.py",
+      "git_blob_sha1": "12003f12a1bc26f85693d0adb7a9638064b504eb",
+      "utf8_bytes": 2588
+    },
+    {
+      "path": "tests/test_week2_reader_ledger.py",
+      "git_blob_sha1": "fd42e62223de7d7d12bb759260b099b20564fbbe",
+      "utf8_bytes": 8573
+    }
+  ]
+}
