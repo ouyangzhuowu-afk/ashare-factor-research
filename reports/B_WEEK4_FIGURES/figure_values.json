@@ -1,0 +1,86 @@
+{
+  "source": "reports/W2-panel-eval-2018-2024/summary.json",
+  "source_sha256": "50374781ca6c2d284492b9ec6d6ad34f5723114a2eeb96b193e962db21d137a0",
+  "source_hash_semantics": "UTF-8 text with LF newlines",
+  "panel_sha256": "5f5ba94aa6021e65031c0c75c34e701eab67c9171936ca29658f53595475cb8a",
+  "status": "draft_pending_peer_review_and_joint_display_scope",
+  "source_kind": "REAL_RESEARCH_NOT_EXECUTION",
+  "development": "blocked_not_plotted",
+  "final_test_performance_computed": false,
+  "costs_applied": false,
+  "formal_inference_run": false,
+  "points": [
+    {
+      "phase": "validation",
+      "factor": "reversal_20",
+      "months": 12,
+      "q5_terminal_nav": 1.4778045062896188,
+      "benchmark_terminal_nav": 0.9237435778536942,
+      "mean_monthly_spread": 0.054542197372117164,
+      "mean_rank_ic": 0.30227272727272725
+    },
+    {
+      "phase": "validation",
+      "factor": "momentum_120_20",
+      "months": 12,
+      "q5_terminal_nav": 1.0413375943236058,
+      "benchmark_terminal_nav": 0.9237435778536942,
+      "mean_monthly_spread": 0.019865020828285198,
+      "mean_rank_ic": 0.018813131313131323
+    },
+    {
+      "phase": "validation",
+      "factor": "low_vol_20",
+      "months": 12,
+      "q5_terminal_nav": 0.9197650739063861,
+      "benchmark_terminal_nav": 0.9248517929347767,
+      "mean_monthly_spread": -0.009883056882365923,
+      "mean_rank_ic": 0.06969696969696969
+    },
+    {
+      "phase": "validation",
+      "factor": "size_score_float",
+      "months": 12,
+      "q5_terminal_nav": 1.092010272428392,
+      "benchmark_terminal_nav": 0.9194406147670424,
+      "mean_monthly_spread": 0.02142227524248341,
+      "mean_rank_ic": -0.03535353535353536
+    },
+    {
+      "phase": "stability",
+      "factor": "reversal_20",
+      "months": 24,
+      "q5_terminal_nav": 0.6904135260815515,
+      "benchmark_terminal_nav": 1.1576795537816735,
+      "mean_monthly_spread": -0.020290530590206426,
+      "mean_rank_ic": -0.08939393939393937
+    },
+    {
+      "phase": "stability",
+      "factor": "momentum_120_20",
+      "months": 24,
+      "q5_terminal_nav": 0.9831785996447346,
+      "benchmark_terminal_nav": 1.1576795537816735,
+      "mean_monthly_spread": -0.0031796188731753328,
+      "mean_rank_ic": 0.043434343434343416
+    },
+    {
+      "phase": "stability",
+      "factor": "low_vol_20",
+      "months": 24,
+      "q5_terminal_nav": 1.1281484200846637,
+      "benchmark_terminal_nav": 1.1576795537816735,
+      "mean_monthly_spread": 0.007854010287050276,
+      "mean_rank_ic": 0.10252525252525252
+    },
+    {
+      "phase": "stability",
+      "factor": "size_score_float",
+      "months": 24,
+      "q5_terminal_nav": 0.9460846548858551,
+      "benchmark_terminal_nav": 1.1576795537816735,
+      "mean_monthly_spread": -0.0023416046607644403,
+      "mean_rank_ic": -0.11565656565656564
+    }
+  ]
+}
