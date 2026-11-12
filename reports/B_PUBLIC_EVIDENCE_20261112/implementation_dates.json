@@ -1,0 +1,94 @@
+{
+  "target_window": [
+    "2018-01-02",
+    "2018-02-01"
+  ],
+  "coverage_complete": false,
+  "events": [
+    {
+      "stock_id": "000001",
+      "security_class": "A_ordinary",
+      "source_url": "https://static.cninfo.com.cn/finalpage/2017-07-17/1203707659.PDF",
+      "source_pdf_page": 2,
+      "source_sha256": "b7101d8e490437d452774c65bdb32073af907b41fa1f4ee5aa32f91c988c2611",
+      "record_date": "2017-07-20",
+      "ex_date": "2017-07-21",
+      "payment_date": "2017-07-21",
+      "new_shares_listing_date": null,
+      "new_shares_listing_note": "cash_event_only; no full coverage assertion",
+      "intersects_target_window": false,
+      "review_status": "B_checked_pending_A_review"
+    },
+    {
+      "stock_id": "000001",
+      "security_class": "A_ordinary",
+      "source_url": "https://static.cninfo.com.cn/finalpage/2018-07-06/1205127630.PDF",
+      "source_pdf_page": 2,
+      "source_sha256": "965e75f7780990622ea62da64cb35f7e41799fd7a738959482b1743bbce3ccd1",
+      "record_date": "2018-07-11",
+      "ex_date": "2018-07-12",
+      "payment_date": "2018-07-12",
+      "new_shares_listing_date": null,
+      "new_shares_listing_note": "cash_event_only; no full coverage assertion",
+      "intersects_target_window": false,
+      "review_status": "B_checked_pending_A_review"
+    },
+    {
+      "stock_id": "000002",
+      "security_class": "A_ordinary",
+      "source_url": "https://static.cninfo.com.cn/finalpage/2017-08-22/1203835143.PDF",
+      "source_pdf_page": 2,
+      "source_sha256": "6792d366b44e5b0be942e5f9542d05fe72e44c74d74ab52e28ef33a753287299",
+      "record_date": "2017-08-28",
+      "ex_date": "2017-08-29",
+      "payment_date": "2017-08-29",
+      "new_shares_listing_date": null,
+      "new_shares_listing_note": "cash_event_only; no full coverage assertion",
+      "intersects_target_window": false,
+      "review_status": "B_checked_pending_A_review"
+    },
+    {
+      "stock_id": "000002",
+      "security_class": "A_ordinary",
+      "source_url": "https://static.cninfo.com.cn/finalpage/2018-08-16/1205290590.PDF",
+      "source_pdf_page": 2,
+      "source_sha256": "dc8f494ade6c8406ca36892c6616bc37b6c281a62d155ad814ee661b94e9a6e5",
+      "record_date": "2018-08-22",
+      "ex_date": "2018-08-23",
+      "payment_date": "2018-08-23",
+      "new_shares_listing_date": null,
+      "new_shares_listing_note": "cash_event_only; no full coverage assertion",
+      "intersects_target_window": false,
+      "review_status": "B_checked_pending_A_review"
+    },
+    {
+      "stock_id": "600036",
+      "security_class": "A_ordinary",
+      "source_url": "https://file.cmbchina.com/CMBIR/201807/63c86220-de2b-47da-8097-0f8b5d8ad9b8.pdf",
+      "source_pdf_page": 1,
+      "source_sha256": "a0c79f6cb09270f6766f29f4dd7695b0669bd23ef61305e1e63e0e6c56d7a493",
+      "record_date": "2018-07-11",
+      "ex_date": "2018-07-12",
+      "payment_date": "2018-07-12",
+      "new_shares_listing_date": null,
+      "new_shares_listing_note": "cash_event_only; no full coverage assertion",
+      "intersects_target_window": false,
+      "review_status": "B_checked_pending_A_review"
+    },
+    {
+      "stock_id": "600030",
+      "security_class": "A_ordinary",
+      "source_url": "https://www.cs.ecitic.com/newsite/tzzgx/ggyth/gg/aggg/201708/P020171128548886805968.pdf",
+      "source_pdf_page": 1,
+      "source_sha256": "3a2843c50d1bf10b4b4ba014e89b2b338738848683458f80f9d22652e5629801",
+      "record_date": "2017-08-17",
+      "ex_date": "2017-08-18",
+      "payment_date": "2017-08-18",
+      "new_shares_listing_date": null,
+      "new_shares_listing_note": "cash_event_only; no full coverage assertion",
+      "intersects_target_window": false,
+      "review_status": "B_checked_pending_A_review"
+    }
+  ]
+}
+
