@@ -1,0 +1,87 @@
+{
+  "checked_on": "2026-11-12",
+  "scope": "ten-stock 2018 annual-report source catalogue; not a complete corporate-action or tradability audit",
+  "usage": "ex_post_evidence_only_not_signal_inputs",
+  "files": [
+    {
+      "code": "000001",
+      "title": "2018年年度报告",
+      "url": "https://static.cninfo.com.cn/finalpage/2019-03-07/1205881066.PDF",
+      "sha256": "92d47109123b7d5ed6311d3da23443d2b9ff2e77e4470494c403a5966f10cc73",
+      "pages": 262,
+      "status": "downloaded_pdf_metadata_checked; full corporate-action coverage not established"
+    },
+    {
+      "code": "000002",
+      "title": "2018年年度报告",
+      "url": "https://static.cninfo.com.cn/finalpage/2019-03-26/1205937912.PDF",
+      "sha256": "bf05af775cf161042aef9a2bf050eeb5024ca4ae8c3da2481f02650255aa47d4",
+      "pages": 327,
+      "status": "downloaded_pdf_metadata_checked; full corporate-action coverage not established"
+    },
+    {
+      "code": "000063",
+      "title": "2018年年度报告",
+      "url": "https://static.cninfo.com.cn/finalpage/2019-03-28/1205949555.PDF",
+      "sha256": "011829d6ff8ae39ca3c9a9e79488b10c603fcb8100b6f67b15fa8716927ded07",
+      "pages": 346,
+      "status": "downloaded_pdf_metadata_checked; full corporate-action coverage not established"
+    },
+    {
+      "code": "000333",
+      "title": "2018年年度报告",
+      "url": "https://static.cninfo.com.cn/finalpage/2019-04-20/1206062041.PDF",
+      "sha256": "aac5178a6322596c21bfe3738effe6d6cd257c7e2374407f3173c4d40cb8d851",
+      "pages": 212,
+      "status": "downloaded_pdf_metadata_checked; full corporate-action coverage not established"
+    },
+    {
+      "code": "600000",
+      "title": "2018年年度报告",
+      "url": "https://static.cninfo.com.cn/finalpage/2019-03-26/1205938654.PDF",
+      "sha256": "4abfec389782d00ee81c5f61c857aebd16c9c73d86269879108c9d3903a821ad",
+      "pages": 468,
+      "status": "downloaded_pdf_metadata_checked; full corporate-action coverage not established"
+    },
+    {
+      "code": "600030",
+      "title": "2018年年度报告",
+      "url": "https://static.cninfo.com.cn/finalpage/2019-03-22/1205924023.PDF",
+      "sha256": "2fb3024eb27b88aeb3d5d6c27687ce369a3125b2319cb57af20af2c40dce462a",
+      "pages": 371,
+      "status": "downloaded_pdf_metadata_checked; full corporate-action coverage not established"
+    },
+    {
+      "code": "600036",
+      "title": "2018年年度报告",
+      "url": "https://static.cninfo.com.cn/finalpage/2019-03-23/1205932064.PDF",
+      "sha256": "36208c0dd5ea7ceedbe492fa1c4ea93e7611fc7245ebd1b2ec788ee875750932",
+      "pages": 351,
+      "status": "downloaded_pdf_metadata_checked; full corporate-action coverage not established"
+    },
+    {
+      "code": "600519",
+      "title": "2018年年度报告",
+      "url": "https://static.cninfo.com.cn/finalpage/2019-03-29/1205958206.PDF",
+      "sha256": "08728fc937836cfeed8e98aeda932da54c737efa6de4280ae001476c0e393dec",
+      "pages": 112,
+      "status": "downloaded_pdf_metadata_checked; full corporate-action coverage not established"
+    },
+    {
+      "code": "601318",
+      "title": "2018年年度报告",
+      "url": "https://static.cninfo.com.cn/finalpage/2019-03-13/1205895402.PDF",
+      "sha256": "b767f97fe827a01ffb1e949bf99be14f838fd903a1ecff82cc372e79b63633c6",
+      "pages": 345,
+      "status": "downloaded_pdf_metadata_checked; full corporate-action coverage not established"
+    },
+    {
+      "code": "603777",
+      "title": "2018年年度报告（修订版）",
+      "url": "https://static.cninfo.com.cn/finalpage/2019-06-01/1206321387.PDF",
+      "sha256": "b1288ce4902a166015bec7746c70bd68918ab6575366f190459408c58cbfcb62",
+      "pages": 173,
+      "status": "downloaded_pdf_metadata_checked; full corporate-action coverage not established"
+    }
+  ]
+}
