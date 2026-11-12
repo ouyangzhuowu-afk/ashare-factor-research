@@ -1,0 +1,74 @@
+{
+  "rows": [
+    {
+      "stock_id": "000063",
+      "missing_price_date": "2018-04-27",
+      "suspension_start": "2018-04-17",
+      "resumption_date": "2018-06-13",
+      "sources": [
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2018-06-13/1205057043.PDF",
+          "sha256": "6c3c43cca0cadcef97e9da7b50527e139f11dd98957c174bed5add4d61da785a",
+          "pdf_page": 3
+        }
+      ],
+      "evidence_status": "B_visual_and_hash_checked_pending_A",
+      "missing_price_filled": false,
+      "execution_slice_2018_Jan_state_changed": false
+    },
+    {
+      "stock_id": "000333",
+      "missing_price_date": "2018-09-28",
+      "suspension_start": "2018-09-10",
+      "resumption_date": "2018-10-29",
+      "sources": [
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2018-10-29/1205546211.PDF",
+          "sha256": "1598465ac494fb404a5148abf6a791ebb08a5e6b6134d3818d2569d791c03242",
+          "pdf_page": 1
+        }
+      ],
+      "evidence_status": "B_visual_and_hash_checked_pending_A",
+      "missing_price_filled": false,
+      "execution_slice_2018_Jan_state_changed": false
+    },
+    {
+      "stock_id": "600030",
+      "missing_price_date": "2018-12-28",
+      "suspension_start": "2018-12-25",
+      "resumption_date": "2019-01-10",
+      "sources": [
+        {
+          "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2019/0213/ltn20190213511_c.pdf",
+          "sha256": "ed307e3a3bc1e7dd62f4fb9baa327d5b238cd64dddce02549b4a1359d888692a",
+          "pdf_page": 2
+        }
+      ],
+      "evidence_status": "B_visual_and_hash_checked_pending_A",
+      "missing_price_filled": false,
+      "execution_slice_2018_Jan_state_changed": false
+    },
+    {
+      "stock_id": "000063",
+      "missing_price_date": "2021-03-31",
+      "suspension_start": "2021-03-31",
+      "resumption_date": "2021-04-01",
+      "sources": [
+        {
+          "url": "https://disc.static.szse.cn/disc/disk02/finalpage/2021-03-31/a800a20e-be46-4b8d-a7ce-86660ff18c52.PDF",
+          "sha256": "83ab9f13607dae047fe902d7df5384b8c927d2cd58e41d8cbd2a14a166dba59f",
+          "pdf_page": 1
+        },
+        {
+          "url": "https://disc.static.szse.cn/disc/disk02/finalpage/2021-04-01/72e180a4-626c-4811-a981-792fd8b8f2dd.PDF",
+          "sha256": "5896af9f6f368a09fa177ff0a1de833b3ca5f6c8a764bd10e35ce41188ee9153",
+          "pdf_page": 1
+        }
+      ],
+      "evidence_status": "B_visual_and_hash_checked_pending_A",
+      "missing_price_filled": false,
+      "execution_slice_2018_Jan_state_changed": false
+    }
+  ],
+  "not_a_price_or_execution_repair": true
+}
