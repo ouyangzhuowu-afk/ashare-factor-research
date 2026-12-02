@@ -52,13 +52,11 @@ class RepoHygieneTests(unittest.TestCase):
                     offenders.append(path.relative_to(ROOT).as_posix())
         self.assertEqual(offenders, [], f"应统一使用 ashare_size 导入而非 src.ashare_size: {offenders}")
 
-    def test_packaging_and_offline_ci_template_exist(self):
+    def test_packaging_and_offline_ci_exist(self):
         pyproject = ROOT / "pyproject.toml"
-        ci_live = ROOT / ".github" / "workflows" / "ci.yml"
-        ci_template = ROOT / "configs" / "github_actions_offline_ci.yml"
+        ci = ROOT / ".github" / "workflows" / "ci.yml"
         self.assertTrue(pyproject.is_file(), "缺少 pyproject.toml")
-        ci = ci_live if ci_live.is_file() else ci_template
-        self.assertTrue(ci.is_file(), "缺少离线 CI 配置或模板")
+        self.assertTrue(ci.is_file(), "缺少离线 CI 工作流 .github/workflows/ci.yml")
         self.assertIn('name = "ashare-size"', pyproject.read_text(encoding="utf-8"))
         self.assertIn("unittest discover -s tests", ci.read_text(encoding="utf-8"))
 

@@ -64,7 +64,7 @@ PYTHONPATH=src .venv/bin/python -m ashare_size verify
 
 `python -m ashare_size verify` 会自动串跑第一周教学回测、2018–2024 十股真实因子面板研究评价（与已提交摘要和 LF 归一化哈希逐项比对）以及逐季敏感性汇总，且不修改仓库内任何文件。也可单独运行四个离线演示脚本：`scripts/demo.py`、`scripts/demo_week2.py`、`scripts/demo_research.py`、`scripts/demo_delayed_execution.py`。
 
-离线 GitHub Actions CI 工作流模板已准备在 [configs/github_actions_offline_ci.yml](configs/github_actions_offline_ci.yml)，移入 `.github/workflows/ci.yml` 即可在每次 Push / PR 自动校验依赖、环境契约、单元测试、离线教学演示与统一验收命令。
+仓库已启用离线 GitHub Actions CI（[.github/workflows/ci.yml](.github/workflows/ci.yml)），在每次 Push / PR 自动校验依赖、环境契约、单元测试、离线教学演示与统一验收命令。
 
 ### 3. 重跑十股真实研究版评价（仅 2018–2024）
 
@@ -90,7 +90,7 @@ PYTHONPATH=src .venv/bin/python -m ashare_size verify
 | `reports/` | 审计摘要、因子面板、研究评价报告与交付图表（`reports/local/` 为本地忽略目录） |
 | `data/` | 本地原始行情、缓存与过程文件目录（Git 忽略，仅保留 `.gitkeep`） |
 | `pyproject.toml` | 标准 `src` 布局打包元数据（`ashare-size`） |
-| `configs/github_actions_offline_ci.yml` | 纯离线单元测试与模拟演示 GitHub Actions CI 模板 |
+| `.github/workflows/ci.yml` | 纯离线单元测试与模拟演示 GitHub Actions CI 工作流 |
 
 ## 延伸规范文档
 
