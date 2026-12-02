@@ -9,15 +9,15 @@ from pathlib import Path
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+if str(ROOT / "src") not in sys.path:
+    sys.path.insert(0, str(ROOT / "src"))
 
-from src.ashare_size.data.corp_actions import EX_DATE_GAP_LIMIT, ex_date_residual, ex_date_set_verified  # noqa: E402
-from src.ashare_size.data.coverage_matrix import P05_TEN_STOCKS  # noqa: E402
+from ashare_size.data.corp_actions import EX_DATE_GAP_LIMIT, ex_date_residual, ex_date_set_verified  # noqa: E402
+from ashare_size.data.coverage_matrix import P05_TEN_STOCKS  # noqa: E402
 
 P06 = ROOT / "data/raw/P06-20261019T061500Z-status"
 OUT = ROOT / "reports/WEEK2-corp-actions"
-PROBE = ROOT / "reports/P06-dividend-probe"
+PROBE = ROOT / "data/raw/P06-dividend-probe"
 
 
 def _price_dirs() -> list[Path]:

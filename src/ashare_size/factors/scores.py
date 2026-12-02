@@ -6,11 +6,14 @@ import numpy as np
 import pandas as pd
 
 
-def session_lag(calendar: pd.DatetimeIndex, asof: pd.Timestamp, lag: int) -> pd.Timestamp | None:
-    """asof 往前 lag 个市场交易日。asof 本身必须是交易日；不够长则返回 None。"""
+def normalize_calendar(calendar: pd.DatetimeIndex) -> pd.DatetimeIndex:
+    """规范化并去重排序交易日历；供多次滞后查找复用，避免重复排序。"""
+    return pd.DatetimeIndex(pd.to_datetime(calendar)).normalize().unique().sort_values()
+
+
+def _session_lag_normalized(days: pd.DatetimeIndex, asof: pd.Timestamp, lag: int) -> pd.Timestamp | None:
     if lag < 0:
         raise ValueError("lag 必须 ≥ 0")
-    days = pd.DatetimeIndex(pd.to_datetime(calendar)).normalize().unique().sort_values()
     asof = pd.Timestamp(asof).normalize()
     pos = int(days.searchsorted(asof))
     if pos >= len(days) or days[pos] != asof:
@@ -21,7 +24,18 @@ def session_lag(calendar: pd.DatetimeIndex, asof: pd.Timestamp, lag: int) -> pd.
     return pd.Timestamp(days[target])
 
 
-def _positive(value: object) -> float | None:
+def session_lag(calendar: pd.DatetimeIndex, asof: pd.Timestamp, lag: int) -> pd.Timestamp | None:
+    """asof 往前 lag 个市场交易日。asof 本身必须是交易日；不够长则返回 None。"""
+    if lag < 0:
+        raise ValueError("lag 必须 ≥ 0")
+    days = normalize_calendar(calendar)
+    return _session_lag_normalized(days, asof, lag)
+
+
+def positive_float(value: object) -> float | None:
+    """有限正数返回 float，否则返回 None（屏蔽 0、负数、NaN、inf 及非法字符串）。"""
+    if isinstance(value, bool):
+        return None
     try:
         number = float(value)
     except (TypeError, ValueError):
@@ -29,6 +43,9 @@ def _positive(value: object) -> float | None:
     if not np.isfinite(number) or number <= 0:
         return None
     return number
+
+
+_positive = positive_float
 
 
 def price_on(prices: pd.Series, day: pd.Timestamp | None) -> float | None:

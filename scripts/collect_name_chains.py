@@ -11,11 +11,11 @@ import pandas as pd
 import requests
 
 ROOT = Path(__file__).resolve().parents[1]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+if str(ROOT / "src") not in sys.path:
+    sys.path.insert(0, str(ROOT / "src"))
 
-from src.ashare_size.data.coverage_matrix import P05_TEN_STOCKS  # noqa: E402
-from src.ashare_size.data.name_chains import (  # noqa: E402
+from ashare_size.data.coverage_matrix import P05_TEN_STOCKS  # noqa: E402
+from ashare_size.data.name_chains import (  # noqa: E402
     coverage_from_name_chain,
     parse_name_chain,
 )

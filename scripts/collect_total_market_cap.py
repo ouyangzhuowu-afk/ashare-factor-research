@@ -11,10 +11,10 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+if str(ROOT / "src") not in sys.path:
+    sys.path.insert(0, str(ROOT / "src"))
 
-from src.ashare_size.data.coverage_matrix import P05_TEN_STOCKS  # noqa: E402
+from ashare_size.data.coverage_matrix import P05_TEN_STOCKS  # noqa: E402
 
 
 def main(argv: list[str] | None = None) -> int:

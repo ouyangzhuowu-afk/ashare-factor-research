@@ -12,7 +12,7 @@ import re
 
 import pandas as pd
 
-from src.ashare_size.data.status_events import classify_short_name
+from .status_events import classify_short_name
 
 _SPLIT = re.compile(r"\s*(?:→|->|＞|>)+\s*")
 

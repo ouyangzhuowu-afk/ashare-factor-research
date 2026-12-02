@@ -9,11 +9,11 @@ from pathlib import Path
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+if str(ROOT / "src") not in sys.path:
+    sys.path.insert(0, str(ROOT / "src"))
 
-from src.ashare_size.data.coverage_matrix import P05_TEN_STOCKS  # noqa: E402
-from src.ashare_size.data.status_events import uniquify_sh_delist_for_join  # noqa: E402
+from ashare_size.data.coverage_matrix import P05_TEN_STOCKS  # noqa: E402
+from ashare_size.data.status_events import uniquify_sh_delist_for_join  # noqa: E402
 
 P05 = ROOT / "data/raw/P05-20261010T015927Z-59788f32"
 OUT = ROOT / "reports/WEEK2-historical-pool"

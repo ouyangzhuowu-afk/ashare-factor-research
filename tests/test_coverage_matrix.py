@@ -1,18 +1,20 @@
 """覆盖矩阵与 ST 原因码：离线、不放行正式研究。"""
 
 import json
+import sys
 import unittest
 from pathlib import Path
 
-from src.ashare_size.data.coverage_matrix import (
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT / "src") not in sys.path:
+    sys.path.insert(0, str(ROOT / "src"))
+
+from ashare_size.data.coverage_matrix import (
     P06_SZ_ST_COVERED,
     build_coverage_matrix,
     write_coverage_matrix,
 )
-from src.ashare_size.data.status_events import COVERAGE_REASON_CODES
-
-
-ROOT = Path(__file__).resolve().parents[1]
+from ashare_size.data.status_events import COVERAGE_REASON_CODES
 
 
 class CoverageMatrixTests(unittest.TestCase):

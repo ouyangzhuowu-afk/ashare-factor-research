@@ -10,10 +10,10 @@ from pathlib import Path
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+if str(ROOT / "src") not in sys.path:
+    sys.path.insert(0, str(ROOT / "src"))
 
-from src.ashare_size.data.corp_actions import (  # noqa: E402
+from ashare_size.data.corp_actions import (  # noqa: E402
     audit_stock_corp_actions,
     dividend_events_in_window,
 )
@@ -30,8 +30,15 @@ def main(argv: list[str] | None = None) -> int:
         type=Path,
         default=ROOT / "reports" / "P06-dividend-probe",
     )
+    parser.add_argument(
+        "--raw-dir",
+        type=Path,
+        default=ROOT / "data" / "raw" / "P06-dividend-probe",
+        help="原始行情与分红 CSV 本地保存目录（Git 忽略，不写入 reports/）",
+    )
     args = parser.parse_args(argv)
     args.out_dir.mkdir(parents=True, exist_ok=True)
+    args.raw_dir.mkdir(parents=True, exist_ok=True)
 
     import akshare as ak
 
@@ -51,7 +58,7 @@ def main(argv: list[str] | None = None) -> int:
             print(json.dumps(log, ensure_ascii=False))
             return 1
 
-    div_path = args.out_dir / f"{args.stock_id}_dividends_raw.csv"
+    div_path = args.raw_dir / f"{args.stock_id}_dividends_raw.csv"
     div.to_csv(div_path, index=False, encoding="utf-8")
     in_window = dividend_events_in_window(div, args.start, args.end)
     log["dividend_rows_total"] = int(len(div))
@@ -79,8 +86,8 @@ def main(argv: list[str] | None = None) -> int:
         log["ex_date_observations"] = result["ex_date_observations"]
         log["independent_corp_action_verified"] = False
         log["note"] = "observation_only_not_formal_total_return_proof"
-        raw.to_csv(args.out_dir / f"{args.stock_id}_daily_raw.csv", index=False)
-        hfq.to_csv(args.out_dir / f"{args.stock_id}_daily_hfq.csv", index=False)
+        raw.to_csv(args.raw_dir / f"{args.stock_id}_daily_raw.csv", index=False)
+        hfq.to_csv(args.raw_dir / f"{args.stock_id}_daily_hfq.csv", index=False)
 
     out = args.out_dir / f"{args.stock_id}_dividend_probe.json"
     out.write_text(json.dumps(log, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 import sys
 from pathlib import Path
@@ -12,11 +13,14 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
+if str(ROOT / "src") not in sys.path:
+    sys.path.insert(0, str(ROOT / "src"))
 
 from scripts.build_historical_pool import active_mask  # noqa: E402
-from src.ashare_size.data.coverage_matrix import P05_TEN_STOCKS  # noqa: E402
-from src.ashare_size.data.name_chains import coverage_from_name_chain  # noqa: E402
-from src.ashare_size.factors.panel import factor_values, screen_asof  # noqa: E402
+from ashare_size.data.coverage_matrix import P05_TEN_STOCKS  # noqa: E402
+from ashare_size.data.name_chains import coverage_from_name_chain  # noqa: E402
+from ashare_size.factors.panel import factor_values, screen_asof  # noqa: E402
+from ashare_size.factors.scores import positive_float  # noqa: E402
 
 CALENDAR = ROOT / "data/raw/W2-20261022T034746Z-development_calendar/00_market_tool_trade_date_hist_sina.csv"
 P05 = ROOT / "data/raw/P05-20261010T015927Z-59788f32"
@@ -76,9 +80,9 @@ def _series(frame: pd.DataFrame, column: str) -> pd.Series:
     return out.set_index("date")[column].astype(float).sort_index()
 
 
-def load_pair(stock_id: str) -> tuple[pd.Series, pd.Series, pd.Series, pd.Series]:
+def load_pair(stock_id: str, p05_dir: Path = P05) -> tuple[pd.Series, pd.Series, pd.Series, pd.Series]:
     raw_frames, hfq_frames = [], []
-    p05 = sorted(P05.glob(f"*_{stock_id}_stock_zh_a_daily.csv"))
+    p05 = sorted(p05_dir.glob(f"*_{stock_id}_stock_zh_a_daily.csv"))
     if len(p05) >= 2:
         raw_frames.append(pd.read_csv(p05[0]))
         hfq_frames.append(pd.read_csv(p05[1]))
@@ -96,8 +100,8 @@ def load_pair(stock_id: str) -> tuple[pd.Series, pd.Series, pd.Series, pd.Series
     return _series(raw, "close"), _series(hfq, "close"), _series(raw, "outstanding_share"), _series(hfq, "outstanding_share")
 
 
-def load_total_mv(stock_id: str) -> pd.DataFrame:
-    path = MV / f"{stock_id}_stock_zh_valuation_baidu_total_mv.csv"
+def load_total_mv(stock_id: str, mv_dir: Path = MV) -> pd.DataFrame:
+    path = mv_dir / f"{stock_id}_stock_zh_valuation_baidu_total_mv.csv"
     if not path.exists():
         return pd.DataFrame(columns=["date", "value"])
     frame = pd.read_csv(path)
@@ -121,37 +125,41 @@ def nearest_total_mv(table: pd.DataFrame, asof: pd.Timestamp) -> tuple[float | N
     return float(row["value"]), str(pd.Timestamp(row["date"]).date())
 
 
-def main() -> int:
-    calendar_frame = pd.read_csv(CALENDAR)
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--calendar", type=Path, default=CALENDAR)
+    parser.add_argument("--p05-dir", type=Path, default=P05)
+    parser.add_argument("--chains", type=Path, default=CHAINS)
+    parser.add_argument("--pool", type=Path, default=POOL)
+    parser.add_argument("--mv-dir", type=Path, default=MV)
+    parser.add_argument("--out-dir", type=Path, default=OUT)
+    args = parser.parse_args(argv)
+
+    calendar_frame = pd.read_csv(args.calendar)
     calendar = pd.DatetimeIndex(pd.to_datetime(calendar_frame["trade_date"])).normalize().unique().sort_values()
     signal_ends = month_ends(calendar, SIGNAL_START, SIGNAL_END)
     exit_ends = month_ends(calendar, SIGNAL_START, PRICE_END)
-    chains = {row["stock_id"]: row for row in json.loads(CHAINS.read_text(encoding="utf-8"))["stocks"]}
-    pool = pd.read_csv(POOL, dtype=str)
+    chains = {row["stock_id"]: row for row in json.loads(args.chains.read_text(encoding="utf-8"))["stocks"]}
+    pool = pd.read_csv(args.pool, dtype=str)
+    pool_ids = set(pool["stock_id"])
     active_by_asof = {
         asof.strftime("%Y-%m-%d"): set(pool.loc[active_mask(pool, asof.strftime("%Y-%m-%d")), "stock_id"])
         for asof in signal_ends
     }
     rows = []
     for stock_id, _exchange in P05_TEN_STOCKS:
-        raw_close, hfq_close, raw_shares, hfq_shares = load_pair(stock_id)
-        total_mv = load_total_mv(stock_id)
+        raw_close, hfq_close, raw_shares, hfq_shares = load_pair(stock_id, p05_dir=args.p05_dir)
+        total_mv = load_total_mv(stock_id, mv_dir=args.mv_dir)
         chain = chains[stock_id]
+        in_pool = stock_id in pool_ids
         for period, asof in signal_ends.items():
             asof_text = asof.strftime("%Y-%m-%d")
             coverage = coverage_from_name_chain(chain["names"], chain["listing_date"], asof_text)
-            in_pool = stock_id in set(pool["stock_id"])
             active = stock_id in active_by_asof[asof_text]
-            raw_px = float(raw_close[asof]) if asof in raw_close.index else None
-            hfq_px = float(hfq_close[asof]) if asof in hfq_close.index else None
-            shares = float(raw_shares[asof]) if asof in raw_shares.index else None
-            shares_hfq = float(hfq_shares[asof]) if asof in hfq_shares.index else None
-            if raw_px is not None and not np.isfinite(raw_px):
-                raw_px = None
-            if hfq_px is not None and not np.isfinite(hfq_px):
-                hfq_px = None
-            if shares is not None and (not np.isfinite(shares) or shares <= 0):
-                shares = None
+            raw_px = positive_float(raw_close[asof]) if asof in raw_close.index else None
+            hfq_px = positive_float(hfq_close[asof]) if asof in hfq_close.index else None
+            shares = positive_float(raw_shares[asof]) if asof in raw_shares.index else None
+            shares_hfq = positive_float(hfq_shares[asof]) if asof in hfq_shares.index else None
             cap = None if raw_px is None or shares is None else raw_px * shares
             eligible, exclusion = screen_asof(
                 st_coverage=coverage["coverage"],
@@ -200,8 +208,8 @@ def main() -> int:
     panel = pd.DataFrame(rows)
     if panel.duplicated(["stock_id", "signal_month"]).any():
         raise ValueError("因子面板主键重复")
-    OUT.mkdir(parents=True, exist_ok=True)
-    panel.to_csv(OUT / "factor_panel.csv", index=False)
+    args.out_dir.mkdir(parents=True, exist_ok=True)
+    panel.to_csv(args.out_dir / "factor_panel.csv", index=False)
     by_phase = {}
     for phase, part in panel.groupby("research_return_phase"):
         by_phase[str(phase)] = {
@@ -246,7 +254,7 @@ def main() -> int:
     blob = json.dumps(summary)
     if any(word in blob for word in forbidden):
         raise ValueError("摘要里出现了收益汇总字段")
-    (OUT / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (args.out_dir / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({
         "rows": summary["rows"],
         "eligible_counts": summary["eligible_counts"],

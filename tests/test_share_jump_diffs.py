@@ -1,10 +1,16 @@
 """股本跳变差异诊断：近邻解释不得写成已验证。"""
 
+import sys
 import unittest
+from pathlib import Path
 
 import pandas as pd
 
-from src.ashare_size.data.share_jump_diffs import (
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT / "src") not in sys.path:
+    sys.path.insert(0, str(ROOT / "src"))
+
+from ashare_size.data.share_jump_diffs import (
     build_share_jump_diff_report,
     diagnose_unmatched_jump,
 )
