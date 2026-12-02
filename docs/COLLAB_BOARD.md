@@ -38,5 +38,5 @@
 ## 历史记录与工程精修说明
 
 - 2026-10-23 至 2026-12-01 的全部逐日记录、PR 编号、哈希核验明细、A/B 来回抽核正文完整保留在 [docs/archive/COLLAB_BOARD_HISTORY.md](archive/COLLAB_BOARD_HISTORY.md)，未作删改。
-- **2026-12-02 后续维护交接与工程精修**：B 不再继续负责，仓库后续维护由 Joe（A）全权负责。本轮工程重构完成了：清理误入 `reports/` 的原始行情 CSV 并加守卫测试、补齐 `pyproject.toml` / `.gitattributes` 与离线 GitHub Actions CI 模板（`configs/github_actions_offline_ci.yml`）、统一全仓 `ashare_size` 标准 `src` 导入、抽离 `ashare_size.stats.sensitivity` 与 `ashare_size.backtest.pipeline` 核心模块并新增 `python -m ashare_size verify` 统一离线验收命令、修复 A 侧非正价格边界校验并优化日历滞后计算。上述重构**不改变任何已冻结研究结论、九项必披露限制或 2025/扩样闸门状态**。
+- **2026-12-02 后续维护交接与工程精修**：B 不再继续负责，仓库后续维护由 Joe（A）全权负责。本轮工程重构完成了：清理误入 `reports/` 的原始行情 CSV 并加守卫测试、补齐 `pyproject.toml` / `.gitattributes` 与离线 GitHub Actions CI（`.github/workflows/ci.yml`）、统一全仓 `ashare_size` 标准 `src` 导入、抽离 `ashare_size.stats.sensitivity` 与 `ashare_size.backtest.pipeline` 核心模块并新增 `python -m ashare_size verify` 统一离线验收命令、修复 A 侧非正价格边界校验并优化日历滞后计算。上述重构**不改变任何已冻结研究结论、九项必披露限制或 2025/扩样闸门状态**。
 - 如后续开启全市场二期研究，需重新确认三项前置：缺价/停牌月估值规则、可执行方向与权益数据源、以及 `GATE-UNIVERSE` 放行条件。

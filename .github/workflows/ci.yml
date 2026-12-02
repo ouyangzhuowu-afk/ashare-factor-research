@@ -1,0 +1,46 @@
+name: Offline CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  offline-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Create project .venv and install frozen core dependencies
+        run: |
+          python -m venv .venv
+          .venv/bin/python -m pip install --upgrade pip
+          .venv/bin/python -m pip install -r requirements.txt
+          .venv/bin/python -m pip check
+
+      - name: Verify environment contract
+        run: .venv/bin/python scripts/check_env.py --output reports/local/ci_environment.json
+
+      - name: Run unit tests (standard src layout)
+        env:
+          PYTHONPATH: src
+        run: .venv/bin/python -m unittest discover -s tests -v
+
+      - name: Run offline simulated demos and end-to-end verification
+        env:
+          PYTHONPATH: src
+        run: |
+          .venv/bin/python scripts/demo.py
+          .venv/bin/python scripts/demo_week2.py
+          .venv/bin/python scripts/demo_research.py
+          .venv/bin/python scripts/demo_delayed_execution.py
+          .venv/bin/python -m ashare_size info
+          .venv/bin/python -m ashare_size verify
