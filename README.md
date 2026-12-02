@@ -1,124 +1,101 @@
-# 本轮项目已收尾（2026-12-01）
+# A 股量价因子十股研究原型
 
-按用户指令结束本轮开发，交付范围为**十只预选股票的量价因子研究原型与已知缺口**。不等于全市场实证、真实执行验收、正式统计推断或盈利证明。用户免除本轮新增收尾文档的A评审，不伪记双方复核。
+> **项目状态（2026-12-01 收尾）**：本轮开发已按有限范围收尾，交付范围为**十只预选股票的量价因子研究原型、离线教学闭环与已知数据缺口**。本仓库用于学习、复现与研究工程展示，**不代表全市场实证、真实成交验收、正式统计推断或盈利证明**。
 
-- [交付报告](reports/B_RESEARCH_DELIVERY_20261130.md)：研究设计、全部四因子描述结果、两张图、贡献与九项限制。
-- [阅读与演示指南](docs/B_RESEARCH_DEMO_GUIDE.md)：阅读顺序、五分钟演示与根目录运行方法。
-- [复现记录](reports/B_WEEK4_REPRO_20261110.md)：固定提交、环境、输入和验证边界。
-- [当前协作板](docs/COLLAB_BOARD.md)：历史进度与最终范围说明。
+## 核心入口
 
-交付报告PR #57已合并。PR #52由本轮交付及收尾说明取代，关闭不表示旧方案已逐项评审或取证已完成。登记邮件作为可选后续，仍未发送、未取得摘录；不再作为本轮完成的前置。未解决项移为未来工作：40个买卖方向unknown、权益覆盖unverified、四条月末缺价、样本长度不足及相关股本事件。真实执行与正式推断仍blocked；2025和扩样闸门仍关闭。恢复这些研究须另定范围，不自动继续。
+| 入口文档 | 内容说明 |
+| --- | --- |
+| [交付报告](reports/B_RESEARCH_DELIVERY_20261130.md) | 研究设计、四因子描述结果、两张图表、A/B 分工与九项必披露限制 |
+| [阅读与演示指南](docs/B_RESEARCH_DEMO_GUIDE.md) | 建议阅读顺序、五分钟讲解提纲与根目录运行命令 |
+| [新环境复现记录](reports/B_WEEK4_REPRO_20261110.md) | 固定提交 `e7d6e9f`、74 文件哈希清单与复现边界 |
+| [协作状态板](docs/COLLAB_BOARD.md) | 当前最终状态、核心闸门与历史流水归档入口 |
+| [共同约定](AGENTS.md) | A/B 协作规范、数据与时间红线、统一研究口径 |
 
-本轮收尾仅整理文档，未计算新业绩、未修改配置或价格。既有测试证据为B本机103项通过及A历史复跑记录；本次未重新测试，不宣称最新main干净重建。原始行情与密钥不入仓库。仓库保留用于学习和复现，未归档、未删除、未对外发布。
+## 研究设计与边界
 
----
+- **研究信号**：短期反转（`reversal_20`）、中期动量（`momentum_120_20`）、低波动（`low_vol_20`），并以流通市值（`size_score_float`）作为对照。
+- **样本与时期**：预选十股（含幸存者偏差，已披露）；时期按被预测收益月份划分为 2018–2021 开发、2022 验证、2023–2024 稳定性检验、2025 最终测试（保持关闭）。
+- **闸门状态**：`GATE-2025`（`final_test_released=false`）与 `GATE-UNIVERSE`（全市场扩样）均保持关闭；A 的 2025 接触记录维持 `exposed`（接触不等于解封）。
+- **未解决项（移入未来范围）**：开发期 4 条月末缺价（导致开发期四因子按规则整段 blocked）、首轮执行切片 40 项买卖方向 `unknown`、持有期权益覆盖 `unverified`、连续就绪样本长度低于 48 个月门槛。真实执行业绩与正式统计推断均按约定保留 `NA`，不补造、不绕过。
 
-# A股市值效应实证研究
+## 快速开始（纯离线复现）
 
-第一周：A 数据试取与流程面板、B 离线教学回测均已合入 main；A 已给出复盘 OK
-（见 docs/WEEK1_REVIEW.md）。十股样本的 §4.2 六项已过关：试点面板 40 行
-`eligible=true`，2018–2025 与 2026-01 日线已审计。全市场研究不放行，
-`final_test_released` 仍是 false。A 于 2026-11-03 记录已看过真实 2025 分组表现，接触不等于解封。没有全市场回测结论。
-A/B 现在谁该做什么，看 docs/COLLAB_BOARD.md。十股 2018–2024 研究评价见 reports/W2-panel-eval-2018-2024/REPORT.md，`final_test_released` 仍是 false。
+双方统一 **Python 3.12.x（64 位）**。所有命令从仓库根目录运行，无需 API 密钥，不联网下载行情。
 
-目标共享仓库是 https://github.com/ouyangzhuowu-afk/Quant 。
-共同约定见根目录 [AGENTS.md](AGENTS.md)；A/B 角色补充见
-[docs/AGENT_ROLE_A.md](docs/AGENT_ROLE_A.md)、[docs/AGENT_ROLE_B.md](docs/AGENT_ROLE_B.md)
-（已由 PR #2 合入 main）。本仓库为共享单仓：先读共同约定与现有文件，
-保留他人工作，不另建独立项目；真实行情与缓存不提交 Git。
+### 1. 安装核心离线依赖
 
-## 环境与安装
-
-双方统一 **Python 3.12.x（64 位）**。本次实际 Linux 环境为 3.12.14；
-两人尽量使用同一补丁版本，并分别保留环境检查 JSON。
-AKShare 官方当前支持 Python 3.11 及以上，推荐 3.13；本项目选用本次实际
-验证的 3.12 系列，不宣称选择的是最新版本。P03 已在独立环境安装并验证
-AKShare 1.19.1，行情依赖单独冻结在 requirements-data.txt，不改 P01 核心锁。
-
-所有命令从共享仓库根目录运行，不依赖激活环境，不修改全局 Python。
-
-Windows PowerShell（`py -3.12` 指向已安装的 64 位 Python）：
+Windows PowerShell：
 
 ```powershell
 py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements-data.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m pip check
 .\.venv\Scripts\python.exe scripts/check_env.py --output reports/local/environment.json
-.\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
-macOS / Linux（`python3.12` 指向已安装的 64 位 Python）：
+macOS / Linux：
 
 ```bash
 python3.12 -m venv .venv
-.venv/bin/python -m pip install -r requirements-data.txt
+.venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python -m pip check
 .venv/bin/python scripts/check_env.py --output reports/local/environment.json
-.venv/bin/python -m unittest discover -s tests -v
 ```
 
-若指定解释器不存在，先从 [Python 官方入口](https://www.python.org/downloads/)
-安装 64 位 Python 3.12 或用现有环境管理器选择该版本，然后重跑。
-不要把 `.venv` 发给另一人；另一人用依赖文件自行重建。
+> 如需运行联网数据采集脚本，请安装 `requirements-data.txt`（在 `requirements.txt` 基础上锁定 `akshare==1.19.1` 等采集依赖）。原始行情、缓存与凭据一律不提交 Git。
 
-成功应看到 `pip check` 无依赖冲突、环境检查 `status` 为 `PASS`、
-测试结果 `OK`。检查脚本输出每个依赖的要求版本与实际版本、解释器路径、
-系统信息和核心库导入路径；失败返回非零退出码。
+### 2. 一键离线验收与全部单元测试
 
-若报告核心库导入失败或子进程崩溃，先检查安装是否完整，在本项目环境内
-重新安装依赖后再次检查，不改全局环境。本次发生过 NumPy 文件不完整，
-同版本重装后已核对原生文件摘要并通过；详情见 reports/P01_DELIVERY.md。
+Windows PowerShell：
 
-## 目录职责
+```powershell
+$env:PYTHONPATH = "src"
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+.\.venv\Scripts\python.exe -m ashare_size verify
+```
 
-| 路径 | 用途与负责人 |
+macOS / Linux：
+
+```bash
+PYTHONPATH=src .venv/bin/python -m unittest discover -s tests -v
+PYTHONPATH=src .venv/bin/python -m ashare_size verify
+```
+
+`python -m ashare_size verify` 会自动串跑第一周教学回测、2018–2024 十股真实因子面板研究评价（与已提交摘要和 LF 归一化哈希逐项比对）以及逐季敏感性汇总，且不修改仓库内任何文件。也可单独运行四个离线演示脚本：`scripts/demo.py`、`scripts/demo_week2.py`、`scripts/demo_research.py`、`scripts/demo_delayed_execution.py`。
+
+离线 GitHub Actions CI 工作流模板已准备在 [configs/github_actions_offline_ci.yml](configs/github_actions_offline_ci.yml)，移入 `.github/workflows/ci.yml` 即可在每次 Push / PR 自动校验依赖、环境契约、单元测试、离线教学演示与统一验收命令。
+
+### 3. 重跑十股真实研究版评价（仅 2018–2024）
+
+```powershell
+.\.venv\Scripts\python.exe scripts/evaluate_factor_panel.py
+```
+
+脚本基于已提交的 `reports/W2-factor-panel/factor_panel.csv`，自动剔除 2025 及之后收益月后再进入 `period_reader` 与 `evaluate_research`，共享摘要写入 `reports/W2-panel-eval-2018-2024/`，逐月明细写入 `reports/local/`（Git 忽略）。
+
+## 仓库结构
+
+| 路径 | 职责与说明 |
 | --- | --- |
-| `src/ashare_size/data` | A：下载、缓存、清洗和字段审计 |
-| `src/ashare_size/factors` | A：历史市值与因子面板 |
-| `src/ashare_size/backtest` | B：分组研究与交易执行 |
-| `src/ashare_size/stats` | B：IC、回归和推断 |
-| `scripts` | 环境检查、P03 试取、P05 固定样本下载与离线面板 |
-| `tests/fixtures` | 明确标记的教学数据；目前为空 |
-| `data/raw`、`data/processed`、`data/cache` | 本地市场数据，Git 忽略 |
-| `docs` | 数据字典、研究规则、审计与交接 |
-| `reports/local` | 各自环境检查记录，Git 忽略 |
+| `src/ashare_size/data` | A：历史 ST 简称链、公司行动除权与股本跳变审计、覆盖矩阵 |
+| `src/ashare_size/factors` | A：交易日历滞后计算、四因子纯计算与月末资格筛选 |
+| `src/ashare_size/backtest` | 时期隔离读取器、研究版评价流水线（`pipeline.py`）、五分组研究评价与教学现金成本账本 |
+| `src/ashare_size/stats` | 描述统计与逐季剔除敏感性诊断模块（`sensitivity.py`） |
+| `src/ashare_size/cli.py` | 统一离线命令行入口（`python -m ashare_size info / verify`） |
+| `scripts/` | 环境检查、数据采集与审计、因子面板生成、离线教学演示与研究评价脚本 |
+| `tests/` | 单元测试、教学固定样例（`tests/fixtures/`）与仓库卫生守卫测试 |
+| `configs/` | 研究时间切分配置（`research_periods.json`）与冻结草案记录（`b_freeze_record.json`） |
+| `docs/` | 数据字典、研究协议、运行手册、协作状态板及历史归档（`docs/archive/`） |
+| `reports/` | 审计摘要、因子面板、研究评价报告与交付图表（`reports/local/` 为本地忽略目录） |
+| `data/` | 本地原始行情、缓存与过程文件目录（Git 忽略，仅保留 `.gitkeep`） |
+| `pyproject.toml` | 标准 `src` 布局打包元数据（`ashare-size`） |
+| `configs/github_actions_offline_ci.yml` | 纯离线单元测试与模拟演示 GitHub Actions CI 模板 |
 
-## 当前公共接口
+## 延伸规范文档
 
-月度表字段由 `docs/monthly_panel_header.csv` 冻结。
-该 CSV **只有表头**，不是可交给回测的真实面板。
-P05 的真实流程面板位于 data/processed/P05-20261010T015927Z-59788f32/monthly_panel.csv；
-全部状态为 unknown，只可做数据流程核验。
-含义、单位、未知状态和读取方式见 [DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md)。
-研究约束见 [RESEARCH_PROTOCOL.md](docs/RESEARCH_PROTOCOL.md)。
-第一周复盘与数据路线见 [WEEK1_REVIEW.md](docs/WEEK1_REVIEW.md)。
-状态与公司行动核验见 [P06_RUNBOOK.md](docs/P06_RUNBOOK.md)。
-下一阶段见 [HANDOFF_A_TO_B.md](docs/HANDOFF_A_TO_B.md)。
-
-## P03 真实试取
-
-名单在下载前固定为官方示例中的 000001、000002、603777；范围固定为
-2017-12-01 至 2018-03-31。这是流程开发样本，不代表全市场。
-
-```bash
-.venv/bin/python scripts/pilot_data.py
-```
-
-证据见 [docs/DATA_AUDIT.md](docs/DATA_AUDIT.md) 与 `reports/P03_*`。
-
-## P05 月度面板
-
-```bash
-.venv/bin/python scripts/collect_panel_data.py
-.venv/bin/python scripts/build_panel.py --snapshot P05-<id>
-```
-
-详见 [docs/P05_RUNBOOK.md](docs/P05_RUNBOOK.md)。
-
-## B 教学 demo
-
-```bash
-.venv/bin/python scripts/demo.py
-```
-
-详见 [docs/B_WEEK1_RUNBOOK.md](docs/B_WEEK1_RUNBOOK.md)。
+- [数据字典（月度面板与因子面板字段定义）](docs/DATA_DICTIONARY.md)
+- [研究协议（范围、数据门槛与分组口径）](docs/RESEARCH_PROTOCOL.md)
+- [研究时间切分说明](docs/RESEARCH_TIME_SPLIT.md)
+- [十股因子面板说明](docs/FACTOR_PANEL.md)
+- [角色约定 A](docs/AGENT_ROLE_A.md) · [角色约定 B](docs/AGENT_ROLE_B.md)

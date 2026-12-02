@@ -69,3 +69,20 @@ st_status 不是 normal 时记 eligible=false。简称链出现 ST 标记但没�
 仍是 unknown。`delist_lookup` 仅当 coverage=covered 且 active 时去掉退市未知；
 active 为 false 时记 delisted_at_cutoff。两个查找表都未提供时保持 unknown。
 eligible=true 只在确定排除和未知原因都为空时由构建器写出。不能手改 CSV。
+
+## 第二周因子面板（`reports/W2-factor-panel/factor_panel.csv`，23 列）
+
+由 `scripts/build_factor_panel.py`（配合 `scripts/apply_momentum_prehistory.py` 补齐 2017 年动量前置）生成，面向十股样本 2017-12 至 2025-12 信号月（970 行），与 `src/ashare_size/backtest/period_reader.py` 适配对接。
+
+| 字段组 | 字段名 | 含义与约束 |
+| --- | --- | --- |
+| 主键与截点 | `stock_id`, `signal_month`, `asof_date` | 六位字符串代码、`YYYY-MM` 信号月、市场月末交易日；`stock_id + signal_month` 唯一 |
+| 价格与市值 | `close_raw`, `close_adjusted`, `outstanding_share`, `float_market_cap_yuan`, `cap_type`, `total_mv_yi`, `total_mv_date` | 当日原价（元）、后复权价、历史流通股本（股）、流通市值（元，`cap_type=float`）；`total_mv_yi`/`total_mv_date` 仅为百度月频总市值对照列（亿元），不进入 `size_score_float` |
+| 四个正式 score | `reversal_20`, `momentum_120_20`, `low_vol_20`, `size_score_float`, `score_notes` | 按市场交易日历滞后计算；缺价或窗口不足留空并在 `score_notes` 注明原因，不填 0、不向前/向后填充 |
+| 资格筛选 | `eligible`, `exclusion_reason` | 字符串 `true` / `false` / `unknown`；非正价格、缺价、股本不一致或状态未覆盖均不得标为 `true` |
+| 研究版标签（仅供 B 评价） | `research_return_month`, `research_return_phase`, `next_asof_date`, `next_close_adjusted`, `next_label_status`, `price_convention` | 按被预测收益月份归属阶段（`development`/`validation`/`stability`/`final_test`/`exit_buffer`）；缺下月末价留空并标 `missing`，不得静默删股或填 0 |
+
+与 v1 12 列月度表（`docs/monthly_panel_header.csv`）的差异说明：
+- v1 表用于 P05/P06 流程与教学示范；W2 因子面板在此基础上展开了四个正式因子 score、总市值对照列与研究版次月退出标签，并由 `period_reader` 负责阶段隔离读取。
+- W2 因子面板当前不含逐行 `source` / `snapshot_id` 列，对应来源、口径确认与快照说明记录在同目录 `reports/W2-factor-panel/summary.json` 中；未来若扩全市场再升级为单表完整溯源版本并同步本字典。
+

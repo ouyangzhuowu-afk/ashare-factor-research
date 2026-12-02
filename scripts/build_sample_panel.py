@@ -11,10 +11,12 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
+if str(ROOT / "src") not in sys.path:
+    sys.path.insert(0, str(ROOT / "src"))
 
 from scripts.build_panel import build_monthly  # noqa: E402
 from scripts.collect_panel_data import STOCKS, load_verified  # noqa: E402
-from src.ashare_size.data.name_chains import coverage_from_name_chain  # noqa: E402
+from ashare_size.data.name_chains import coverage_from_name_chain  # noqa: E402
 
 SNAPSHOT = "P05-20261010T015927Z-59788f32"
 ASOFS = ("2017-12-29", "2018-01-31", "2018-02-28", "2018-03-30")

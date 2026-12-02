@@ -20,9 +20,11 @@ except ModuleNotFoundError:
 
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
+if str(ROOT / "src") not in sys.path:
+    sys.path.insert(0, str(ROOT / "src"))
 
-from src.ashare_size.data.corp_actions import audit_stock_corp_actions, summarize_corp_action_universe
-from src.ashare_size.data.status_events import (
+from ashare_size.data.corp_actions import audit_stock_corp_actions, summarize_corp_action_universe
+from ashare_size.data.status_events import (
     audit_delist_tables,
     evaluate_universe,
     normalize_sz_rename_table,

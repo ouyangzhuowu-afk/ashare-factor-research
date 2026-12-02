@@ -10,9 +10,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
+if str(ROOT / "src") not in sys.path:
+    sys.path.insert(0, str(ROOT / "src"))
 
 from scripts.audit_status_events import load_p05_daily  # noqa: E402
-from src.ashare_size.data.share_jump_diffs import build_share_jump_diff_report  # noqa: E402
+from ashare_size.data.share_jump_diffs import build_share_jump_diff_report  # noqa: E402
 
 
 DEFAULT_STOCKS = ("000002", "000333")

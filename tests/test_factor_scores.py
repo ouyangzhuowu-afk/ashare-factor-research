@@ -1,12 +1,18 @@
 """因子公式与停牌缺口：缺价保持缺失，不跳到相邻交易日。"""
 
+import sys
 import unittest
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-from src.ashare_size.factors.panel import factor_values, screen_asof
-from src.ashare_size.factors.scores import (
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT / "src") not in sys.path:
+    sys.path.insert(0, str(ROOT / "src"))
+
+from ashare_size.factors.panel import factor_values, screen_asof
+from ashare_size.factors.scores import (
     low_vol_score,
     momentum_score,
     reversal_score,
@@ -74,6 +80,39 @@ class FactorScoreTests(unittest.TestCase):
         self.assertEqual(blocked, "unknown")
         self.assertIn("historical_st_unknown", why)
         self.assertIn("historical_delisting_status_unknown", why)
+
+    def test_screen_rejects_nonpositive_and_nonfinite_prices(self):
+        for bad_raw, bad_hfq in ((0.0, 20.0), (-1.5, 20.0), (10.0, 0.0), (10.0, float("nan")), (float("inf"), 20.0)):
+            eligible, reason = screen_asof(
+                st_coverage="covered",
+                st_status="normal",
+                delist_covered=True,
+                delist_active=True,
+                listing_date="2010-01-01",
+                asof="2018-01-31",
+                raw_close=bad_raw,
+                hfq_close=bad_hfq,
+                shares=1000.0,
+                hfq_shares=1000.0,
+            )
+            self.assertEqual(eligible, "false")
+            self.assertTrue(
+                "raw_price_missing_on_asof" in reason or "adjusted_price_missing_same_day" in reason
+            )
+
+    def test_factor_values_handles_unsorted_and_timestamped_calendar(self):
+        days = pd.bdate_range("2018-01-02", periods=130)
+        messy = pd.DatetimeIndex(list(reversed(days)) + [days[0] + pd.Timedelta(hours=15)])
+        hfq = pd.Series(np.linspace(10.0, 22.9, len(days)), index=days)
+        asof = days[-1].strftime("%Y-%m-%d")
+        clean_res = factor_values(days, asof, hfq, 1e9)
+        messy_res = factor_values(messy, asof, hfq, 1e9)
+        self.assertEqual(clean_res["lag_20_date"], messy_res["lag_20_date"])
+        self.assertEqual(clean_res["lag_120_date"], messy_res["lag_120_date"])
+        self.assertAlmostEqual(clean_res["reversal_20"], messy_res["reversal_20"])
+        self.assertAlmostEqual(clean_res["momentum_120_20"], messy_res["momentum_120_20"])
+        self.assertAlmostEqual(clean_res["low_vol_20"], messy_res["low_vol_20"])
+        self.assertAlmostEqual(clean_res["size_score_float"], messy_res["size_score_float"])
 
 
 if __name__ == "__main__":

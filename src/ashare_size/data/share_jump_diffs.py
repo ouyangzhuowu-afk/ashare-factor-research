@@ -7,7 +7,7 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
-from src.ashare_size.data.corp_actions import (
+from .corp_actions import (
     WAN_SHARES,
     cninfo_shares_to_shares,
     daily_share_change_events,

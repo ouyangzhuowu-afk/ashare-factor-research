@@ -9,11 +9,11 @@ from pathlib import Path
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+if str(ROOT / "src") not in sys.path:
+    sys.path.insert(0, str(ROOT / "src"))
 
-from src.ashare_size.data.corp_actions import cninfo_shares_to_shares  # noqa: E402
-from src.ashare_size.data.coverage_matrix import P05_TEN_STOCKS  # noqa: E402
+from ashare_size.data.corp_actions import cninfo_shares_to_shares  # noqa: E402
+from ashare_size.data.coverage_matrix import P05_TEN_STOCKS  # noqa: E402
 
 P05 = ROOT / "data/raw/P05-20261010T015927Z-59788f32"
 P06 = ROOT / "data/raw/P06-20261019T061500Z-status"

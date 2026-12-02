@@ -19,6 +19,12 @@ data/cache/*
 !data/cache/.gitkeep
 reports/local/*
 !reports/local/.gitkeep
+reports/**/*_daily_raw.csv
+reports/**/*_daily_hfq.csv
+reports/**/*_dividends_raw.csv
+*.egg-info/
+build/
+dist/
 upload/
 deliverables/
 tmp/

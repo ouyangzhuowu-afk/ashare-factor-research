@@ -1,16 +1,22 @@
 """历史 ST 与公司行动核验的离线边界测试；不用真实快照当通过条件。"""
 
+import sys
 import unittest
+from pathlib import Path
 
 import pandas as pd
 
-from src.ashare_size.data.corp_actions import (
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT / "src") not in sys.path:
+    sys.path.insert(0, str(ROOT / "src"))
+
+from ashare_size.data.corp_actions import (
     cninfo_shares_to_shares,
     match_share_events,
     summarize_corp_action_universe,
     audit_stock_corp_actions,
 )
-from src.ashare_size.data.status_events import (
+from ashare_size.data.status_events import (
     classify_short_name,
     normalize_sz_rename_table,
     status_asof,
