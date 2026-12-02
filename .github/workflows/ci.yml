@@ -19,27 +19,28 @@ jobs:
           cache: pip
           cache-dependency-path: requirements.txt
 
-      - name: Install frozen core dependencies
+      - name: Create project .venv and install frozen core dependencies
         run: |
-          python -m pip install --upgrade pip
-          python -m pip install -r requirements.txt
-          python -m pip check
+          python -m venv .venv
+          .venv/bin/python -m pip install --upgrade pip
+          .venv/bin/python -m pip install -r requirements.txt
+          .venv/bin/python -m pip check
 
       - name: Verify environment contract
-        run: python scripts/check_env.py --output reports/local/ci_environment.json
+        run: .venv/bin/python scripts/check_env.py --output reports/local/ci_environment.json
 
       - name: Run unit tests (standard src layout)
         env:
           PYTHONPATH: src
-        run: python -m unittest discover -s tests -v
+        run: .venv/bin/python -m unittest discover -s tests -v
 
       - name: Run offline simulated demos and end-to-end verification
         env:
           PYTHONPATH: src
         run: |
-          python scripts/demo.py
-          python scripts/demo_week2.py
-          python scripts/demo_research.py
-          python scripts/demo_delayed_execution.py
-          python -m ashare_size info
-          python -m ashare_size verify
+          .venv/bin/python scripts/demo.py
+          .venv/bin/python scripts/demo_week2.py
+          .venv/bin/python scripts/demo_research.py
+          .venv/bin/python scripts/demo_delayed_execution.py
+          .venv/bin/python -m ashare_size info
+          .venv/bin/python -m ashare_size verify
